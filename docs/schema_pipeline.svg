@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 760" width="1180" height="760" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1180" height="760" fill="#f4f6f8"/>
+  <text x="40" y="48" font-size="22" font-weight="bold" fill="#1f3864">Agent économiste TCE — pipeline de chiffrage</text>
+  <text x="40" y="72" font-size="13" fill="#5b6b7c">Le LLM lit le texte. Le métré, le chiffrage et les contrôles sont déterministes. Le prix de vente n'est jamais décidé par l'agent.</text>
+
+  <!-- Entrées -->
+  <g>
+    <rect x="40" y="105" width="230" height="150" rx="10" fill="#ffffff" stroke="#c9d4e0"/>
+    <text x="58" y="132" font-size="13" font-weight="bold" fill="#1f3864">Entrées (DCE)</text>
+    <text x="58" y="158" font-size="12" fill="#33414f">• CCTP par lot (PDF → md)</text>
+    <text x="58" y="180" font-size="12" fill="#33414f">• DPGF vierge (xlsx/csv)</text>
+    <text x="58" y="202" font-size="12" fill="#33414f">• Relevés de plans (quantitatif)</text>
+    <text x="58" y="224" font-size="12" fill="#33414f">• projet.json (phase, surfaces)</text>
+    <text x="58" y="246" font-size="12" fill="#7c8b9a">hors périmètre v0.1 : PDF/IFC brut</text>
+  </g>
+
+  <g>
+    <rect x="40" y="275" width="230" height="120" rx="10" fill="#ffffff" stroke="#c9d4e0"/>
+    <text x="58" y="302" font-size="13" font-weight="bold" fill="#1f3864">Référentiels</text>
+    <text x="58" y="328" font-size="12" fill="#33414f">• Bibliothèque de prix</text>
+    <text x="58" y="350" font-size="12" fill="#33414f">  (déboursé sec + source + date)</text>
+    <text x="58" y="372" font-size="12" fill="#33414f">• Bandes de part par lot</text>
+  </g>
+
+  <!-- Étapes -->
+  <g>
+    <rect x="330" y="105" width="470" height="66" rx="8" fill="#e8f1f8" stroke="#9fc0d8"/>
+    <text x="350" y="132" font-size="13" font-weight="bold" fill="#1f3864">0 · Ingestion</text>
+    <text x="350" y="154" font-size="12" fill="#33414f">normalisation, contrôle de présence, séparation par bâtiment</text>
+
+    <rect x="330" y="185" width="470" height="86" rx="8" fill="#e8f1f8" stroke="#9fc0d8"/>
+    <text x="350" y="212" font-size="13" font-weight="bold" fill="#1f3864">1 · Décomposition du CCTP</text>
+    <text x="350" y="234" font-size="12" fill="#33414f">ouvrages élémentaires : lot, réf., désignation, unité, règle de mesurage</text>
+    <text x="350" y="254" font-size="12" fill="#33414f">rapprochement ouvrage ↔ ligne de bibliothèque (score affiché)</text>
+
+    <rect x="330" y="285" width="470" height="86" rx="8" fill="#e8f1f8" stroke="#9fc0d8"/>
+    <text x="350" y="312" font-size="13" font-weight="bold" fill="#1f3864">2 · Métré</text>
+    <text x="350" y="334" font-size="12" fill="#33414f">quantité = f(élément de plan) ; déduction des ouvertures, taux de perte</text>
+    <text x="350" y="354" font-size="12" fill="#33414f">trace : chaque quantité renvoie à un element_id du plan</text>
+
+    <rect x="330" y="385" width="470" height="86" rx="8" fill="#e8f1f8" stroke="#9fc0d8"/>
+    <text x="350" y="412" font-size="13" font-weight="bold" fill="#1f3864">3 · Chiffrage</text>
+    <text x="350" y="434" font-size="12" fill="#33414f">déboursé sec × (1 + frais généraux) × (1 + marge)</text>
+    <text x="350" y="454" font-size="12" fill="#33414f">prix de vente = proposition soumise à validation, jamais décision</text>
+
+    <rect x="330" y="485" width="470" height="86" rx="8" fill="#fff4d6" stroke="#e0c47a"/>
+    <text x="350" y="512" font-size="13" font-weight="bold" fill="#8a5a00">4 · Contrôles de cohérence (C01 → C17)</text>
+    <text x="350" y="534" font-size="12" fill="#4a3b18">ratios par lot, part des lots techniques, interfaces, oublis, doublons,</text>
+    <text x="350" y="554" font-size="12" fill="#4a3b18">couverture CCTP ↔ DPGF, dimensionnement ECS, écarts d'épaisseur</text>
+
+    <rect x="330" y="585" width="470" height="66" rx="8" fill="#e6f4ea" stroke="#8fbf9f"/>
+    <text x="350" y="612" font-size="13" font-weight="bold" fill="#1e5631">5 · Livrables</text>
+    <text x="350" y="634" font-size="12" fill="#24472f">DPGF chiffrée, note d'hypothèses, points à valider, traçabilité, journal</text>
+  </g>
+
+  <!-- LLM -->
+  <g>
+    <rect x="845" y="185" width="295" height="130" rx="10" fill="#ffffff" stroke="#c9d4e0"/>
+    <text x="863" y="212" font-size="13" font-weight="bold" fill="#1f3864">LLM — optionnel</text>
+    <text x="863" y="236" font-size="12" fill="#33414f">Lecture sémantique du CCTP</text>
+    <text x="863" y="256" font-size="12" fill="#33414f">Sortie JSON imposée, T = 0</text>
+    <text x="863" y="278" font-size="12" fill="#8a5a00">Interdit : inventer un prix</text>
+    <text x="863" y="298" font-size="12" fill="#8a5a00">ou une quantité</text>
+    <text x="863" y="340" font-size="12" font-weight="bold" fill="#1f3864">Capacités déclenchées par l'IA :</text>
+    <text x="863" y="360" font-size="12" fill="#33414f">lecture de CCTP, interprétation d'une</text>
+    <text x="863" y="378" font-size="12" fill="#33414f">demande en français courant</text>
+    <text x="863" y="400" font-size="12" fill="#7c8b9a">repli déterministe si API indisponible</text>
+  </g>
+
+  <!-- Garde-fous -->
+  <g>
+    <rect x="845" y="440" width="295" height="211" rx="10" fill="#ffffff" stroke="#c9d4e0"/>
+    <text x="863" y="467" font-size="13" font-weight="bold" fill="#8b1a1a">Garde-fous</text>
+    <text x="863" y="492" font-size="12" fill="#33414f">• Aucun prix sans source</text>
+    <text x="863" y="514" font-size="12" fill="#33414f">• Aucune quantité inventée</text>
+    <text x="863" y="536" font-size="12" fill="#33414f">• Abstention explicite + fourchette</text>
+    <text x="863" y="558" font-size="12" fill="#33414f">• Prix de vente jamais tranché</text>
+    <text x="863" y="580" font-size="12" fill="#33414f">• Incertitude par phase affichée</text>
+    <text x="863" y="602" font-size="12" fill="#33414f">• Traçabilité inverse 100 %</text>
+    <text x="863" y="624" font-size="12" fill="#33414f">• Journal auditable</text>
+  </g>
+
+  <!-- Flèches -->
+  <g stroke="#7c8b9a" stroke-width="1.6" fill="none">
+    <path d="M270 180 L330 140"/>
+    <path d="M270 330 L330 250"/>
+    <path d="M800 228 L845 230"/>
+    <path d="M565 271 L565 285"/>
+    <path d="M565 371 L565 385"/>
+    <path d="M565 471 L565 485"/>
+    <path d="M565 571 L565 585"/>
+  </g>
+
+  <!-- Validation humaine -->
+  <g>
+    <rect x="330" y="675" width="470" height="55" rx="8" fill="#1f3864"/>
+    <text x="350" y="700" font-size="13" font-weight="bold" fill="#ffffff">Validation humaine</text>
+    <text x="350" y="720" font-size="12" fill="#dbe6f2">prix de vente, lignes à valider, arbitrages d'interface — l'agent ne décide pas</text>
+    <path d="M565 651 L565 675" stroke="#1f3864" stroke-width="2" fill="none"/>
+  </g>
+</svg>

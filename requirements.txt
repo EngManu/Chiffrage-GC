@@ -1,0 +1,7 @@
+# Lecture des pièces d'un DCE
+pymupdf>=1.24        # plans : rendu PDF → image, annotations
+pypdf>=4.0           # CCTP livrés en PDF (texte) — optionnel : dégradation propre si absent
+openpyxl>=3.1        # DPGF et classeur au format .xlsx
+xlrd>=2.0            # DPGF anciennes en .xls — optionnel
+formulas>=1.2        # vérification du classeur : recalcul des formules
+requests>=2.31       # lecture sémantique du CCTP via un LLM (optionnel)

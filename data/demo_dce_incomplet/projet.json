@@ -1,0 +1,38 @@
+{
+  "code": "A1184-DEMO",
+  "nom": "Creche d'Arcis-sur-Aube (demo) - DPGF volontairement incomplete",
+  "phase": "DCE",
+  "devise": "EUR",
+  "date_reference": "2026-12-13",
+  "moa": "Communautes de communes d'Arcis, Mailly, Ramerupt",
+  "moe": "TDA architectes (Reims) - dossier pedagogique Eduscol",
+  "batiments": [
+    {
+      "code": "A",
+      "libelle": "Creche (RDC) + local rangement exterieur + local PAC",
+      "surface_plancher_m2": 232.0,
+      "surface_habitable_m2": 0,
+      "nb_logements": 0
+    }
+  ],
+  "coefficients": {
+    "frais_generaux_pct": 12.0,
+    "marge_pct": 6.0,
+    "tva_pct": 20.0
+  },
+  "hypotheses": {
+    "taux_perte_par_defaut_pct": 0.0,
+    "deduire_ouvertures": true,
+    "part_lots_techniques_min_pct": 25.0,
+    "part_lots_techniques_max_pct": 40.0,
+    "seuil_confiance_validation": 0.75,
+    "perimetre_partiel": true,
+    "surface_plancher_origine": "valeur de travail : somme des surfaces de pieces du plan RDC (p.5), non fournie par les pieces du lot 02 - a confirmer sur notice de surfaces",
+    "perimetre_chiffrage": "lot 02 uniquement (demonstration des lignes ajoutees)"
+  },
+  "bareme_incertitude": {
+    "APS": 15.0,
+    "APD": 10.0,
+    "DCE": 5.0
+  }
+}

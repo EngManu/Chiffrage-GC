@@ -1,0 +1,66 @@
+batiment;element_id;niveau;categorie;designation;surface_m2;lineaire_ml;hauteur_m;nb_unites;nb_ouvertures;surface_ouvertures_m2
+A;A-PL-RDC;RDC;plancher;Plancher courant RDC;684.0;0.0;0.0;0;0;0.0
+A;A-SOL-SOUPLE-RDC;RDC;sol_souple;Sol souple pieces seches RDC;492.48;0.0;0.0;0;0;0.0
+A;A-SOL-CERAME-RDC;RDC;sol_ceramique;Sol ceramique pieces humides RDC;82.08;0.0;0.0;0;0;0.0
+A;A-CHAPE-RDC;RDC;chape;Chape fluide parties seches RDC;492.48;0.0;0.0;0;0;0.0
+A;A-CLO-RDC;RDC;cloison;Cloisons distributions RDC;0.0;144.0;2.5;0;8;13.6
+A;A-DBL-RDC;RDC;doublage;Doublage interieur des facades RDC;123.12;0.0;2.5;0;0;0.0
+A;A-PLA-RDC;RDC;plafond;Plafonds suspendus RDC;205.2;0.0;0.0;0;0;0.0
+A;A-GAI-RDC;RDC;gaine;Gaines techniques RDC;0.0;12.0;0.0;0;0;0.0
+A;A-PL-R+1;R+1;plancher;Plancher courant R+1;683.0;0.0;0.0;0;0;0.0
+A;A-SOL-SOUPLE-R+1;R+1;sol_souple;Sol souple pieces seches R+1;491.76;0.0;0.0;0;0;0.0
+A;A-SOL-CERAME-R+1;R+1;sol_ceramique;Sol ceramique pieces humides R+1;81.96;0.0;0.0;0;0;0.0
+A;A-CHAPE-R+1;R+1;chape;Chape fluide parties seches R+1;491.76;0.0;0.0;0;0;0.0
+A;A-CLO-R+1;R+1;cloison;Cloisons distributions R+1;0.0;600.0;2.5;0;56;95.2
+A;A-DBL-R+1;R+1;doublage;Doublage interieur des facades R+1;122.94;0.0;2.5;0;0;0.0
+A;A-PLA-R+1;R+1;plafond;Plafonds suspendus R+1;204.9;0.0;0.0;0;0;0.0
+A;A-GAI-R+1;R+1;gaine;Gaines techniques R+1;0.0;20.0;0.0;0;0;0.0
+A;A-PL-R+2;R+2;plancher;Plancher courant R+2;683.0;0.0;0.0;0;0;0.0
+A;A-SOL-SOUPLE-R+2;R+2;sol_souple;Sol souple pieces seches R+2;491.76;0.0;0.0;0;0;0.0
+A;A-SOL-CERAME-R+2;R+2;sol_ceramique;Sol ceramique pieces humides R+2;81.96;0.0;0.0;0;0;0.0
+A;A-CHAPE-R+2;R+2;chape;Chape fluide parties seches R+2;491.76;0.0;0.0;0;0;0.0
+A;A-CLO-R+2;R+2;cloison;Cloisons distributions R+2;0.0;600.0;2.5;0;56;95.2
+A;A-DBL-R+2;R+2;doublage;Doublage interieur des facades R+2;122.94;0.0;2.5;0;0;0.0
+A;A-PLA-R+2;R+2;plafond;Plafonds suspendus R+2;204.9;0.0;0.0;0;0;0.0
+A;A-GAI-R+2;R+2;gaine;Gaines techniques R+2;0.0;20.0;0.0;0;0;0.0
+A;A-FAC-ITE-N;R+0/2;facade_ite;Facade nord isolee;411.0;0.0;0.0;0;45;94.5
+A;A-FAC-ITE-S;R+0/2;facade_ite;Facade sud isolee;411.0;0.0;0.0;0;45;103.5
+A;A-FAC-ITE-E;R+0/2;facade_ite;Pignon est isole;178.0;0.0;0.0;0;6;11.0
+A;A-FAC-BARD-O;R+0/2;facade_bardage;Pignon ouest en bardage bois;182.0;0.0;0.0;0;6;11.0
+A;A-BAI-FEN;R+0/2;baie;Fenetres PVC (1,20 x 1,35);0.0;100.8;0.0;84;0;136.08
+A;A-BAI-PF;R+0/2;baie_pf;Portes-fenetres coulissantes (2,15 x 2,15);0.0;51.6;0.0;24;0;110.88
+A;A-BAI-ACCES;RDC;baie_pf;Portes-fenetres acces jardins;0.0;21.6;0.0;12;0;45.36
+A;A-EMP;TN;emprise;Emprise batiment;750.0;0.0;0.0;0;0;0.0
+A;A-TOI;R+3;toiture;Toiture bac acier;720.0;0.0;0.0;0;0;0.0
+A;A-SEM;TN;semelle;Semelles filantes;0.0;186.0;0.0;0;0;0.0
+A;A-VOI;R+0/2;voile;Voiles BA facades et pignons;1280.0;0.0;0.0;0;0;0.0
+A;A-POT;R+0/2;poteau;Poteaux BA;0.0;0.0;0.0;48;0;0.0
+A;A-ESC;R+0/2;escalier;Escaliers prefabriques;0.0;0.0;0.0;6;0;0.0
+A;A-ZIN;R+3;cheneau;Cheneaux et descentes EP;0.0;172.0;0.0;0;0;0.0
+A;A-RES-VRD;TN;vrd_reseau;Reseaux EP enterres;0.0;145.0;0.0;0;0;0.0
+A;A-VOIRIE;TN;voirie;Voirie et acces pompiers;900.0;0.0;0.0;0;0;0.0
+A;A-BORDURE;TN;bordure;Bordures et caniveaux;0.0;220.0;0.0;0;0;0.0
+A;A-ESP-VERT;TN;espace_vert;Espaces verts;350.0;0.0;0.0;0;0;0.0
+A;A-BRANCHEMENT;TN;branchement;Branchements et regards;0.0;0.0;0.0;1;0;0.0
+A;A-POR-INT;R+0/2;porte_interieure;Portes interieures;0.0;0.0;0.0;168;0;0.0
+A;A-POR-PAL;R+0/2;porte_paliere;Blocs-portes palieres;0.0;0.0;0.0;30;0;0.0
+A;A-PLA-CAB;R+0/2;placard;Placards;0.0;0.0;0.0;30;0;0.0
+A;A-SAN;R+0/2;sanitaire;Ensembles sanitaires;0.0;0.0;0.0;30;0;0.0
+A;A-RES-EF;R+0/2;reseau_ef;Distribution EFS/ECS;0.0;2200.0;0.0;0;0;0.0
+A;A-RES-EV;R+0/2;reseau_ev;Evacuations EU/EV;0.0;900.0;0.0;0;0;0.0
+A;A-COL-EU;R+0/2;colonne;Colonnes EU/EV;0.0;126.0;0.0;0;0;0.0
+A;A-RAD;R+0/2;radiateur;Radiateurs;0.0;0.0;0.0;138;0;0.0
+A;A-RES-BOU;R+0/2;reseau_bouclage;Bouclage ECS batiment A;0.0;480.0;0.0;0;0;0.0
+A;A-RES-CHA;R+0/2;reseau_chauffage;Distribution chauffage;0.0;1400.0;0.0;0;0;0.0
+A;A-ELEC-PT;R+0/2;point_elec;Points lumineux, prises;0.0;0.0;0.0;1500;0;0.0
+A;A-COL-ELEC;R+0/2;colonne_elec;Colonnes montantes elec;0.0;160.0;0.0;0;0;0.0
+A;A-ASC;R+0/2;ascenseur;Ascenseurs 8 personnes;0.0;0.0;0.0;2;0;0.0
+B;B-PL;R+0;plancher;Plancher beton batiment B;400.0;0.0;0.0;0;0;0.0
+B;B-SOL-BET;R+0;sol_beton;Sol beton industrialise;360.0;0.0;0.0;0;0;0.0
+B;B-CHA-MET;R+0;charpente_metal;Charpente metallique;0.0;0.0;0.0;18;0;0.0
+B;B-BAR;R+0;bardage;Bardage double peau;395.0;0.0;0.0;0;0;0.0
+B;B-SS-CU;R+0;sous_station_cu;Sous-station chauffage urbain;0.0;0.0;0.0;1;0;0.0
+B;B-DROITS;R+0;droits_racc;Droits de raccordement CU;0.0;0.0;0.0;1;0;0.0
+B;B-BAL-ECS;R+0;ballon_ecs;Ballons ECS (volume a definir);0.0;0.0;0.0;2;0;0.0
+B;B-RECH-ECS;R+0;rechauffeur_ecs;Rechauffeur de bouclage ECS;0.0;0.0;0.0;1;0;0.0
+B;B-RES-INT;R+0;reseau_inter;Reseaux inter-batiments A et B;0.0;48.0;0.0;0;0;0.0

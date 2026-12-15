@@ -1,0 +1,42 @@
+{
+  "code": "IDF-30LOG-CU",
+  "nom": "Residence Les Tilleuls (30 logements) et batiment process chauffage urbain / ECS",
+  "phase": "DCE",
+  "devise": "EUR",
+  "date_reference": "2026-12-13",
+  "moa": "exemple - dossier pedagogique",
+  "batiments": [
+    {
+      "code": "A",
+      "libelle": "Batiment A - 30 logements collectifs",
+      "surface_plancher_m2": 2050,
+      "surface_habitable_m2": 1740,
+      "nb_logements": 30
+    },
+    {
+      "code": "B",
+      "libelle": "Batiment B - chauffage urbain et eau chaude sanitaire",
+      "surface_plancher_m2": 400,
+      "surface_habitable_m2": 0,
+      "nb_logements": 0
+    }
+  ],
+  "coefficients": {
+    "frais_generaux_pct": 12.0,
+    "marge_pct": 6.0,
+    "tva_pct": 20.0
+  },
+  "hypotheses": {
+    "taux_perte_par_defaut_pct": 10.0,
+    "deduire_ouvertures": true,
+    "stockage_ecs_litres_par_logement": 50,
+    "part_lots_techniques_min_pct": 25.0,
+    "part_lots_techniques_max_pct": 40.0,
+    "seuil_confiance_validation": 0.75
+  },
+  "bareme_incertitude": {
+    "APS": 15.0,
+    "APD": 10.0,
+    "DCE": 5.0
+  }
+}

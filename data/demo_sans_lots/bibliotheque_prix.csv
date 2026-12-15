@@ -1,0 +1,22 @@
+code_ouvrage;designation;aliases;lot;unite;fournitures_eur;main_oeuvre_eur;materiel_eur;code_metreur;taux_perte_pct;source;date_maj
+SP17.1;Decapage de la terre vegetale sur 20 cm;decapage terre vegetale terrassement;;m2;0.90;2.10;0.60;DECAPAGE_M2;5;Bordereau de prix interne - VRD 2026-04;2026-04-01
+SP17.2;Voirie en enrobes;voirie enrobe cour acces;;m2;18.00;12.00;9.00;VOIRIE_M2;3;Bordereau de prix interne - VRD 2026-04;2026-04-01
+SP17.3;Bordures et caniveaux beton;bordure caniveau;;ml;15.00;14.00;6.00;BORDURE_ML;2;Bordereau de prix interne - VRD 2026-04;2026-04-01
+SP17.4;Espaces verts et clotures;espaces verts engazonnement plantation;;m2;6.00;5.00;3.00;ESPACE_VERT_M2;0;Bordereau de prix interne - VRD 2026-04;2026-04-01
+SP01.1;Voiles en beton arme banches;voiles beton arme;;m2;55.00;95.00;25.00;VOILE_M2;2;Bordereau de prix interne - gros oeuvre 2026-04;2026-04-01
+SP01.2;Planchers dalle pleine en beton arme;plancher dalle pleine beton arme;;m2;42.00;58.00;18.00;PLANCHER_M2;2;Bordereau de prix interne - gros oeuvre 2026-04;2026-04-01
+SP06.1;ITE polystirene expanse 160 mm sous enduit;isolation thermique par l exterieur ite;;m2;58.00;52.00;6.00;ITE_M2;5;Bordereau de prix interne - facades 2026-04;2026-04-01
+SP06.2;Echafaudage de pied sur facades;echafaudage facade;;m2;0.00;9.00;7.00;ECHAFAUDAGE_M2;0;Bordereau de prix interne - facades 2026-04;2026-04-01
+SP06.3;Joints d'etancheite sur menuiseries exterieures;joint etancheite menuiserie;;ml;5.00;8.00;1.00;JOINT_MENUISERIE_ML;5;Bordereau de prix interne - facades 2026-04;2026-04-01
+SP09.1;Cloisons BA13 98/48 sur ossature metallique;cloison ba13 plaque de platre;;m2;16.00;22.00;3.00;CLOISON_M2;5;Bordereau de prix interne - platrerie 2026-04;2026-04-01
+SP09.2;Plafonds suspendus plaques de platre;faux plafond plafond suspendu;;m2;18.00;20.00;3.00;PLAFOND_M2;5;Bordereau de prix interne - platrerie 2026-04;2026-04-01
+SP11.1;Carrelage gres cerame;carrelage gres cerame sol ceramique;;m2;32.00;28.00;4.00;CARRELAGE_M2;8;Bordereau de prix interne - revetements 2026-04;2026-04-01
+SP13.1;Appareils sanitaires complets;appareils sanitaires lavabo wc douche;;u;380.00;220.00;20.00;APPAREIL_SANITAIRE_U;0;Bordereau de prix interne - plomberie 2026-04;2026-04-01
+SP15.1;Points lumineux et prises;point lumineux prise de courant appareillage;;u;45.00;55.00;5.00;POINT_ELEC_U;0;Bordereau de prix interne - electricite 2026-04;2026-04-01
+SP14.1;Ascenseur 8 personnes;ascenseur monte-charge;;u;38000.00;12000.00;2000.00;ASCENSEUR_U;0;Bordereau de prix interne - ascenseurs 2026-04;2026-04-01
+SP12.1;Peinture murs et plafonds;peinture acrylique murs plafonds;;m2;6.00;14.00;2.00;PEINTURE_M2;3;Bordereau de prix interne - finitions 2026-04;2026-04-01
+SP00.1;Installation de chantier, cloture et signalisation;installation de chantier base vie;;ens;4500.00;2500.00;1800.00;;0;Devis type - installation de chantier (a confirmer par l'economiste);2026-04-01
+SP05.1;Couverture bac acier;couverture toiture bac acier;;m2;22.00;28.00;12.00;COUVERTURE_M2;5;Bordereau de prix interne - couverture 2026-04;2026-04-01
+SP08.1;Fenetres PVC double vitrage;fenetre pvc double vitrage menuiserie exterieure;;u;420.00;180.00;60.00;MENUISERIE_EXT_U;0;Bordereau de prix interne - menuiseries 2026-04;2026-04-01
+SP10.1;Portes interieures alveolaires;porte interieure alveolaire;;u;210.00;160.00;20.00;PORTE_INT_U;0;Bordereau de prix interne - menuiseries 2026-04;2026-04-01
+SP11.2;Revetement de sol souple PVC;sol souple pvc;;m2;18.00;14.00;2.00;SOL_SOUPLE_M2;7;Bordereau de prix interne - revetements 2026-04;2026-04-01

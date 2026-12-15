@@ -1,0 +1,39 @@
+{
+ "code": "DEMO-SANSLOTS",
+ "nom": "Réhabilitation d'un groupe scolaire — CCTP livré sans découpage en lots",
+ "phase": "DCE",
+ "devise": "EUR",
+ "date_reference": "2026-12-13",
+ "moa": "Commune de démonstration",
+ "moe": "Agence de démonstration",
+ "batiments": [
+  {
+   "code": "A",
+   "libelle": "École élémentaire (RDC + étage) — corps principal",
+   "surface_plancher_m2": 1180.0,
+   "surface_habitable_m2": 0,
+   "nb_logements": 0
+  }
+ ],
+ "coefficients": {
+  "frais_generaux_pct": 12.0,
+  "marge_pct": 6.0,
+  "tva_pct": 20.0
+ },
+ "hypotheses": {
+  "taux_perte_par_defaut_pct": 0.0,
+  "deduire_ouvertures": true,
+  "part_lots_techniques_min_pct": 25.0,
+  "part_lots_techniques_max_pct": 40.0,
+  "seuil_confiance_validation": 0.75,
+  "perimetre_partiel": true,
+  "perimetre_chiffrage": "dossier entier, sans découpage en lots : la nomenclature de référence 0 à 17 fournit le cadre",
+  "decoupage_lots_absent": true,
+  "surface_plancher_origine": "1180 m2 (somme des surfaces de plancher des deux niveaux, à confirmer sur notice de surfaces)"
+ },
+ "bareme_incertitude": {
+  "APS": 15.0,
+  "APD": 10.0,
+  "DCE": 5.0
+ }
+}

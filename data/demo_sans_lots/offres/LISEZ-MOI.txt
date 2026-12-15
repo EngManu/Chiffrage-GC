@@ -1,0 +1,13 @@
+Offres de démonstration — données FICTIVES
+==========================================
+
+Générées à partir du chiffrage de l'agent sur ce dossier (groupe scolaire, 12 lots), avec
+des écarts volontaires pour démontrer l'analyse comparative des offres :
+
+  offre_groupe_scolaire.csv      périmètre complet, prix proches (+2 %)
+  offre_entreprise_generale.csv  un lot entier non chiffré (le dernier de la liste)
+  offre_lot_manquant.csv         une ligne non chiffrée, prix bas (-12 %)
+
+Aucun de ces fichiers n'est une offre réelle. Format attendu d'une vraie offre :
+lot;ref_cctp;designation;unite;quantite;prix_unitaire (CSV ';' ou Excel, un fichier par
+entreprise dans ce sous-dossier).

@@ -1,0 +1,9 @@
+Plan de démonstration
+=====================
+
+plan_rdc_demo.pdf est le plan FICTIF déjà utilisé par le dossier de la crèche. Il est
+réutilisé ici volontairement : ce dossier (groupe scolaire, DPGF à 12 lots) sert à montrer
+le métré « au regard » de la DPGF.
+
+Le relevé ne couvre qu'un niveau (161,99 m²) alors que la DPGF couvre tout le bâtiment :
+les écarts doivent donc apparaître, et l'agent ne les corrige pas — il les signale.

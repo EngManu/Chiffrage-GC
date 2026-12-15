@@ -1,0 +1,20 @@
+batiment;element_id;niveau;categorie;designation;surface_m2;lineaire_ml;hauteur_m;nb_unites;nb_ouvertures;surface_ouvertures_m2
+A;A-VRD-EMP;EXTERIEUR;emprise;Emprise des travaux de terrassement;900.0;0.0;0.0;0;0;0.0
+A;A-VRD-VOIRIE;EXTERIEUR;voirie;Voirie enrobees cour et acces;420.0;0.0;0.0;0;0;0.0
+A;A-VRD-BORD;EXTERIEUR;bordure;Bordures et caniveaux peripheriques;0.0;180.0;0.0;0;0;0.0
+A;A-VRD-EV;EXTERIEUR;espace_vert;Espaces verts et cour plantee;265.0;0.0;0.0;0;0;0.0
+A;A-GO-VOILE;RDC+ETAGE;voile;Voiles beton arme peripheriques et pignons;540.0;0.0;0.0;0;0;0.0
+A;A-GO-PLANCHER;RDC+ETAGE;plancher;Planchers dalles pleines RDC et etage;1180.0;0.0;0.0;0;0;0.0
+A;A-FAC-ITE;EXTERIEUR;facade_ite;Facades a isoler par l exterieur;610.0;0.0;0.0;0;24;78.0
+A;A-FAC-ECH;EXTERIEUR;echafaudage;Echafaudage de pied sur perimetre;640.0;0.0;0.0;0;0;0.0
+A;A-FAC-JOINT;EXTERIEUR;joint_menuiserie;Joints sur menuiseries exterieures;0.0;96.0;0.0;0;0;0.0
+A;A-PLA-CLOISON;RDC+ETAGE;cloison;Cloisons de distribution des salles;0.0;190.0;2.7;0;18;32.4
+A;A-PLA-PLAFOND;RDC+ETAGE;plafond;Plafonds suspendus des circulations;420.0;0.0;0.0;0;0;0.0
+A;A-SOL-CARRELAGE;RDC;sol_ceramique;Carrelage des sanitaires et offices;310.0;0.0;0.0;0;0;0.0
+A;A-PLB-SANITAIRE;RDC+ETAGE;sanitaire;Appareils sanitaires (lavabos, WC, douches);0.0;0.0;0.0;14;0;0.0
+A;A-ELE-POINT;RDC+ETAGE;point_elec;Points lumineux et prises;0.0;0.0;0.0;96;0;0.0
+A;A-ASC-ASCENSEUR;RDC+ETAGE;ascenseur;Ascenseur principal 8 personnes;0.0;0.0;0.0;1;0;0.0
+A;A-TOI-CHAR;TOITURE;toiture;Charpente et couverture bac acier;720.0;0.0;0.0;0;0;0.0
+A;A-MEX-BAIE;RDC+ETAGE;baie;Fenetres PVC double vitrage;0.0;0.0;0.0;48;0;0.0
+A;A-MIN-PORTE;RDC+ETAGE;porte_interieure;Portes interieures des salles;0.0;0.0;0.0;62;0;0.0
+A;A-SOL-SOUPLE;RDC+ETAGE;sol_souple;Sol souple PVC des circulations;780.0;0.0;0.0;0;0;0.0

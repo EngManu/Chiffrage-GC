@@ -1,0 +1,11 @@
+batiment;element_id;niveau;categorie;designation;surface_m2;lineaire_ml;hauteur_m;nb_unites;nb_ouvertures;surface_ouvertures_m2
+A;FAC-BLB;Facades;enduit_blanc;Enduit monocouche blanc bleute - 4 facades (plan p.9, ech. 1:125);243.8933;0;0;0;0;41.10461
+A;FAC-DOR;Facades;enduit_dore;Enduit monocouche dore chaud - 4 facades (plan p.9);62.95541;0;0;0;0;13.75175
+A;FAC-GRI;Facades;enduit_gris;Enduit monocouche gris froid - 4 facades (plan p.9);11.79208;0;0;0;0;0.908263
+A;TAB-BLB;Facades;tableau_blanc;Tableaux et voussures des baies - teinte blanc bleute;0;95.1115;0;0;0;0
+A;TAB-DOR;Facades;tableau_dore;Tableaux et voussures des baies - teinte dore chaud;0;25.07015;0;0;0;0
+A;TAB-GRI;Facades;tableau_gris;Tableaux et voussures des baies - teinte gris froid;0;2.178408;0;0;0;0
+A;ARE-ANG;Facades;arete_angle;Aretes d'angle saillantes des volumes;0;25.10707;0;0;0;0
+A;JNT-MEN;Facades;joint_menuiserie;Perimetre des menuiseries exterieures;0;159.5591;0;0;0;0
+A;SOU-ETA;Facades;enduit_etanche;Lineaire de soubassement en enduit etanche;0;110.0834;0;0;0;0
+A;ECH-FAC;Facades;echafaudage;Developpe des facades a traiter;332.93;0;0;0;0;0

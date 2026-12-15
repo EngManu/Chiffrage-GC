@@ -1,0 +1,58 @@
+code_ouvrage;designation;aliases;lot;unite;fournitures_eur;main_oeuvre_eur;materiel_eur;code_metreur;taux_perte_pct;source;date_maj
+T01.1;Decapage de la terre vegetale sur 20 cm;decapage terre vegetale;01;m2;1.40;2.60;0.00;DECAPAGE_M2;0;Biblio interne - etude de prix VRD 2026-03;2026-03-01
+T01.2;Fouilles en rigole pour semelles filantes;fouilles rigole semelle;01;ml;7.00;15.00;1.00;FOUILLE_ML;0;Biblio interne - etude de prix VRD 2026-03;2026-03-01
+T01.3;Reseaux VRD eaux pluviales;reseau vrd ep;01;ml;20.00;24.00;2.00;RESEAU_VRD_ML;5;Biblio interne - VRD 2026-03;2026-03-01
+T01.4;Voirie en enrobes;voirie enrobe chaussee parking;01;m2;34.00;24.00;4.00;VOIRIE_M2;5;Biblio interne - VRD 2026-03;2026-03-01
+T01.5;Bordures et caniveaux beton;bordure caniveau;01;ml;20.00;16.00;2.00;BORDURE_ML;3;Biblio interne - VRD 2026-03;2026-03-01
+T01.6;Espaces verts et clotures;espace vert cloture;01;m2;11.00;10.00;1.00;ESPACE_VERT_M2;0;Biblio interne - VRD 2026-03;2026-03-01
+T01.7;Branchements et regards de raccordement;branchement regard;01;ens;8000.00;3500.00;500.00;BRANCHEMENT_ENS;0;Devis terrassier TRR-2026-006;2026-03-02
+T02.1;Semelles filantes en beton arme;semelle filante ba;02;ml;64.00;87.00;6.00;BETON_ML;0;Biblio interne - gros oeuvre IDF 2026-01;2026-01-15
+T02.2;Voiles en beton arme banches;voile ba banche;02;m2;93.00;117.00;9.00;VOILE_M2;2;Biblio interne - gros oeuvre IDF 2026-01;2026-01-15
+T02.3;Planchers dalle pleine en beton arme;plancher dalle pleine;02;m2;82.00;98.00;8.00;PLANCHER_M2;2;Biblio interne - gros oeuvre IDF 2026-01;2026-01-15
+T02.4;Poteaux en beton arme;poteau ba;02;u;360.00;540.00;30.00;POTEAU_U;0;Biblio interne - gros oeuvre IDF 2026-01;2026-01-15
+T02.5;Escalier prefabrique en beton arme;escalier prefabrique;02;u;3600.00;2400.00;270.00;ESCALIER_U;0;Biblio interne - gros oeuvre IDF 2026-01;2026-01-15
+T03.1;Charpente bois traditionnelle;charpente bois fermettes;03;m2;51.00;42.00;4.00;CHARPENTE_M2;5;Biblio interne - charpente 2026-02;2026-02-01
+T03.2;Couverture bac acier;couverture bac acier;03;m2;34.00;28.00;3.00;COUVERTURE_M2;5;Biblio interne - couverture 2026-02;2026-02-01
+T03.3;Zinguerie cheneaux et descentes EP;zinguerie cheneaux descentes;03;ml;38.00;42.00;3.00;ZINGUERIE_ML;3;Biblio interne - couverture 2026-02;2026-02-01
+T04.1;ITE polystirene expanse 160 mm sous enduit;ite pse sous enduit isolation exterieure;04;m2;66.00;70.00;4.00;ITE_M2;10;Biblio interne - facade IDF 2026-02;2026-02-10
+T04.2;Bardage bois sur ossature;bardage bois;04;m2;77.00;69.00;4.00;BARDAGE_M2;10;Biblio interne - facade IDF 2026-02;2026-02-10
+T04.3;Appuis de baie prefabriques;appui de baie;04;ml;45.00;33.00;2.00;APPUI_ML;3;Biblio interne - facade IDF 2026-02;2026-02-10
+T05.1;Fenetres PVC double vitrage;fenetre pvc double vitrage;05;u;560.00;165.00;15.00;MENUISERIE_EXT_U;0;Devis fournisseur MEN-2026-014;2026-02-20
+T05.2;Portes-fenetres coulissantes aluminium;porte fenetre coulissante;05;u;1180.00;385.00;25.00;PF_COULISSANT_U;0;Devis fournisseur MEN-2026-014;2026-02-20
+T05.3;Volets roulants motorises;volet roulant motorise occultation;05;u;330.00;130.00;10.00;OCCULTATION_U;0;Devis fournisseur MEN-2026-014;2026-02-20
+T06.1;Cloisons BA13 98/48 sur ossature metallique;cloison ba13 98 48 platre;06;m2;18.00;24.00;1.50;CLOISON_M2;5;Biblio interne - platrerie 2026-01;2026-01-20
+T06.2;Doublage BA13 sur ossature metallique;doublage ba13;06;m2;16.00;20.00;1.20;DOUBLAGE_M2;5;Biblio interne - platrerie 2026-01;2026-01-20
+T06.3;Plafonds suspendus plaques de platre;plafond suspendu;06;m2;17.00;22.00;1.50;PLAFOND_M2;5;Biblio interne - platrerie 2026-01;2026-01-20
+T06.4;Gaines techniques habillees;gaine technique habillage;06;ml;24.00;30.00;2.00;GAINE_ML;3;Biblio interne - platrerie 2026-01;2026-01-20
+T07.1;Portes interieures alveolaires;porte interieure alveolaire;07;u;210.00;130.00;10.00;PORTE_INT_U;0;Devis fournisseur MEN-2026-021;2026-03-05
+T07.2;Blocs-portes palieres coupe-feu;porte paliere cf;07;u;780.00;320.00;20.00;PORTE_PALIERE_U;0;Devis fournisseur MEN-2026-021;2026-03-05
+T07.3;Placards et rangements;placard rangement;07;u;620.00;280.00;15.00;PLACARD_U;0;Devis fournisseur MEN-2026-021;2026-03-05
+T08.1;Chape fluide anhydrite;chape fluide anhydrite;08;m2;20.00;16.00;2.00;CHAPE_M2;5;Biblio interne - second oeuvre 2026-02;2026-02-15
+T08.2;Revetement de sol souple PVC;sol souple pvc;08;m2;19.00;14.00;1.00;SOL_SOUPLE_M2;10;Biblio interne - second oeuvre 2026-02;2026-02-15
+T08.3;Carrelage gres cerame;carrelage gres cerame;08;m2;38.00;42.00;2.00;CARRELAGE_M2;10;Biblio interne - second oeuvre 2026-02;2026-02-15
+T08.4;Peinture murs et plafonds;peinture murs plafonds;08;m2;4.00;11.50;0.50;PEINTURE_M2;3;Biblio interne - second oeuvre 2026-02;2026-02-15
+T09.1;Distribution EFS ECS en PER;distribution efs ecs per;09;ml;13.00;22.00;1.00;RESEAU_ML;5;Biblio interne - plomberie 2026-01;2026-01-25
+T09.2;Appareils sanitaires complets;appareils sanitaires;09;u;780.00;380.00;20.00;APPAREIL_SANITAIRE_U;0;Biblio interne - plomberie 2026-01;2026-01-25
+T09.3;Colonnes montantes EU EV;colonne montante eu ev;09;ml;33.00;41.00;2.00;COLONNE_ML;3;Biblio interne - plomberie 2026-01;2026-01-25
+T09.4;Robinetterie et accessoires sanitaires;robinetterie accessoires;09;lgt;350.00;230.00;10.00;ROBINETTERIE_U;0;Biblio interne - plomberie 2026-01;2026-01-25
+T09.5;Reseaux d'evacuation EU EV et ventilation primaire;evacuation eu ev ventilation;09;ml;14.00;24.00;2.00;EVAC_ML;3;Biblio interne - plomberie 2026-01;2026-01-25
+T10.1;Sous-station de production de chaleur collective;sous station production chaleur;10;ens;16000.00;8600.00;400.00;SOUS_STATION_ENS;0;Devis process CVC-2026-008;2026-02-28
+T10.2;Radiateurs a eau chaude;radiateur eau chaude;10;u;320.00;175.00;10.00;RADIATEUR_U;0;Devis process CVC-2026-008;2026-02-28
+T10.3;VMC double flux collective;vmc double flux;10;ens;17000.00;7600.00;400.00;VMC_ENS;0;Devis process CVC-2026-008;2026-02-28
+T10.4;Reseau de distribution ECS et bouclage;reseau distribution ecs bouclage;10;ml;19.00;29.00;2.00;BOUCLAGE_ML;5;Devis process CVC-2026-008;2026-02-28
+T10.5;Reseau de distribution de chauffage;reseau distribution chauffage;10;ml;22.00;34.00;2.00;RESEAU_CHAUFF_ML;5;Devis process CVC-2026-008;2026-02-28
+T10.6;Desenfumage et regulation GTB;desenfumage regulation gtb;10;ens;30000.00;15000.00;1000.00;GTB_ENS;0;Devis process CVC-2026-008;2026-02-28
+T11.1;Tableau general basse tension TGBT;tableau electrique tgbt;11;u;3500.00;1480.00;70.00;TGBT_U;0;Biblio interne - electricite 2026-01;2026-01-30
+T11.2;Tableaux divisionnaires par logement;tableau divisionnaire logement;11;u;680.00;310.00;20.00;TABLEAU_DIV_U;0;Biblio interne - electricite 2026-01;2026-01-30
+T11.3;Points lumineux et prises;point lumineux prise;11;u;38.00;45.00;2.00;POINT_ELEC_U;0;Biblio interne - electricite 2026-01;2026-01-30
+T11.4;Colonnes montantes electriques;colonne montante electrique;11;ml;40.00;34.00;2.00;COLONNE_ELEC_ML;3;Biblio interne - electricite 2026-01;2026-01-30
+T11.5;Alimentation des communs et eclairage exterieur;alimentation communs eclairage exterieur;11;ens;11000.00;5800.00;200.00;ELEC_COMMUNS_ENS;0;Biblio interne - electricite 2026-01;2026-01-30
+T11.6;Courants faibles VDI et interphonie;courants faibles vdi interphonie;11;ens;20000.00;8800.00;200.00;VDI_ENS;0;Devis fournisseur ELEC-2026-019;2026-02-12
+T12.1;Ascenseur 8 personnes;ascenseur 8 personnes;12;u;38000.00;13000.00;1000.00;ASCENSEUR_U;0;Devis ascensoriste ASC-2026-003;2026-02-05
+T12.2;Gaine et local de machinerie;gaine local machinerie;12;ens;9000.00;7000.00;400.00;GAINE_MACHINERIE_ENS;0;Devis ascensoriste ASC-2026-003;2026-02-05
+T13.1;Sous-station de chauffage urbain 210 kW;sous station chauffage urbain;13;ens;;;;SOUS_STATION_CU_ENS;0;Fourchette 30 000 a 35 000 EUR par extrapolation du palier 150-200 kW - a confirmer par devis;2026-03-10
+T13.2;Droits de raccordement au reseau de chaleur urbain;droits raccordement chauffage urbain;13;ens;;;;DROITS_RACCORDEMENT_ENS;0;Barème concessionnaire 27 750 a 94 500 EUR selon police d abonnement - a confirmer;2026-03-10
+T13.3;Ballons de stockage ECS 1 500 litres;ballon stockage ecs;13;u;7600.00;1800.00;100.00;BALLON_ECS_U;0;Devis process CVC-2026-011;2026-03-08
+T13.4;Rechauffage du bouclage ECS;rechauffage bouclage ecs;13;ens;15000.00;8800.00;200.00;RECH_ECS_ENS;0;Devis process CVC-2026-011;2026-03-08
+T14.1;Charpente metallique;charpente metallique;14;t;2100.00;1400.00;120.00;CHARPENTE_METAL_T;3;Biblio interne - charpente metal 2026-02;2026-02-01
+T14.2;Bardage double peau;bardage double peau;14;m2;38.00;32.00;2.00;BARDAGE_M2;10;Biblio interne - bardage 2026-02;2026-02-01
