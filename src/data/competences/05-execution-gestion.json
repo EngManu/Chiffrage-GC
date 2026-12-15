@@ -1,0 +1,257 @@
+[
+  {
+    "id": "planning-ordonnancement",
+    "nom": "Planning et ordonnancement",
+    "famille": "Exécution & gestion",
+    "icone": "📅",
+    "lots": ["00"],
+    "resume": "Construit un planning réaliste : enchaînements, chemin critique, cadences, aléas climatiques et jalons contractuels.",
+    "quand": [
+      "Il faut produire un planning contractuel ou d'exécution",
+      "Une date de livraison est imposée",
+      "Il faut arbitrer entre effectifs et durée"
+    ],
+    "methode": [
+      "Découper en tâches de durée maîtrisée (2 à 10 jours ouvrés), rattachées à un lot",
+      "Établir les dépendances : fin-début, chevauchements autorisés, contraintes de séchage et de décoffrage",
+      "Calculer le chemin critique : toute tâche dont le retard décale la livraison",
+      "Appliquer les cadences : heures productives par jour, nombre d'équipes, jours ouvrés réels",
+      "Ajouter les aléas : intempéries (1 à 3 mois non travaillés selon le lot), congés, délais de livraison fournisseurs",
+      "Vérifier la cohérence avec les pénalités et poser les jalons de paiement"
+    ],
+    "formules": [
+      {"nom": "Durée d'une tâche", "expression": "quantité / (cadence × effectif)", "note": "cadence en unité/heure ou m²/jour"},
+      {"nom": "Marge totale", "expression": "date au plus tard − date au plus tôt", "note": "marge nulle = tâche critique"},
+      {"nom": "Effectif nécessaire", "expression": "quantité / (cadence × durée disponible)", "note": "à comparer à l'effectif réel"},
+      {"nom": "Décalage climatique", "expression": "jours calendaires × (1 − taux de jours travaillables)", "note": "gros œuvre : 80 à 88 %"}
+    ],
+    "controles": [
+      {"point": "Chemin critique identifié et documenté", "gravite": "majeur", "ref": "gestion de projet"},
+      {"point": "Durées cohérentes avec les cadences et l'effectif", "gravite": "bloquant", "ref": "cohérence interne"},
+      {"point": "Aléas climatiques et jours fériés intégrés", "gravite": "majeur", "ref": "calendrier"},
+      {"point": "Délais de livraison fournisseurs pris en compte", "gravite": "majeur", "ref": "approvisionnement"},
+      {"point": "Jalons contractuels repérés", "gravite": "mineur", "ref": "CCAP"}
+    ],
+    "erreurs": [
+      "Enchaîner tous les lots en série sans chevauchement",
+      "Oublier les temps de séchage et de décoffrage",
+      "Planifier 100 % de jours travaillables",
+      "Ignorer la disponibilité réelle des équipes"
+    ],
+    "questions": [
+      "Quelle date de livraison contractuelle ?",
+      "Quels effectifs sont disponibles par lot ?",
+      "Y a-t-il des contraintes d'accès ou de phasage ?",
+      "Quels jalons de paiement ?"
+    ],
+    "livrables": ["Planning Gantt", "Liste des tâches critiques", "Histogramme des effectifs"],
+    "ratios": [
+      {"poste": "Maison individuelle 120 m²", "valeur": "8 – 12", "unite": "mois"},
+      {"poste": "Jours travaillables gros œuvre", "valeur": "80 – 88", "unite": "%"},
+      {"poste": "Jours travaillables finitions", "valeur": "92 – 96", "unite": "%"}
+    ]
+  },
+  {
+    "id": "suivi-financier-chantier",
+    "nom": "Suivi financier de chantier",
+    "famille": "Exécution & gestion",
+    "icone": "📈",
+    "lots": ["00"],
+    "resume": "Suit le budget, la avancement et la marge en cours de chantier : situations, travaux supplémentaires, dérives et reste-à-faire.",
+    "quand": [
+      "Chantier en cours avec situations mensuelles",
+      "Apparition de travaux supplémentaires",
+      "Il faut anticiper une dérive de marge"
+    ],
+    "methode": [
+      "Établir le budget de référence par lot (vente et coût)",
+      "Mesurer l'avancement physique par lot (pourcentage ou quantités réalisées)",
+      "Calculer le coût engagé et le reste-à-faire, puis le coût final prévisionnel",
+      "Comparer marge prévisionnelle et marge initiale ; expliquer chaque écart",
+      "Traiter les travaux supplémentaires : devis, avenant, ou renoncement écrit",
+      "Suivre les situations, les retenues de garantie et les délais de paiement"
+    ],
+    "formules": [
+      {"nom": "Avancement", "expression": "quantités réalisées / quantités du marché", "note": "par lot puis pondéré par le montant"},
+      {"nom": "Coût final prévisionnel", "expression": "engagé + reste-à-faire", "note": "recalculé chaque mois"},
+      {"nom": "Marge prévisionnelle", "expression": "(vente − coût final) / vente", "note": "alerte si dérive > 2 points"},
+      {"nom": "Retenue de garantie", "expression": "5 % × montant des situations", "note": "libérée après le délai de garantie"},
+      {"nom": "Délai de paiement", "expression": "date de valeur − date de facture", "note": "pénalités de retard à appliquer"}
+    ],
+    "controles": [
+      {"point": "Budget de référence figé et versionné", "gravite": "bloquant", "ref": "gestion de projet"},
+      {"point": "Avancement mesuré sur quantités, pas au ressenti", "gravite": "majeur", "ref": "bonne pratique"},
+      {"point": "Travaux supplémentaires couverts par un écrit", "gravite": "bloquant", "ref": "NF P 03-001 / CCP"},
+      {"point": "Retenue de garantie et cautions suivies", "gravite": "majeur", "ref": "loi 71-584"},
+      {"point": "Dérive de marge > 2 points expliquée", "gravite": "majeur", "ref": "contrôle de gestion"}
+    ],
+    "erreurs": [
+      "Facturer à l'avancement du temps passé et non du réalisé",
+      "Exécuter des travaux supplémentaires sans écrit",
+      "Oublier la retenue de garantie dans la trésorerie",
+      "Ne pas réviser les prix alors que le marché le permet"
+    ],
+    "questions": [
+      "Quelle périodicité de situation ?",
+      "Quelles pénalités de retard ?",
+      "Quel délai de garantie et de parfait achèvement ?",
+      "Quelles provisions pour travaux supplémentaires ?"
+    ],
+    "livrables": ["Tableau de bord de marge", "Situation mensuelle", "Registre des travaux supplémentaires"],
+    "ratios": [
+      {"poste": "Alerte de dérive de marge", "valeur": "> 2", "unite": "points"},
+      {"poste": "Provision aléas chantier", "valeur": "2 – 5", "unite": "% du marché"},
+      {"poste": "Délai de parfait achèvement", "valeur": "12", "unite": "mois"}
+    ]
+  },
+  {
+    "id": "securite-sps",
+    "nom": "Sécurité et coordination SPS",
+    "famille": "Réglementaire & sécurité",
+    "icone": "🦺",
+    "lots": ["00"],
+    "resume": "Identifie les obligations de sécurité et les moyens à chiffrer : protections collectives, échafaudages, PPSPS, coordination SPS.",
+    "quand": [
+      "Chantier avec plusieurs entreprises",
+      "Travaux en hauteur, fouilles, coactivité",
+      "Chiffrage des installations de chantier"
+    ],
+    "methode": [
+      "Identifier le régime : opération de bâtiment, génie civil, ou travaux dangereux ; présence d'un CSPS selon seuils",
+      "Lister les risques par phase : chute de hauteur, fouille, manutention, électrique, amiante, coactivité",
+      "Chiffrer les protections collectives avant les EPI : garde-corps, filets, échafaudages, étaiements, blindages",
+      "Prévoir installations de chantier : base vie, sanitaires, vestiaires, clôtures, signalisation, accès pompiers",
+      "Établir le PPSPS et le plan d'installation de chantier, prévoir les réunions de coordination",
+      "Contrôler la conformité des sous-traitants (habilitations, PPSPS, accueil sécurité)"
+    ],
+    "formules": [
+      {"nom": "Surface d'échafaudage", "expression": "S façade × 1,0 à 1,3", "note": "majoration pour décrochements"},
+      {"nom": "Effectif de pointe", "expression": "Σ effectifs simultanés par lot", "note": "dimensionne base vie et sanitaires"},
+      {"nom": "Coût installations de chantier", "expression": "2 à 6 % du montant des travaux", "note": "selon taille et durée"}
+    ],
+    "controles": [
+      {"point": "Protections collectives chiffrées (échafaudage, garde-corps, filets)", "gravite": "bloquant", "ref": "Code du travail R4323"},
+      {"point": "Installations de chantier dimensionnées", "gravite": "majeur", "ref": "Code du travail R4228"},
+      {"point": "PPSPS et coordination SPS prévus", "gravite": "bloquant", "ref": "Code du travail L4532-2"},
+      {"point": "Habilitations et accueil sécurité des intervenants", "gravite": "majeur", "ref": "Code du travail R4141"},
+      {"point": "Repérage amiante avant travaux si bâti ancien", "gravite": "bloquant", "ref": "Code du travail R4412-97"}
+    ],
+    "erreurs": [
+      "Chiffrer les EPI au lieu des protections collectives",
+      "Oublier la coordination SPS dans les petits chantiers à coactivité",
+      "Négliger les fouilles non blindées",
+      "Démarrer sans repérage amiante en rénovation"
+    ],
+    "questions": [
+      "Y a-t-il un CSPS désigné ?",
+      "Quelles phases ont de la coactivité ?",
+      "Un repérage amiante est-il fourni ?",
+      "Quelles contraintes d'accès et de voirie ?"
+    ],
+    "livrables": ["Plan d'installation de chantier", "PPSPS", "Chiffrage des protections collectives"],
+    "ratios": [
+      {"poste": "Installations de chantier", "valeur": "2 – 6", "unite": "% des travaux"},
+      {"poste": "Échafaudage de façade", "valeur": "12 – 28", "unite": "€/m² de façade"},
+      {"poste": "Coordination SPS", "valeur": "0,3 – 1,0", "unite": "% des travaux"}
+    ]
+  },
+  {
+    "id": "dechets-economie-circulaire",
+    "nom": "Déchets et économie circulaire",
+    "famille": "Exécution & gestion",
+    "icone": "♻️",
+    "lots": ["00", "10"],
+    "resume": "Chiffre la gestion des déchets de chantier : tri, contenants, évacuations, traçabilité et réemploi, avec les obligations réglementaires.",
+    "quand": [
+      "Tout chantier produisant des déchets (neuf ou rénovation)",
+      "Dépose et démolition",
+      "Objectif de valorisation imposé au marché"
+    ],
+    "methode": [
+      "Estimer les volumes par flux : gravats, bois, métaux, plâtres, emballages, DEEE, déchets dangereux",
+      "Dimensionner les contenants et la fréquence d'enlèvement selon la durée et la place disponible",
+      "Chiffrer les bennes, le transport et les coûts de dépôt ou de valorisation (filières REP)",
+      "Prévoir le tri à la source, la signalétique et le registre de suivi des déchets",
+      "Identifier les possibilités de réemploi (terres, tuiles, pavés) et les plateformes locales",
+      "Prévoir le diagnostic PEMD en rénovation significative"
+    ],
+    "formules": [
+      {"nom": "Volume de gravats", "expression": "surface démolie × épaisseur × foisonnement 1,3 à 1,5", "note": "puis conversion en bennes de 3 à 7 m³"},
+      {"nom": "Nombre de bennes", "expression": "volume total / volume de benne", "note": "ajouter une benne par flux trié"},
+      {"nom": "Taux de valorisation", "expression": "masse valorisée / masse totale", "note": "objectif réglementaire croissant"}
+    ],
+    "controles": [
+      {"point": "Flux de déchets identifiés et chiffrés", "gravite": "majeur", "ref": "loi AGEC / décret 2020-1817"},
+      {"point": "Contenants et évacuations prévus", "gravite": "majeur", "ref": "bonne pratique chantier"},
+      {"point": "Diagnostic PEMD en rénovation significative", "gravite": "bloquant", "ref": "décret 2020-1817"},
+      {"point": "Traçabilité et registre de suivi prévus", "gravite": "majeur", "ref": "décret 2021-1344"}
+    ],
+    "erreurs": [
+      "Oublier les déchets dans le chiffrage ou les sous-estimer",
+      "Mélanger les flux et perdre la valorisation",
+      "Négliger les déchets dangereux (amiante, plomb, peintures)"
+    ],
+    "questions": [
+      "Quelle surface et quelles démolitions ?",
+      "Quel objectif de valorisation ?",
+      "Un diagnostic PEMD ou amiante existe-t-il ?",
+      "Quelle place pour les bennes sur site ?"
+    ],
+    "livrables": ["Estimation des flux", "Plan de tri", "Bordereau de suivi des déchets"],
+    "ratios": [
+      {"poste": "Déchets de démolition", "valeur": "0,6 – 1,2", "unite": "m³/m² démoli"},
+      {"poste": "Benne et évacuation", "valeur": "250 – 600", "unite": "€/benne"},
+      {"poste": "Coût déchets en neuf", "valeur": "1 – 3", "unite": "% des travaux"}
+    ]
+  },
+  {
+    "id": "sous-traitance-achats",
+    "nom": "Sous-traitance et achats",
+    "famille": "Exécution & gestion",
+    "icone": "🤝",
+    "lots": ["00"],
+    "resume": "Organise la sous-traitance et les achats : mise en concurrence, contractualisation, paiement direct et garantie de paiement.",
+    "quand": [
+      "Un lot est confié à un sous-traitant",
+      "Il faut comparer plusieurs offres fournisseurs",
+      "Marché public avec obligation d'acceptation et de paiement direct"
+    ],
+    "methode": [
+      "Définir le périmètre exact du lot sous-traité, avec limites de prestations et interfaces",
+      "Mettre en concurrence sur un cadre identique (mêmes quantités, mêmes exigences)",
+      "Comparer en niveau de prix : écarts, postes manquants, hypothèses, options",
+      "Vérifier la capacité du sous-traitant : qualifications, assurances, références, capacité financière",
+      "Contractualiser : prix, délais, pénalités, retenue, garanties, obligations de moyens",
+      "En marché public : demander l'acceptation du sous-traitant et les conditions de paiement, acter la garantie de paiement"
+    ],
+    "formules": [
+      {"nom": "Écart de prix", "expression": "(prix offre − prix référence) / prix référence", "note": "à analyser poste par poste"},
+      {"nom": "Taux de sous-traitance", "expression": "montant sous-traité / montant du marché", "note": "plafonds possibles au CCAP"},
+      {"nom": "Caution de garantie de paiement", "expression": "montant du contrat de sous-traitance", "note": "à obtenir avant tout paiement direct"}
+    ],
+    "controles": [
+      {"point": "Périmètre et interfaces écrits, sans zone grise", "gravite": "bloquant", "ref": "contrat de sous-traitance"},
+      {"point": "Qualifications et assurances vérifiées", "gravite": "bloquant", "ref": "loi 75-1334"},
+      {"point": "Acceptation du sous-traitant en marché public", "gravite": "bloquant", "ref": "CCP L2193-2"},
+      {"point": "Garantie de paiement obtenue avant paiement direct", "gravite": "bloquant", "ref": "CCP R2193-12"},
+      {"point": "Comparaison à périmètre identique", "gravite": "majeur", "ref": "bonne pratique achats"}
+    ],
+    "erreurs": [
+      "Comparer des offres aux périmètres différents",
+      "Oublier la clause de pénalités dans le contrat de sous-traitance",
+      "Payer directement sans garantie de paiement en marché public"
+    ],
+    "questions": [
+      "Quel périmètre exact et quelles interfaces ?",
+      "Quelles qualifications et assurances exigées ?",
+      "Marché public avec paiement direct ?",
+      "Quel taux de sous-traitance autorisé ?"
+    ],
+    "livrables": ["Tableau comparatif des offres", "Contrat de sous-traitance", "Dossier d'acceptation et garantie de paiement"],
+    "ratios": [
+      {"poste": "Taux de sous-traitance courant", "valeur": "20 – 60", "unite": "% du marché"},
+      {"poste": "Marge sur sous-traitance", "valeur": "5 – 12", "unite": "%"},
+      {"poste": "Retenue sur sous-traitant", "valeur": "5", "unite": "%"}
+    ]
+  }
+]

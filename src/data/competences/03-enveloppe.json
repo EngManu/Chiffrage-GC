@@ -1,0 +1,263 @@
+[
+  {
+    "id": "charpente-couverture",
+    "nom": "Charpente et couverture (DTU 31.1 / 31.2 / 40.1)",
+    "famille": "Enveloppe",
+    "icone": "🏠",
+    "lots": ["04"],
+    "resume": "Chiffre charpente bois et couverture : surfaces de rampant, pureaux, faîtages, écrans, isolation et heures de pose.",
+    "quand": [
+      "Toiture neuve en tuile, ardoise ou bac acier",
+      "Réfection de couverture ou de charpente",
+      "Vérification d'un quantitatif de toiture"
+    ],
+    "methode": [
+      "Calculer la surface de rampant à partir des pentes réelles (ne jamais utiliser la surface projetée)",
+      "Lister la charpente : fermes, pannes, chevrons, voliges, contreventements, selon la portée et l'entraxe",
+      "Chiffrer la couverture : tuiles ou ardoises (+ 5 % de casse), liteaux, écran de sous-toiture, faîtage, rives, closoirs, noues",
+      "Prévoir zinguerie : gouttières, descentes, chéneaux, avec le développement et les fixations",
+      "Intégrer les sujétions : cheminée, fenêtres de toit, sorties de toiture, échafaudage et garde-corps",
+      "Vérifier la ventilation de la toiture et la compatibilité isolation / écran"
+    ],
+    "formules": [
+      {"nom": "Surface de rampant", "expression": "S projetée / cos(pente)", "note": "pente 30° → facteur 1,155 ; 45° → 1,414"},
+      {"nom": "Longueur de rampant", "expression": "largeur du versant / cos(pente)", "note": "pour le calcul des chevrons et de la volige"},
+      {"nom": "Nombre de tuiles", "expression": "S rampant × nb au m² (11 à 22)", "note": "dépend du modèle, majorer 5 %"},
+      {"nom": "Liteaux", "expression": "S rampant / entraxe × 1,05", "note": "entraxe 0,32 à 0,45 m"},
+      {"nom": "Développement de gouttière", "expression": "longueur d'égout + 2 × abouts", "note": "descentes tous les 10 à 15 m"}
+    ],
+    "controles": [
+      {"point": "Pente conforme au DTU et au matériau", "gravite": "bloquant", "ref": "DTU 40.11 / 40.21"},
+      {"point": "Écran de sous-toiture et ventilation prévus", "gravite": "majeur", "ref": "DTU 40.x / RE 2020"},
+      {"point": "Zinguerie et évacuation des eaux dimensionnées", "gravite": "majeur", "ref": "DTU 40.5 / NF EN 12056"},
+      {"point": "Traitement des points singuliers (noues, faîtage, rives, pénétrations)", "gravite": "majeur", "ref": "DTU couverture"},
+      {"point": "Échafaudage et sécurités de toiture chiffrés", "gravite": "bloquant", "ref": "Code du travail R4323-69"}
+    ],
+    "erreurs": [
+      "Chiffrer au m² projeté et sous-estimer de 15 à 40 % de surface",
+      "Oublier la zinguerie, souvent 10 à 15 % du lot",
+      "Négliger les points singuliers et les reprises d'étanchéité",
+      "Choisir une couverture non compatible avec la pente"
+    ],
+    "questions": [
+      "Quelle pente par versant et quel matériau de couverture ?",
+      "Charpente traditionnelle, fermettes ou préfabriquée ?",
+      "Quelle isolation en toiture et quel R ?",
+      "Y a-t-il des pénétrations (cheminée, VMC, fenêtres de toit) ?"
+    ],
+    "livrables": ["Quantitatif couverture par versant", "Plan de charpente", "Liste des points singuliers"],
+    "ratios": [
+      {"poste": "Couverture tuile avec charpente", "valeur": "110 – 200", "unite": "€/m²"},
+      {"poste": "Couverture bac acier", "valeur": "70 – 130", "unite": "€/m²"},
+      {"poste": "Zinguerie", "valeur": "10 – 15", "unite": "% du lot couverture"}
+    ]
+  },
+  {
+    "id": "etancheite-dtu43",
+    "nom": "Étanchéité (DTU 43.1 / 43.5)",
+    "famille": "Enveloppe",
+    "icone": "💧",
+    "lots": ["04", "08"],
+    "resume": "Chiffre toitures-terrasses, relevés, protection, isolation et évacuations d'eaux pluviales, avec la gestion des points singuliers.",
+    "quand": [
+      "Toiture-terrasse, balcon, loggia",
+      "Étanchéité de sous-sol ou de cuvelage",
+      "Réfection d'une étanchéité existante"
+    ],
+    "methode": [
+      "Identifier le support : béton, bois, métal, existant avec diagnostic d'adhérence",
+      "Choisir le système : bicouche bitume, membrane synthétique (PVC, TPO), résine liquide",
+      "Chiffrer surface courante + relevés (hauteur de relevé × linéaire) + points singuliers (EEP, noues, pénétrations)",
+      "Prévoir pare-vapeur, isolation, protection lourde ou autoprotection, et les relevés avec bande porte-solin",
+      "Dimensionner les évacuations d'eaux pluviales selon la surface et la pluviométrie",
+      "Intégrer les accès, garde-corps, échafaudage et l'évacuation des gravats en réfection"
+    ],
+    "formules": [
+      {"nom": "Surface d'étanchéité", "expression": "S courante + Σ (linéaire relevé × hauteur)", "note": "relevé 0,15 m minimum, 0,25 m si accessible"},
+      {"nom": "Développement de relevé", "expression": "L × h", "note": "h = 0,15 m + hauteur d'isolation + protection"},
+      {"nom": "Débit d'eaux pluviales", "expression": "Q = i × S × C", "note": "i intensité en l/s/ha, C coefficient de ruissellement ≈ 0,9"},
+      {"nom": "Nombre d'EEP", "expression": "1 pour 250 à 400 m² selon zone", "note": "vérifier DTU 43.1 selon région"}
+    ],
+    "controles": [
+      {"point": "Pentes d'évacuation ≥ 1 % (ou 0,5 % selon système)", "gravite": "bloquant", "ref": "DTU 43.1"},
+      {"point": "Relevés et bandes porte-solin prévus", "gravite": "majeur", "ref": "DTU 43.1"},
+      {"point": "Protection de l'étanchéité (lourde ou autoprotégée)", "gravite": "majeur", "ref": "DTU 43.1"},
+      {"point": "Évacuations dimensionnées et protégées par crapaudines", "gravite": "majeur", "ref": "DTU 43.1 / NF EN 12056"},
+      {"point": "Support sec, propre et compatible (diagnostic en réfection)", "gravite": "bloquant", "ref": "DTU 43.1"}
+    ],
+    "erreurs": [
+      "Oublier les relevés et points singuliers (souvent 20 à 30 % du poste)",
+      "Chiffrer une étanchéité sans protection ni isolation",
+      "Ignorer l'existant : dépose, gravats, diagnostic d'amiante"
+    ],
+    "questions": [
+      "Quel support et quel système d'étanchéité ?",
+      "Toiture accessible, technique ou végétalisée ?",
+      "Faut-il déposer l'ancienne étanchéité ?",
+      "Quelle pente existante et quelles évacuations ?"
+    ],
+    "livrables": ["Plan d'étanchéité", "Détail des points singuliers", "Quantitatif EEP"],
+    "ratios": [
+      {"poste": "Étanchéité bicouche + isolation", "valeur": "55 – 110", "unite": "€/m²"},
+      {"poste": "Relevé d'étanchéité", "valeur": "20 – 45", "unite": "€/ml"},
+      {"poste": "Dépose d'ancienne étanchéité", "valeur": "12 – 30", "unite": "€/m²"}
+    ]
+  },
+  {
+    "id": "isolation-re2020",
+    "nom": "Isolation et exigences RE 2020",
+    "famille": "Enveloppe",
+    "icone": "🌡️",
+    "lots": ["04", "06", "07"],
+    "resume": "Chiffre les isolants et vérifie les résistances thermiques, l'étanchéité à l'air et les points faibles de l'enveloppe selon la RE 2020.",
+    "quand": [
+      "Construction neuve soumise à la RE 2020",
+      "Rénovation avec objectif de performance",
+      "Vérification du R annoncé dans un devis"
+    ],
+    "methode": [
+      "Identifier la paroi et le R exigé : combles perdus R ≥ 7 à 8, rampants R ≥ 6, murs R ≥ 4, plancher bas R ≥ 4 (ordres de grandeur usuels)",
+      "Calculer R = e / λ pour chaque couche et additionner les résistances de surface",
+      "Chiffrer isolant + pare-vapeur + étanchéité à l'air + finition, jamais l'isolant seul",
+      "Traiter les ponts thermiques : liaisons mur/plancher, tableaux, appuis de baie, acrotères",
+      "Prévoir le test d'étanchéité à l'air (valeur cible ≤ 0,6 m³/h/m² en maison) et les reprises",
+      "Vérifier la compatibilité : isolant biosourcé et épaisseur, lame d'air ventilée, gestion de la vapeur selon la paroi"
+    ],
+    "formules": [
+      {"nom": "Résistance thermique", "expression": "R = e / λ", "note": "e en m, λ en W/m·K"},
+      {"nom": "Résistance totale de paroi", "expression": "Rtot = ΣR + Rsi + Rse", "note": "Rsi 0,13 / Rse 0,04 en horizontal"},
+      {"nom": "Transmittance", "expression": "U = 1 / Rtot", "note": "plus U est bas, plus la paroi isole"},
+      {"nom": "Épaisseur pour un R visé", "expression": "e = R × λ", "note": "R6 avec λ 0,032 → 19 cm"},
+      {"nom": "Déperditions par paroi", "expression": "U × S × ΔT", "note": "comparaison relative des parois"}
+    ],
+    "controles": [
+      {"point": "R de chaque paroi ≥ exigence RE 2020 ou objectif du marché", "gravite": "bloquant", "ref": "RE 2020"},
+      {"point": "Pare-vapeur et étanchéité à l'air chiffrés", "gravite": "majeur", "ref": "DTU 25.41 / RE 2020"},
+      {"point": "Points singuliers et ponts thermiques traités", "gravite": "majeur", "ref": "RE 2020"},
+      {"point": "Test d'étanchéité à l'air prévu au marché", "gravite": "majeur", "ref": "RE 2020"},
+      {"point": "Compatibilité vapeur / humidité de la paroi", "gravite": "bloquant", "ref": "DTU 20.1 / règles CAPRICCI"}
+    ],
+    "erreurs": [
+      "Annoncer un R sans vérifier l'épaisseur réelle posée",
+      "Oublier le pare-vapeur, puis constater des condensations",
+      "Négliger les ponts thermiques, qui annulent le gain",
+      "Comparer des isolants sur le seul λ sans regarder le comportement à l'humidité"
+    ],
+    "questions": [
+      "Quelle exigence RE 2020 ou quel niveau de performance visé ?",
+      "Quel isolant et quelle épaisseur disponible ?",
+      "Un test d'étanchéité à l'air est-il demandé ?",
+      "Y a-t-il des contraintes d'épaisseur (tableaux, rampant) ?"
+    ],
+    "livrables": ["Fiche de résistances par paroi", "Quantitatif isolants", "Liste des ponts thermiques traités"],
+    "ratios": [
+      {"poste": "Isolation combles soufflée", "valeur": "20 – 40", "unite": "€/m²"},
+      {"poste": "Isolation rampants laine minérale", "valeur": "30 – 65", "unite": "€/m²"},
+      {"poste": "ITE polystyrène 16 cm", "valeur": "120 – 190", "unite": "€/m²"}
+    ]
+  },
+  {
+    "id": "menuiseries-dtu36",
+    "nom": "Menuiseries et fermetures (DTU 36.5 / 37.1)",
+    "famille": "Enveloppe",
+    "icone": "🪟",
+    "lots": ["05"],
+    "resume": "Chiffre fenêtres, portes, volets et fermetures : dimensions de passage, types de pose, performances et finitions.",
+    "quand": [
+      "Fourniture et pose de menuiseries extérieures ou intérieures",
+      "Remplacement avec reprise de tableau",
+      "Vérification des performances annoncées"
+    ],
+    "methode": [
+      "Relever les dimensions de passage (largeur × hauteur) et non les dimensions hors-tout seules",
+      "Distinguer la pose en applique, en feuillure, tunnel ou rénovation : le temps de pose varie du simple au triple",
+      "Vérifier les performances : Uw, Sw (facteur solaire), acoustique (Rw+Ctr), classement AEV",
+      "Chiffrer les accessoires : quincaillerie, poignées, vitrage, allège, tablette, volets roulants avec coffre et commande",
+      "Intégrer les reprises : calfeutrement, bavettes, appuis, habillages intérieurs, traitement des tableaux",
+      "Vérifier la cohérence avec l'exposition (vent, pluie) et le classement AEV requis"
+    ],
+    "formules": [
+      {"nom": "Surface de menuiserie", "expression": "L × H (tableau)", "note": "surface de déduction du mur"},
+      {"nom": "Linéaire de calfeutrement", "expression": "2 × (L + H)", "note": "joint périphérique"},
+      {"nom": "Déperdition de la baie", "expression": "Uw × S × ΔT", "note": "comparer les options de vitrage"},
+      {"nom": "Nombre de volets", "expression": "nb de baies équipées", "note": "ajouter coffres et commandes"}
+    ],
+    "controles": [
+      {"point": "Uw et Sw conformes à l'exigence du marché", "gravite": "bloquant", "ref": "RE 2020 / DTU 36.5"},
+      {"point": "Classement AEV adapté à l'exposition", "gravite": "majeur", "ref": "DTU 36.5 / NF EN 14351"},
+      {"point": "Type de pose identifié et chiffré", "gravite": "majeur", "ref": "DTU 36.5"},
+      {"point": "Reprises de tableaux et calfeutrement inclus", "gravite": "majeur", "ref": "DTU 36.5"},
+      {"point": "Coffres de volets roulants et commandes prévus", "gravite": "mineur", "ref": "DTU 36.5"}
+    ],
+    "erreurs": [
+      "Confondre dimensions de passage et hors-tout",
+      "Oublier les reprises de finition après dépose",
+      "Négliger le classement AEV en zone exposée",
+      "Chiffrer une rénovation comme une pose neuve"
+    ],
+    "questions": [
+      "Pose neuve ou rénovation ?",
+      "Quelles performances Uw / Sw / acoustique ?",
+      "Quel type de fermeture (volet roulant, battant, store) ?",
+      "Quelles reprises de finition sont attendues ?"
+    ],
+    "livrables": ["Tableau des menuiseries", "Fiche de performances", "Quantitatif accessoires"],
+    "ratios": [
+      {"poste": "Fenêtre PVC 2 vantaux posée", "valeur": "450 – 900", "unite": "€/U"},
+      {"poste": "Fenêtre alu", "valeur": "700 – 1 500", "unite": "€/U"},
+      {"poste": "Volet roulant avec coffre", "valeur": "350 – 750", "unite": "€/U"}
+    ]
+  },
+  {
+    "id": "facades-ravalement",
+    "nom": "Façades, enduits et ravalement (DTU 59.1 / 26.1)",
+    "famille": "Enveloppe",
+    "icone": "🖌️",
+    "lots": ["07"],
+    "resume": "Chiffre enduits, ITE, bardages et ravalements : surfaces réelles, échafaudage, préparation de support et traitements.",
+    "quand": [
+      "Ravalement avec ou sans isolation",
+      "Enduit neuf sur maçonnerie",
+      "Traitement de fissures et d'humidité"
+    ],
+    "methode": [
+      "Calculer la surface de façade réelle : développement horizontal × hauteur, en déduisant les baies > 0,5 m²",
+      "Ajouter les tableaux, appuis, linteaux et acrotères : postes souvent oubliés et coûteux",
+      "Identifier le support et sa préparation : décapage, piquage, primaire, traitement des fissures",
+      "Chiffrer l'échafaudage (surface de façade × facteur de complexité) et les protections",
+      "Prévoir les évacuations d'eau, les couvertines et le traitement des points singuliers",
+      "En ITE, intégrer les appuis de baie, les linteaux, les calfeutrements et les coffres de volets"
+    ],
+    "formules": [
+      {"nom": "Surface de façade", "expression": "périmètre × hauteur − Σ baies", "note": "pignons compris"},
+      {"nom": "Linéaire de tableau", "expression": "2 × H baie (+ linteau + appui)", "note": "les tableaux valent souvent 30 à 50 % du m²"},
+      {"nom": "Échafaudage", "expression": "S façade × 1,0 à 1,3", "note": "majoration pour décrochements et angle"},
+      {"nom": "Consommation d'enduit", "expression": "15 à 25 kg/m²", "note": "selon granulométrie et épaisseur"}
+    ],
+    "controles": [
+      {"point": "Surface de façade avec tableaux et baies déduites", "gravite": "majeur", "ref": "méthode métré"},
+      {"point": "Échafaudage chiffré et conforme", "gravite": "bloquant", "ref": "Code du travail R4323"},
+      {"point": "Préparation de support décrite (décapage, primaire)", "gravite": "majeur", "ref": "DTU 59.1"},
+      {"point": "Traitement des fissures et points singuliers prévu", "gravite": "majeur", "ref": "DTU 26.1"},
+      {"point": "Compatibilité enduit / support (hydraulicité)", "gravite": "bloquant", "ref": "DTU 26.1"}
+    ],
+    "erreurs": [
+      "Oublier les tableaux et appuis dans le métré",
+      "Négliger la préparation du support",
+      "Chiffrer sans échafaudage ni protections",
+      "Appliquer un enduit non compatible sur un support ancien"
+    ],
+    "questions": [
+      "Ravalement simple ou avec isolation ?",
+      "Quel état du support (fissures, pollution, peeling) ?",
+      "Y a-t-il des contraintes d'accès ou de voirie ?",
+      "Quel traitement de l'humidité est attendu ?"
+    ],
+    "livrables": ["Quantitatif façade", "Plan d'échafaudage", "Fiche de préparation des supports"],
+    "ratios": [
+      {"poste": "Enduit monocouche", "valeur": "45 – 80", "unite": "€/m²"},
+      {"poste": "Ravalement complet", "valeur": "60 – 120", "unite": "€/m²"},
+      {"poste": "Tableau de baie", "valeur": "25 – 60", "unite": "€/ml"}
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Assemblage du fichier autonome
+        run: python3 build.py --check
+
+      - name: Le fichier assemblé correspond-il aux sources ?
+        run: |
+          git diff --exit-code -- dist/BatiChif.html \
+            || (echo "dist/BatiChif.html n'est pas à jour : lancer python3 build.py" && exit 1)
+
+      - name: Conformité des skills au format Agent Skills
+        run: python3 scripts/validate_skills.py
+
+      - name: Les SKILL.md sont-ils générés depuis la source ?
+        run: python3 scripts/generer_skills.py --verifier
+
+      - name: Tests du moteur
+        run: python3 -m pytest tests -q
+
+      - name: Audit du dossier de démonstration
+        run: python3 scripts/batchif.py audit examples/projet-demo.json

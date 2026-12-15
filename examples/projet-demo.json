@@ -1,0 +1,2800 @@
+{
+  "version": 6,
+  "idProjet": "id222jb6w7zfi",
+  "nom": "Nouveau projet",
+  "devise": "€",
+  "tva": 20,
+  "reglages": {
+    "modulation": 1,
+    "fraisChantier": 8,
+    "benefice": 5
+  },
+  "lots": [
+    {
+      "id": "id7xnk63g7zfi",
+      "code": "00",
+      "nom": "Général & installation de chantier",
+      "parent": null,
+      "couleur": "#0891b2"
+    },
+    {
+      "id": "idbcu52yv7zfi",
+      "code": "01",
+      "nom": "Terrassements",
+      "parent": null,
+      "couleur": "#b45309"
+    },
+    {
+      "id": "id4ne66ut7zfi",
+      "code": "02",
+      "nom": "Fondations & infrastructures",
+      "parent": null,
+      "couleur": "#7c3aed"
+    },
+    {
+      "id": "idgmvn6q07zfi",
+      "code": "03",
+      "nom": "Gros œuvre",
+      "parent": null,
+      "couleur": "#2563eb"
+    },
+    {
+      "id": "idv3u4tm37zfi",
+      "code": "03.1",
+      "nom": "Murs & maçonnerie",
+      "parent": "idgmvn6q07zfi",
+      "couleur": "#3b82f6"
+    },
+    {
+      "id": "idf6gx5kg7zfi",
+      "code": "03.2",
+      "nom": "Dalles & planchers",
+      "parent": "idgmvn6q07zfi",
+      "couleur": "#0d9488"
+    },
+    {
+      "id": "idokns7a37zfi",
+      "code": "04",
+      "nom": "Charpente & couverture",
+      "parent": null,
+      "couleur": "#ea580c"
+    },
+    {
+      "id": "id2qodkc87zfi",
+      "code": "05",
+      "nom": "Menuiseries & fermetures",
+      "parent": null,
+      "couleur": "#db2777"
+    },
+    {
+      "id": "id6g9yylp7zfi",
+      "code": "06",
+      "nom": "Plomberie, électricité & CVC",
+      "parent": null,
+      "couleur": "#ca8a04"
+    },
+    {
+      "id": "id824d45p7zfi",
+      "code": "07",
+      "nom": "Enduits, peinture & revêtements",
+      "parent": null,
+      "couleur": "#65a30d"
+    },
+    {
+      "id": "iddngrtxy7zfi",
+      "code": "08",
+      "nom": "VRD & réseaux",
+      "parent": null,
+      "couleur": "#d97706"
+    },
+    {
+      "id": "idyvywo3b7zfi",
+      "code": "09",
+      "nom": "Chaussées & espaces verts",
+      "parent": null,
+      "couleur": "#525252"
+    },
+    {
+      "id": "idbdbekvd7zfi",
+      "code": "10",
+      "nom": "Finitions & réceptions",
+      "parent": null,
+      "couleur": "#0f766e"
+    }
+  ],
+  "pieces": [
+    {
+      "id": "idm49nxh27zmn",
+      "nom": "Séjour",
+      "type": "seche",
+      "surface": 40,
+      "perimetre": 26,
+      "x": 329,
+      "y": 89,
+      "w": 480,
+      "h": 300
+    },
+    {
+      "id": "id89scmh67zmn",
+      "nom": "Chambre 1",
+      "type": "seche",
+      "surface": 36,
+      "perimetre": 30,
+      "x": 89,
+      "y": 389,
+      "w": 720,
+      "h": 180
+    },
+    {
+      "id": "id80uyln37zmn",
+      "nom": "Chambre 2",
+      "type": "seche",
+      "surface": 36,
+      "perimetre": 30,
+      "x": 89,
+      "y": 965,
+      "w": 720,
+      "h": 180
+    },
+    {
+      "id": "id6c9a7c07zmn",
+      "nom": "Chambre 3",
+      "type": "seche",
+      "surface": 32,
+      "perimetre": 22.8,
+      "x": 281,
+      "y": 665,
+      "w": 384,
+      "h": 300
+    },
+    {
+      "id": "ida2rz9827zmn",
+      "nom": "Pièce 1",
+      "type": "seche",
+      "surface": 20,
+      "perimetre": 18,
+      "x": 89,
+      "y": 89,
+      "w": 240,
+      "h": 300
+    },
+    {
+      "id": "idlvnqi9c7zmn",
+      "nom": "Pièce 2",
+      "type": "seche",
+      "surface": 19.2,
+      "perimetre": 27.2,
+      "x": 89,
+      "y": 569,
+      "w": 720,
+      "h": 96
+    },
+    {
+      "id": "idgaacssx7zmn",
+      "nom": "Pièce 3",
+      "type": "seche",
+      "surface": 16,
+      "perimetre": 16.4,
+      "x": 89,
+      "y": 665,
+      "w": 192,
+      "h": 300
+    },
+    {
+      "id": "idmwlwiqj7zmn",
+      "nom": "Cuisine",
+      "type": "humide",
+      "surface": 12,
+      "perimetre": 14.8,
+      "x": 665,
+      "y": 665,
+      "w": 144,
+      "h": 300
+    }
+  ],
+  "ouvrages": [
+    {
+      "id": "id9l0tplq7zp6",
+      "agentId": "generatif",
+      "lotId": "id7xnk63g7zfi",
+      "designation": "Installation de chantier",
+      "type": "detail",
+      "lignes": [
+        {
+          "id": "idaj26oe17zp6",
+          "ref": "GEN01",
+          "designation": "Installation de chantier",
+          "unite": "ff",
+          "qte": 1,
+          "pu": 9500,
+          "total": 9500
+        },
+        {
+          "id": "idmurp8e57zp6",
+          "ref": "GEN02",
+          "designation": "Clôture provisoire",
+          "unite": "ml",
+          "qte": 72,
+          "pu": 28,
+          "total": 2016
+        },
+        {
+          "id": "iddgilfhr7zp6",
+          "ref": "GEN03",
+          "designation": "Raccordements provisoires",
+          "unite": "u",
+          "qte": 1,
+          "pu": 1450,
+          "total": 1450
+        },
+        {
+          "id": "idnga77tc7zp6",
+          "ref": "GEN04",
+          "designation": "Bornage / topographie",
+          "unite": "u",
+          "qte": 1,
+          "pu": 850,
+          "total": 850
+        }
+      ],
+      "detail": [],
+      "duree": 2
+    },
+    {
+      "id": "ideuzj9m87zp6",
+      "agentId": "terrassements",
+      "lotId": "idbcu52yv7zfi",
+      "designation": "Terrassement général",
+      "type": "detail",
+      "lignes": [
+        {
+          "id": "id4v0a4bv7zp6",
+          "ref": "TER01",
+          "designation": "Terrassement en déblai",
+          "unite": "m³",
+          "qte": 65.148,
+          "pu": 9.5,
+          "total": 618.906
+        },
+        {
+          "id": "idrs83glo7zp6",
+          "ref": "TER03",
+          "designation": "Nivellement / réglage",
+          "unite": "m²",
+          "qte": 217.16,
+          "pu": 2.2,
+          "total": 477.752
+        },
+        {
+          "id": "id5xj4elo7zp6",
+          "ref": "GEN05",
+          "designation": "Nettoyage & réception",
+          "unite": "m²",
+          "qte": 217.16,
+          "pu": 2.5,
+          "total": 542.9
+        }
+      ],
+      "detail": [],
+      "duree": 3
+    },
+    {
+      "id": "id35c8i657zp6",
+      "agentId": "fondations",
+      "lotId": "id4ne66ut7zfi",
+      "designation": "Fondations",
+      "type": "detail",
+      "lignes": [
+        {
+          "id": "idni68xsp7zp6",
+          "ref": "FND01",
+          "designation": "Béton de propreté 8 cm",
+          "unite": "m²",
+          "qte": 62.807,
+          "pu": 11.5,
+          "total": 722.277
+        },
+        {
+          "id": "idjola1z77zp6",
+          "ref": "FND02",
+          "designation": "Béton de fondations",
+          "unite": "m³",
+          "qte": 37.684,
+          "pu": 165,
+          "total": 6217.86
+        },
+        {
+          "id": "ido84tmy47zp6",
+          "ref": "FND03",
+          "designation": "Ferraillage fondations",
+          "unite": "kg",
+          "qte": 4145.24,
+          "pu": 1.65,
+          "total": 6839.646
+        },
+        {
+          "id": "idk8p90kt7zp6",
+          "ref": "FND04",
+          "designation": "Coffrage fondations",
+          "unite": "m²",
+          "qte": 188.42,
+          "pu": 18,
+          "total": 3391.56
+        },
+        {
+          "id": "idxwgvjpb7zp6",
+          "ref": "FND05",
+          "designation": "Étanchéité fondations",
+          "unite": "m²",
+          "qte": 62.807,
+          "pu": 14,
+          "total": 879.293
+        }
+      ],
+      "detail": [],
+      "duree": 4
+    },
+    {
+      "id": "idzdlrpei7zp6",
+      "agentId": "gros_oeuvre",
+      "lotId": "idv3u4tm37zfi",
+      "designation": "Murs & maçonnerie",
+      "type": "detail",
+      "lignes": [
+        {
+          "id": "idwv4r7g97zp6",
+          "ref": "MUR01",
+          "designation": "Murs en blocs béton",
+          "unite": "m²",
+          "qte": 392.542,
+          "pu": 58,
+          "total": 22767.417
+        },
+        {
+          "id": "idobna7q77zp6",
+          "ref": "MUR02",
+          "designation": "Béton de murs",
+          "unite": "m³",
+          "qte": 78.508,
+          "pu": 210,
+          "total": 16486.75
+        },
+        {
+          "id": "idoc8nvq57zp6",
+          "ref": "MUR03",
+          "designation": "Ferraillage murs",
+          "unite": "kg",
+          "qte": 7850.833,
+          "pu": 1.65,
+          "total": 12953.875
+        },
+        {
+          "id": "idkdx5t717zp6",
+          "ref": "MUR04",
+          "designation": "Coffrage murs",
+          "unite": "m²",
+          "qte": 785.083,
+          "pu": 22,
+          "total": 17271.833
+        },
+        {
+          "id": "id60xe1ss7zp6",
+          "ref": "MUR05",
+          "designation": "Ouvertures (baies, seuils)",
+          "unite": "u",
+          "qte": 14,
+          "pu": 180,
+          "total": 2520
+        }
+      ],
+      "detail": [],
+      "duree": 4
+    },
+    {
+      "id": "id30wfep87zp6",
+      "agentId": "gros_oeuvre",
+      "lotId": "idf6gx5kg7zfi",
+      "designation": "Dalles & planchers",
+      "type": "detail",
+      "lignes": [
+        {
+          "id": "idz8rrj3l7zp6",
+          "ref": "DAL01",
+          "designation": "Dalle béton",
+          "unite": "m³",
+          "qte": 25.344,
+          "pu": 185,
+          "total": 4688.64
+        },
+        {
+          "id": "idrns2upu7zp6",
+          "ref": "DAL02",
+          "designation": "Ferraillage dalles",
+          "unite": "kg",
+          "qte": 2280.96,
+          "pu": 1.6,
+          "total": 3649.536
+        },
+        {
+          "id": "idg4elw717zp6",
+          "ref": "DAL03",
+          "designation": "Chape / dalle surfacique",
+          "unite": "m²",
+          "qte": 211.2,
+          "pu": 28,
+          "total": 5913.6
+        }
+      ],
+      "detail": [
+        {
+          "piece": "Séjour",
+          "qte": 40,
+          "unite": "m²"
+        },
+        {
+          "piece": "Chambre 1",
+          "qte": 36,
+          "unite": "m²"
+        },
+        {
+          "piece": "Chambre 2",
+          "qte": 36,
+          "unite": "m²"
+        },
+        {
+          "piece": "Chambre 3",
+          "qte": 32,
+          "unite": "m²"
+        },
+        {
+          "piece": "Pièce 1",
+          "qte": 20,
+          "unite": "m²"
+        },
+        {
+          "piece": "Pièce 2",
+          "qte": 19.2,
+          "unite": "m²"
+        },
+        {
+          "piece": "Pièce 3",
+          "qte": 16,
+          "unite": "m²"
+        },
+        {
+          "piece": "Cuisine",
+          "qte": 12,
+          "unite": "m²"
+        }
+      ],
+      "duree": 3
+    },
+    {
+      "id": "id0q7ox727zp6",
+      "agentId": "charpente",
+      "lotId": "idokns7a37zfi",
+      "designation": "Charpente & couverture",
+      "type": "detail",
+      "lignes": [
+        {
+          "id": "id4zjbm6b7zp6",
+          "ref": "CHAR01",
+          "designation": "Charpente traditionnelle",
+          "unite": "m²",
+          "qte": 249.734,
+          "pu": 62,
+          "total": 15483.508
+        },
+        {
+          "id": "id6glhs2e7zp6",
+          "ref": "COUV01",
+          "designation": "Couverture tuiles",
+          "unite": "m²",
+          "qte": 249.734,
+          "pu": 48,
+          "total": 11987.232
+        },
+        {
+          "id": "iddpitclg7zp6",
+          "ref": "COUV03",
+          "designation": "Isolation toiture",
+          "unite": "m²",
+          "qte": 249.734,
+          "pu": 24,
+          "total": 5993.616
+        },
+        {
+          "id": "id4pwvv4b7zp6",
+          "ref": "COUV02",
+          "designation": "Zinguerie / gouttières",
+          "unite": "ml",
+          "qte": 60,
+          "pu": 32,
+          "total": 1920
+        }
+      ],
+      "detail": [],
+      "duree": 5
+    },
+    {
+      "id": "idrz2juc17zp6",
+      "agentId": "menuiseries",
+      "lotId": "id2qodkc87zfi",
+      "designation": "Menuiseries & fermetures",
+      "type": "detail",
+      "lignes": [
+        {
+          "id": "iddotzywy7zp6",
+          "ref": "MEN01",
+          "designation": "Menuiseries extérieures",
+          "unite": "u",
+          "qte": 14,
+          "pu": 720,
+          "total": 10080
+        },
+        {
+          "id": "idbqpznem7zp6",
+          "ref": "MEN03",
+          "designation": "Volets",
+          "unite": "u",
+          "qte": 14,
+          "pu": 420,
+          "total": 5880
+        }
+      ],
+      "detail": [
+        {
+          "piece": "Ouverture 1",
+          "qte": 1.4,
+          "unite": "ml"
+        },
+        {
+          "piece": "Ouverture 2",
+          "qte": 1.1,
+          "unite": "ml"
+        },
+        {
+          "piece": "Ouverture 3",
+          "qte": 1.4,
+          "unite": "ml"
+        },
+        {
+          "piece": "Ouverture 4",
+          "qte": 1,
+          "unite": "ml"
+        },
+        {
+          "piece": "Ouverture 5",
+          "qte": 1.2,
+          "unite": "ml"
+        },
+        {
+          "piece": "Ouverture 6",
+          "qte": 1,
+          "unite": "ml"
+        },
+        {
+          "piece": "Ouverture 7",
+          "qte": 1.2,
+          "unite": "ml"
+        },
+        {
+          "piece": "Ouverture 8",
+          "qte": 1.4,
+          "unite": "ml"
+        },
+        {
+          "piece": "Ouverture 9",
+          "qte": 1.4,
+          "unite": "ml"
+        },
+        {
+          "piece": "Ouverture 10",
+          "qte": 1,
+          "unite": "ml"
+        },
+        {
+          "piece": "Ouverture 11",
+          "qte": 1.4,
+          "unite": "ml"
+        },
+        {
+          "piece": "Ouverture 12",
+          "qte": 1.4,
+          "unite": "ml"
+        }
+      ],
+      "duree": 3
+    },
+    {
+      "id": "idi62d78r7zp7",
+      "agentId": "plomberie",
+      "lotId": "id6g9yylp7zfi",
+      "designation": "Plomberie & sanitaire",
+      "type": "detail",
+      "lignes": [
+        {
+          "id": "idpr6xmxv7zp6",
+          "ref": "PLB02",
+          "designation": "Appareils sanitaires",
+          "unite": "u",
+          "qte": 2,
+          "pu": 320,
+          "total": 640
+        },
+        {
+          "id": "idh4hqzvc7zp6",
+          "ref": "PLB04",
+          "designation": "WC",
+          "unite": "u",
+          "qte": 1,
+          "pu": 280,
+          "total": 280
+        },
+        {
+          "id": "id0qhgqsk7zp6",
+          "ref": "PLB05",
+          "designation": "Lavabo / lave-mains",
+          "unite": "u",
+          "qte": 2,
+          "pu": 240,
+          "total": 480
+        },
+        {
+          "id": "idsrvpa1s7zp7",
+          "ref": "PLB06",
+          "designation": "Douche / baignoire",
+          "unite": "u",
+          "qte": 1,
+          "pu": 950,
+          "total": 950
+        },
+        {
+          "id": "idd7z0w2y7zp7",
+          "ref": "PLB07",
+          "designation": "Chauffe-eau / ballon",
+          "unite": "u",
+          "qte": 1,
+          "pu": 850,
+          "total": 850
+        },
+        {
+          "id": "id0rgld8m7zp7",
+          "ref": "PLB08",
+          "designation": "Tube Ø50 évacuation",
+          "unite": "ml",
+          "qte": 39.254,
+          "pu": 22,
+          "total": 863.592
+        },
+        {
+          "id": "idwrguoq97zp7",
+          "ref": "PLB09",
+          "designation": "Tube Ø100 évacuation",
+          "unite": "ml",
+          "qte": 54.956,
+          "pu": 28,
+          "total": 1538.763
+        },
+        {
+          "id": "id0cvd4ec7zp7",
+          "ref": "PLB10",
+          "designation": "Tube Ø150 collecte",
+          "unite": "ml",
+          "qte": 31.403,
+          "pu": 36,
+          "total": 1130.52
+        },
+        {
+          "id": "idz3jecd07zp7",
+          "ref": "PLB11",
+          "designation": "Coudes & accessoires",
+          "unite": "u",
+          "qte": 6,
+          "pu": 6,
+          "total": 36
+        }
+      ],
+      "detail": [],
+      "duree": 4
+    },
+    {
+      "id": "idof81m5e7zp7",
+      "agentId": "electricite",
+      "lotId": "id6g9yylp7zfi",
+      "designation": "Électricité",
+      "type": "detail",
+      "lignes": [
+        {
+          "id": "idkzzz2xt7zp7",
+          "ref": "ELC01",
+          "designation": "Tableau électrique",
+          "unite": "u",
+          "qte": 1,
+          "pu": 650,
+          "total": 650
+        },
+        {
+          "id": "idqy3cqkj7zp7",
+          "ref": "ELC03",
+          "designation": "Prises électriques",
+          "unite": "u",
+          "qte": 77,
+          "pu": 65,
+          "total": 5005
+        },
+        {
+          "id": "id37dckbp7zp7",
+          "ref": "ELC04",
+          "designation": "Interrupteurs",
+          "unite": "u",
+          "qte": 8,
+          "pu": 28,
+          "total": 224
+        },
+        {
+          "id": "idpobgrol7zp7",
+          "ref": "ELC05",
+          "designation": "Points d'éclairage",
+          "unite": "u",
+          "qte": 24,
+          "pu": 45,
+          "total": 1080
+        },
+        {
+          "id": "id8m96foa7zp7",
+          "ref": "ELC07",
+          "designation": "Câble / gaine électrique",
+          "unite": "ml",
+          "qte": 464.64,
+          "pu": 9,
+          "total": 4181.76
+        }
+      ],
+      "detail": [
+        {
+          "piece": "Séjour",
+          "qte": 14,
+          "unite": "u"
+        },
+        {
+          "piece": "Chambre 1",
+          "qte": 13,
+          "unite": "u"
+        },
+        {
+          "piece": "Chambre 2",
+          "qte": 13,
+          "unite": "u"
+        },
+        {
+          "piece": "Chambre 3",
+          "qte": 11,
+          "unite": "u"
+        },
+        {
+          "piece": "Pièce 1",
+          "qte": 7,
+          "unite": "u"
+        },
+        {
+          "piece": "Pièce 2",
+          "qte": 7,
+          "unite": "u"
+        },
+        {
+          "piece": "Pièce 3",
+          "qte": 6,
+          "unite": "u"
+        },
+        {
+          "piece": "Cuisine",
+          "qte": 4,
+          "unite": "u"
+        }
+      ],
+      "duree": 4
+    },
+    {
+      "id": "idg64fx5l7zp7",
+      "agentId": "cvc",
+      "lotId": "id6g9yylp7zfi",
+      "designation": "CVC / VMC",
+      "type": "detail",
+      "lignes": [
+        {
+          "id": "idxb033ck7zp7",
+          "ref": "CVC02",
+          "designation": "VMC / extraction",
+          "unite": "u",
+          "qte": 1,
+          "pu": 450,
+          "total": 450
+        },
+        {
+          "id": "id93tsdea7zp7",
+          "ref": "CVC04",
+          "designation": "Gaine technique",
+          "unite": "ml",
+          "qte": 47.105,
+          "pu": 12,
+          "total": 565.26
+        }
+      ],
+      "detail": [],
+      "duree": 2
+    },
+    {
+      "id": "idxr4p6kp7zp7",
+      "agentId": "peinture",
+      "lotId": "id824d45p7zfi",
+      "designation": "Peinture & revêtements",
+      "type": "detail",
+      "lignes": [
+        {
+          "id": "idbyqztk87zp7",
+          "ref": "END02",
+          "designation": "Enduit intérieur",
+          "unite": "m²",
+          "qte": 392.542,
+          "pu": 22,
+          "total": 8635.917
+        },
+        {
+          "id": "idtg38cyi7zp7",
+          "ref": "PEI01",
+          "designation": "Peinture murs",
+          "unite": "m²",
+          "qte": 392.542,
+          "pu": 14,
+          "total": 5495.583
+        },
+        {
+          "id": "idbysbwwq7zp7",
+          "ref": "PEI02",
+          "designation": "Peinture plafonds",
+          "unite": "m²",
+          "qte": 211.2,
+          "pu": 12,
+          "total": 2534.4
+        },
+        {
+          "id": "idhzd7zze7zp7",
+          "ref": "REV01",
+          "designation": "Revêtement de sol",
+          "unite": "m²",
+          "qte": 199.2,
+          "pu": 32,
+          "total": 6374.4
+        },
+        {
+          "id": "id2cdm1nu7zp7",
+          "ref": "CAR01",
+          "designation": "Carrelage",
+          "unite": "m²",
+          "qte": 12,
+          "pu": 55,
+          "total": 660
+        }
+      ],
+      "detail": [
+        {
+          "piece": "Séjour",
+          "qte": 40,
+          "unite": "m²"
+        },
+        {
+          "piece": "Chambre 1",
+          "qte": 36,
+          "unite": "m²"
+        },
+        {
+          "piece": "Chambre 2",
+          "qte": 36,
+          "unite": "m²"
+        },
+        {
+          "piece": "Chambre 3",
+          "qte": 32,
+          "unite": "m²"
+        },
+        {
+          "piece": "Pièce 1",
+          "qte": 20,
+          "unite": "m²"
+        },
+        {
+          "piece": "Pièce 2",
+          "qte": 19.2,
+          "unite": "m²"
+        },
+        {
+          "piece": "Pièce 3",
+          "qte": 16,
+          "unite": "m²"
+        },
+        {
+          "piece": "Cuisine",
+          "qte": 12,
+          "unite": "m²"
+        }
+      ],
+      "duree": 4
+    },
+    {
+      "id": "idrhp66xy7zp7",
+      "agentId": "vrd",
+      "lotId": "iddngrtxy7zfi",
+      "designation": "Réseaux & branchements VRD",
+      "type": "detail",
+      "lignes": [
+        {
+          "id": "idgdpyq5n7zp7",
+          "ref": "VRD01",
+          "designation": "Tranchée en déblai",
+          "unite": "m³",
+          "qte": 12.561,
+          "pu": 14,
+          "total": 175.859
+        },
+        {
+          "id": "idi9sfldg7zp7",
+          "ref": "VRD02",
+          "designation": "Canalisation Ø200",
+          "unite": "ml",
+          "qte": 31.403,
+          "pu": 38,
+          "total": 1193.327
+        },
+        {
+          "id": "idfn7zb657zp7",
+          "ref": "VRD06",
+          "designation": "Réseau eaux pluviales",
+          "unite": "ml",
+          "qte": 31.403,
+          "pu": 42,
+          "total": 1318.94
+        },
+        {
+          "id": "idmj19e3i7zp7",
+          "ref": "VRD03",
+          "designation": "Regards béton",
+          "unite": "u",
+          "qte": 2,
+          "pu": 520,
+          "total": 1040
+        },
+        {
+          "id": "ida016vye7zp7",
+          "ref": "VRD04",
+          "designation": "Remblai de tranchées",
+          "unite": "m³",
+          "qte": 10.677,
+          "pu": 11,
+          "total": 117.448
+        }
+      ],
+      "detail": [],
+      "duree": 3
+    },
+    {
+      "id": "id2h5jmmc7zp7",
+      "agentId": "chaussees",
+      "lotId": "idyvywo3b7zfi",
+      "designation": "Chaussées & espaces verts",
+      "type": "detail",
+      "lignes": [
+        {
+          "id": "idc19j37a7zp7",
+          "ref": "CHS01",
+          "designation": "Enrobé / chaussée",
+          "unite": "m²",
+          "qte": 20,
+          "pu": 42,
+          "total": 840
+        },
+        {
+          "id": "id6e0vd3z7zp7",
+          "ref": "CHS03",
+          "designation": "Accotements / aire modulaire",
+          "unite": "m²",
+          "qte": 12,
+          "pu": 18,
+          "total": 216
+        },
+        {
+          "id": "idgnz7yla7zp7",
+          "ref": "CHS02",
+          "designation": "Bordures et caniveaux",
+          "unite": "ml",
+          "qte": 7,
+          "pu": 26,
+          "total": 182
+        },
+        {
+          "id": "idfwnw2og7zp7",
+          "ref": "ESP01",
+          "designation": "Espaces verts / engazonnement",
+          "unite": "m²",
+          "qte": 54,
+          "pu": 9.5,
+          "total": 513
+        }
+      ],
+      "detail": [],
+      "duree": 2
+    },
+    {
+      "id": "idxw8p0tn7zp7",
+      "agentId": "finitions",
+      "lotId": "idbdbekvd7zfi",
+      "designation": "Finitions & réceptions",
+      "type": "detail",
+      "lignes": [
+        {
+          "id": "ido0kmt2w7zp7",
+          "ref": "FIN01",
+          "designation": "Essais, mise en service & réceptions",
+          "unite": "u",
+          "qte": 1,
+          "pu": 950,
+          "total": 950
+        },
+        {
+          "id": "id0q6sc6g7zp7",
+          "ref": "FIN02",
+          "designation": "Nettoyage fin de chantier",
+          "unite": "m²",
+          "qte": 217.16,
+          "pu": 3.2,
+          "total": 694.912
+        },
+        {
+          "id": "id5uj8e1o7zp7",
+          "ref": "FIN03",
+          "designation": "Reprises, retouches & finitions",
+          "unite": "m²",
+          "qte": 392.542,
+          "pu": 6.5,
+          "total": 2551.521
+        },
+        {
+          "id": "idfive6087zp7",
+          "ref": "FIN04",
+          "designation": "Clôture & réception des réseaux (VRD)",
+          "unite": "u",
+          "qte": 1,
+          "pu": 650,
+          "total": 650
+        }
+      ],
+      "detail": [],
+      "duree": 2
+    }
+  ],
+  "postes": [
+    {
+      "ref": "GEN01",
+      "designation": "Installation de chantier (base de vie, clôture, raccordements)",
+      "unite": "ff",
+      "pu": 9500,
+      "src": null,
+      "coef": 1,
+      "prod": 3,
+      "lot": "00",
+      "id": "idl89acrq7zfi",
+      "lotId": "id7xnk63g7zfi",
+      "actif": true
+    },
+    {
+      "ref": "GEN02",
+      "designation": "Clôture provisoire de chantier",
+      "unite": "ml",
+      "pu": 28,
+      "src": null,
+      "coef": 1,
+      "prod": 120,
+      "lot": "00",
+      "id": "idhb0yuk77zfi",
+      "lotId": "id7xnk63g7zfi",
+      "actif": true
+    },
+    {
+      "ref": "GEN03",
+      "designation": "Raccordements provisoires (eau, électricité)",
+      "unite": "u",
+      "pu": 1450,
+      "src": null,
+      "coef": 1,
+      "prod": 1.5,
+      "lot": "00",
+      "id": "id0afmzjx7zfi",
+      "lotId": "id7xnk63g7zfi",
+      "actif": true
+    },
+    {
+      "ref": "GEN04",
+      "designation": "Bornage / topographie",
+      "unite": "u",
+      "pu": 850,
+      "src": null,
+      "coef": 1,
+      "prod": 1,
+      "lot": "00",
+      "id": "idrie18yf7zfi",
+      "lotId": "id7xnk63g7zfi",
+      "actif": true
+    },
+    {
+      "ref": "GEN05",
+      "designation": "Nettoyage & réception de chantier",
+      "unite": "m²",
+      "pu": 2.5,
+      "src": "m2_emprise",
+      "coef": 1,
+      "prod": 500,
+      "lot": "00",
+      "id": "idkut7svb7zfi",
+      "lotId": "id7xnk63g7zfi",
+      "actif": true
+    },
+    {
+      "ref": "TER01",
+      "designation": "Terrassement en déblai (pelle + camions)",
+      "unite": "m³",
+      "pu": 9.5,
+      "src": "m3_terrassement",
+      "coef": 1,
+      "prod": 300,
+      "lot": "01",
+      "id": "iduc943cz7zfi",
+      "lotId": "idbcu52yv7zfi",
+      "actif": true
+    },
+    {
+      "ref": "TER02",
+      "designation": "Terrassement fondations (déblai)",
+      "unite": "m³",
+      "pu": 12,
+      "src": "m3_terrassement_fond",
+      "coef": 1,
+      "prod": 120,
+      "lot": "01",
+      "id": "idz6luhtn7zfi",
+      "lotId": "idbcu52yv7zfi",
+      "actif": true
+    },
+    {
+      "ref": "TER03",
+      "designation": "Nivellement / réglage de fond de forme",
+      "unite": "m²",
+      "pu": 2.2,
+      "src": "m2_emprise",
+      "coef": 1,
+      "prod": 250,
+      "lot": "01",
+      "id": "idlh4cpxl7zfi",
+      "lotId": "idbcu52yv7zfi",
+      "actif": true
+    },
+    {
+      "ref": "FND01",
+      "designation": "Béton de propreté 8 cm",
+      "unite": "m²",
+      "pu": 11.5,
+      "src": "m2_fond",
+      "coef": 1,
+      "prod": 120,
+      "lot": "02",
+      "id": "id4exhjp77zfi",
+      "lotId": "id4ne66ut7zfi",
+      "actif": true
+    },
+    {
+      "ref": "FND02",
+      "designation": "Béton de fondations",
+      "unite": "m³",
+      "pu": 165,
+      "src": "m3_fond",
+      "coef": 1,
+      "prod": 45,
+      "lot": "02",
+      "id": "idn1yuyzt7zfi",
+      "lotId": "id4ne66ut7zfi",
+      "actif": true
+    },
+    {
+      "ref": "FND03",
+      "designation": "Ferraillage fondations",
+      "unite": "kg",
+      "pu": 1.65,
+      "src": "m3_fond",
+      "coef": 110,
+      "prod": 1500,
+      "lot": "02",
+      "id": "idfu0bu707zfi",
+      "lotId": "id4ne66ut7zfi",
+      "actif": true
+    },
+    {
+      "ref": "FND04",
+      "designation": "Coffrage fondations",
+      "unite": "m²",
+      "pu": 18,
+      "src": "m2_coffrage_fond",
+      "coef": 1,
+      "prod": 80,
+      "lot": "02",
+      "id": "idvp10zei7zfi",
+      "lotId": "id4ne66ut7zfi",
+      "actif": true
+    },
+    {
+      "ref": "FND05",
+      "designation": "Étanchéité fondations (chape de propreté + membrane)",
+      "unite": "m²",
+      "pu": 14,
+      "src": "m2_fond",
+      "coef": 1,
+      "prod": 90,
+      "lot": "02",
+      "id": "idim8va797zfi",
+      "lotId": "id4ne66ut7zfi",
+      "actif": true
+    },
+    {
+      "ref": "MUR01",
+      "designation": "Murs en blocs béton 20 cm",
+      "unite": "m²",
+      "pu": 58,
+      "src": "m2_mur",
+      "coef": 1,
+      "prod": 18,
+      "lot": "03.1",
+      "id": "id4f2hto67zfi",
+      "lotId": "idv3u4tm37zfi",
+      "actif": true
+    },
+    {
+      "ref": "MUR02",
+      "designation": "Murs béton armé banché",
+      "unite": "m³",
+      "pu": 210,
+      "src": "m3_mur",
+      "coef": 1,
+      "prod": 25,
+      "lot": "03.1",
+      "id": "idxhdiv957zfi",
+      "lotId": "idv3u4tm37zfi",
+      "actif": true
+    },
+    {
+      "ref": "MUR03",
+      "designation": "Ferraillage murs",
+      "unite": "kg",
+      "pu": 1.65,
+      "src": "m3_mur",
+      "coef": 100,
+      "prod": 1200,
+      "lot": "03.1",
+      "id": "idcj18s7w7zfi",
+      "lotId": "idv3u4tm37zfi",
+      "actif": true
+    },
+    {
+      "ref": "MUR04",
+      "designation": "Coffrage murs",
+      "unite": "m²",
+      "pu": 22,
+      "src": "m2_coffrage_mur",
+      "coef": 1,
+      "prod": 60,
+      "lot": "03.1",
+      "id": "id4p9l1nz7zfi",
+      "lotId": "idv3u4tm37zfi",
+      "actif": true
+    },
+    {
+      "ref": "MUR05",
+      "designation": "Ouvertures (baies, seuils)",
+      "unite": "u",
+      "pu": 180,
+      "src": "u_ouverture",
+      "coef": 1,
+      "prod": 20,
+      "lot": "03.1",
+      "id": "idba3ex837zfi",
+      "lotId": "idv3u4tm37zfi",
+      "actif": true
+    },
+    {
+      "ref": "DAL01",
+      "designation": "Dalle béton 12 cm",
+      "unite": "m³",
+      "pu": 185,
+      "src": "m3_dalle",
+      "coef": 1,
+      "prod": 50,
+      "lot": "03.2",
+      "id": "idt33unt17zfi",
+      "lotId": "idf6gx5kg7zfi",
+      "actif": true
+    },
+    {
+      "ref": "DAL02",
+      "designation": "Ferraillage dalles",
+      "unite": "kg",
+      "pu": 1.6,
+      "src": "m3_dalle",
+      "coef": 90,
+      "prod": 1500,
+      "lot": "03.2",
+      "id": "idn0v32vo7zfi",
+      "lotId": "idf6gx5kg7zfi",
+      "actif": true
+    },
+    {
+      "ref": "DAL03",
+      "designation": "Chape / dalle surfacique",
+      "unite": "m²",
+      "pu": 28,
+      "src": "m2_dalle",
+      "coef": 1,
+      "prod": 100,
+      "lot": "03.2",
+      "id": "id77fe9287zfi",
+      "lotId": "idf6gx5kg7zfi",
+      "actif": true
+    },
+    {
+      "ref": "DAL04",
+      "designation": "Étanchéité dalle / radier",
+      "unite": "m²",
+      "pu": 16,
+      "src": "m2_dalle",
+      "coef": 1,
+      "prod": 110,
+      "lot": "03.2",
+      "id": "id0wsz1ls7zfi",
+      "lotId": "idf6gx5kg7zfi",
+      "actif": true
+    },
+    {
+      "ref": "CHAR01",
+      "designation": "Charpente traditionnelle bois",
+      "unite": "m²",
+      "pu": 62,
+      "src": "m2_emprise",
+      "coef": 1,
+      "prod": 60,
+      "lot": "04",
+      "id": "idrrn2vl87zfi",
+      "lotId": "idokns7a37zfi",
+      "actif": true
+    },
+    {
+      "ref": "CHAR02",
+      "designation": "Charpente métallique (bac acier)",
+      "unite": "m²",
+      "pu": 55,
+      "src": "m2_emprise",
+      "coef": 1,
+      "prod": 80,
+      "lot": "04",
+      "id": "idy0bllii7zfi",
+      "lotId": "idokns7a37zfi",
+      "actif": true
+    },
+    {
+      "ref": "COUV01",
+      "designation": "Couverture tuiles",
+      "unite": "m²",
+      "pu": 48,
+      "src": "m2_emprise",
+      "coef": 1,
+      "prod": 90,
+      "lot": "04",
+      "id": "idxm3acn47zfi",
+      "lotId": "idokns7a37zfi",
+      "actif": true
+    },
+    {
+      "ref": "COUV02",
+      "designation": "Zinguerie / gouttières",
+      "unite": "ml",
+      "pu": 32,
+      "src": "ml_mur",
+      "coef": 1,
+      "prod": 100,
+      "lot": "04",
+      "id": "ida5x685m7zfi",
+      "lotId": "idokns7a37zfi",
+      "actif": true
+    },
+    {
+      "ref": "COUV03",
+      "designation": "Isolation toiture",
+      "unite": "m²",
+      "pu": 24,
+      "src": "m2_emprise",
+      "coef": 1,
+      "prod": 150,
+      "lot": "04",
+      "id": "idqay2t0b7zfi",
+      "lotId": "idokns7a37zfi",
+      "actif": true
+    },
+    {
+      "ref": "MEN01",
+      "designation": "Menuiseries extérieures (portes, fenêtres)",
+      "unite": "u",
+      "pu": 720,
+      "src": "u_ouverture",
+      "coef": 1,
+      "prod": 8,
+      "lot": "05",
+      "id": "id6s7po7f7zfi",
+      "lotId": "id2qodkc87zfi",
+      "actif": true
+    },
+    {
+      "ref": "MEN02",
+      "designation": "Menuiseries intérieures",
+      "unite": "u",
+      "pu": 380,
+      "src": null,
+      "coef": 1,
+      "prod": 10,
+      "lot": "05",
+      "id": "idtly6ps47zfi",
+      "lotId": "id2qodkc87zfi",
+      "actif": true
+    },
+    {
+      "ref": "MEN03",
+      "designation": "Volets roulants / volets battants",
+      "unite": "u",
+      "pu": 420,
+      "src": "u_ouverture",
+      "coef": 1,
+      "prod": 8,
+      "lot": "05",
+      "id": "id4dn3ur87zfi",
+      "lotId": "id2qodkc87zfi",
+      "actif": true
+    },
+    {
+      "ref": "MEN04",
+      "designation": "Garde-corps / rampes",
+      "unite": "ml",
+      "pu": 210,
+      "src": null,
+      "coef": 1,
+      "prod": 25,
+      "lot": "05",
+      "id": "idluc2ool7zfi",
+      "lotId": "id2qodkc87zfi",
+      "actif": true
+    },
+    {
+      "ref": "PLB01",
+      "designation": "Réseau eau froide / eau chaude",
+      "unite": "ml",
+      "pu": 45,
+      "src": "ml_mur",
+      "coef": 1,
+      "prod": 60,
+      "lot": "06",
+      "id": "idls22qdp7zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "PLB02",
+      "designation": "Appareils sanitaires (fourniture + pose)",
+      "unite": "u",
+      "pu": 320,
+      "src": null,
+      "coef": 1,
+      "prod": 6,
+      "lot": "06",
+      "id": "idv7ged9q7zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "PLB03",
+      "designation": "Évacuation EU / EP (réseau intérieur)",
+      "unite": "ml",
+      "pu": 38,
+      "src": "ml_mur",
+      "coef": 1,
+      "prod": 60,
+      "lot": "06",
+      "id": "idht3pwfq7zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "PLB04",
+      "designation": "WC (fourniture + pose)",
+      "unite": "u",
+      "pu": 280,
+      "src": "eq_wc",
+      "coef": 1,
+      "prod": 4,
+      "lot": "06",
+      "id": "idpxhtkab7zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "PLB05",
+      "designation": "Lavabo / lave-mains (fourniture + pose)",
+      "unite": "u",
+      "pu": 240,
+      "src": "eq_lavabo",
+      "coef": 1,
+      "prod": 4,
+      "lot": "06",
+      "id": "id4v8rtpk7zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "PLB06",
+      "designation": "Douche / baignoire (fourniture + pose)",
+      "unite": "u",
+      "pu": 950,
+      "src": "eq_douche",
+      "coef": 1,
+      "prod": 2,
+      "lot": "06",
+      "id": "idojz7xbc7zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "PLB07",
+      "designation": "Chauffe-eau / ballon (fourniture + pose)",
+      "unite": "u",
+      "pu": 850,
+      "src": "eq_chauffe_eau",
+      "coef": 1,
+      "prod": 2,
+      "lot": "06",
+      "id": "idvobhh707zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "PLB08",
+      "designation": "Tube Ø50 évacuation (fourniture + pose)",
+      "unite": "ml",
+      "pu": 22,
+      "src": "res_tube_50",
+      "coef": 1,
+      "prod": 60,
+      "lot": "06",
+      "id": "id04wj3uu7zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "PLB09",
+      "designation": "Tube Ø100 évacuation (fourniture + pose)",
+      "unite": "ml",
+      "pu": 28,
+      "src": "res_tube_100",
+      "coef": 1,
+      "prod": 60,
+      "lot": "06",
+      "id": "idwwv1tz37zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "PLB10",
+      "designation": "Tube Ø150 collecte (fourniture + pose)",
+      "unite": "ml",
+      "pu": 36,
+      "src": "res_tube_150",
+      "coef": 1,
+      "prod": 60,
+      "lot": "06",
+      "id": "id5g0k20o7zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "PLB11",
+      "designation": "Coudes & accessoires de tube",
+      "unite": "u",
+      "pu": 6,
+      "src": "eq_coude",
+      "coef": 1,
+      "prod": 60,
+      "lot": "06",
+      "id": "idjlmdygc7zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "ELC01",
+      "designation": "Tableau électrique & distribution",
+      "unite": "u",
+      "pu": 650,
+      "src": "eq_tableau",
+      "coef": 1,
+      "prod": 2,
+      "lot": "06",
+      "id": "id3ikrzty7zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "ELC02",
+      "designation": "Câblage, prises & éclairage",
+      "unite": "m²",
+      "pu": 22,
+      "src": "m2_local",
+      "coef": 1,
+      "prod": 120,
+      "lot": "06",
+      "id": "id3copmkq7zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "ELC03",
+      "designation": "Prise électrique (fourniture + pose)",
+      "unite": "u",
+      "pu": 65,
+      "src": "eq_prise",
+      "coef": 1,
+      "prod": 20,
+      "lot": "06",
+      "id": "idvke74yg7zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "ELC04",
+      "designation": "Interrupteur / va-et-vient",
+      "unite": "u",
+      "pu": 28,
+      "src": "eq_interrupteur",
+      "coef": 1,
+      "prod": 20,
+      "lot": "06",
+      "id": "idg9zgrte7zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "ELC05",
+      "designation": "Point d'éclairage (fourniture + pose)",
+      "unite": "u",
+      "pu": 45,
+      "src": "eq_eclairage",
+      "coef": 1,
+      "prod": 20,
+      "lot": "06",
+      "id": "id9higbvb7zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "ELC06",
+      "designation": "Tableau électrique & distribution",
+      "unite": "u",
+      "pu": 650,
+      "src": null,
+      "coef": 1,
+      "prod": 2,
+      "lot": "06",
+      "id": "idqc6k4tz7zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "ELC07",
+      "designation": "Câble / gaine électrique",
+      "unite": "ml",
+      "pu": 9,
+      "src": "res_cable",
+      "coef": 1,
+      "prod": 60,
+      "lot": "06",
+      "id": "idvfvdcy87zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "CVC01",
+      "designation": "Climatisation / CVC",
+      "unite": "u",
+      "pu": 2800,
+      "src": null,
+      "coef": 1,
+      "prod": 1,
+      "lot": "06",
+      "id": "iddxhxrnt7zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "CVC02",
+      "designation": "VMC / extraction (fourniture + pose)",
+      "unite": "u",
+      "pu": 450,
+      "src": "eq_vmc",
+      "coef": 1,
+      "prod": 4,
+      "lot": "06",
+      "id": "idvb70lbp7zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "CVC03",
+      "designation": "Climatiseur / split (fourniture + pose)",
+      "unite": "u",
+      "pu": 1200,
+      "src": "eq_climatiseur",
+      "coef": 1,
+      "prod": 2,
+      "lot": "06",
+      "id": "idna3n0gd7zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "CVC04",
+      "designation": "Gaine technique (fourniture + pose)",
+      "unite": "ml",
+      "pu": 12,
+      "src": "res_gaine",
+      "coef": 1,
+      "prod": 50,
+      "lot": "06",
+      "id": "idkpqq38q7zfi",
+      "lotId": "id6g9yylp7zfi",
+      "actif": true
+    },
+    {
+      "ref": "END01",
+      "designation": "Enduit extérieur (gratté / taloché)",
+      "unite": "m²",
+      "pu": 38,
+      "src": "m2_mur",
+      "coef": 1,
+      "prod": 80,
+      "lot": "07",
+      "id": "id4aqh75s7zfi",
+      "lotId": "id824d45p7zfi",
+      "actif": true
+    },
+    {
+      "ref": "END02",
+      "designation": "Enduit intérieur (plâtre)",
+      "unite": "m²",
+      "pu": 22,
+      "src": "m2_mur",
+      "coef": 1,
+      "prod": 120,
+      "lot": "07",
+      "id": "id6vz4dpf7zfi",
+      "lotId": "id824d45p7zfi",
+      "actif": true
+    },
+    {
+      "ref": "PEI01",
+      "designation": "Peinture murs & plafonds",
+      "unite": "m²",
+      "pu": 14,
+      "src": "m2_mur",
+      "coef": 1,
+      "prod": 180,
+      "lot": "07",
+      "id": "idhf4algg7zfi",
+      "lotId": "id824d45p7zfi",
+      "actif": true
+    },
+    {
+      "ref": "PEI02",
+      "designation": "Peinture plafonds",
+      "unite": "m²",
+      "pu": 12,
+      "src": "m2_local",
+      "coef": 1,
+      "prod": 200,
+      "lot": "07",
+      "id": "idlid9zdf7zfi",
+      "lotId": "id824d45p7zfi",
+      "actif": true
+    },
+    {
+      "ref": "CAR01",
+      "designation": "Carrelage (fourniture + pose)",
+      "unite": "m²",
+      "pu": 55,
+      "src": "m2_local",
+      "coef": 1,
+      "prod": 60,
+      "lot": "07",
+      "id": "id7c29fwd7zfi",
+      "lotId": "id824d45p7zfi",
+      "actif": true
+    },
+    {
+      "ref": "REV01",
+      "designation": "Revêtement de sol (PVC, moquette, parquet)",
+      "unite": "m²",
+      "pu": 32,
+      "src": "m2_local",
+      "coef": 1,
+      "prod": 90,
+      "lot": "07",
+      "id": "id6nno6ze7zfi",
+      "lotId": "id824d45p7zfi",
+      "actif": true
+    },
+    {
+      "ref": "VRD01",
+      "designation": "Tranchée en déblai",
+      "unite": "m³",
+      "pu": 14,
+      "src": "m3_tranchee",
+      "coef": 1,
+      "prod": 50,
+      "lot": "08",
+      "id": "id7z0ye727zfi",
+      "lotId": "iddngrtxy7zfi",
+      "actif": true
+    },
+    {
+      "ref": "VRD02",
+      "designation": "Canalisation Ø200 (fourniture + pose)",
+      "unite": "ml",
+      "pu": 38,
+      "src": "ml_canalisation",
+      "coef": 1,
+      "prod": 45,
+      "lot": "08",
+      "id": "id50kb7wi7zfi",
+      "lotId": "iddngrtxy7zfi",
+      "actif": true
+    },
+    {
+      "ref": "VRD03",
+      "designation": "Regard béton",
+      "unite": "u",
+      "pu": 520,
+      "src": "u_regard",
+      "coef": 1,
+      "prod": 1.5,
+      "lot": "08",
+      "id": "id3mj81j77zfi",
+      "lotId": "iddngrtxy7zfi",
+      "actif": true
+    },
+    {
+      "ref": "VRD04",
+      "designation": "Remblai de tranchées",
+      "unite": "m³",
+      "pu": 11,
+      "src": "m3_remblai",
+      "coef": 1,
+      "prod": 150,
+      "lot": "08",
+      "id": "idi693ix47zfi",
+      "lotId": "iddngrtxy7zfi",
+      "actif": true
+    },
+    {
+      "ref": "VRD05",
+      "designation": "Branchements particuliers",
+      "unite": "u",
+      "pu": 890,
+      "src": null,
+      "coef": 1,
+      "prod": 1.5,
+      "lot": "08",
+      "id": "id7wbf4me7zfi",
+      "lotId": "iddngrtxy7zfi",
+      "actif": true
+    },
+    {
+      "ref": "VRD06",
+      "designation": "Réseau eaux pluviales (EP)",
+      "unite": "ml",
+      "pu": 42,
+      "src": "ml_canalisation",
+      "coef": 1,
+      "prod": 45,
+      "lot": "08",
+      "id": "idllnh20t7zfi",
+      "lotId": "iddngrtxy7zfi",
+      "actif": true
+    },
+    {
+      "ref": "CHS01",
+      "designation": "Enrobé / chaussée",
+      "unite": "m²",
+      "pu": 42,
+      "src": "m2_chaussee",
+      "coef": 1,
+      "prod": 250,
+      "lot": "09",
+      "id": "idro116so7zfi",
+      "lotId": "idyvywo3b7zfi",
+      "actif": true
+    },
+    {
+      "ref": "CHS02",
+      "designation": "Bordures et caniveaux",
+      "unite": "ml",
+      "pu": 26,
+      "src": null,
+      "coef": 1,
+      "prod": 150,
+      "lot": "09",
+      "id": "id01korej7zfi",
+      "lotId": "idyvywo3b7zfi",
+      "actif": true
+    },
+    {
+      "ref": "CHS03",
+      "designation": "Accotements / aire modulaire",
+      "unite": "m²",
+      "pu": 18,
+      "src": "m2_chaussee",
+      "coef": 1,
+      "prod": 300,
+      "lot": "09",
+      "id": "idwntobd47zfi",
+      "lotId": "idyvywo3b7zfi",
+      "actif": true
+    },
+    {
+      "ref": "ESP01",
+      "designation": "Espaces verts / engazonnement",
+      "unite": "m²",
+      "pu": 9.5,
+      "src": null,
+      "coef": 1,
+      "prod": 400,
+      "lot": "09",
+      "id": "ido89m9bg7zfi",
+      "lotId": "idyvywo3b7zfi",
+      "actif": true
+    },
+    {
+      "ref": "FIN01",
+      "designation": "Essais, mise en service & réceptions",
+      "unite": "u",
+      "pu": 950,
+      "src": null,
+      "coef": 1,
+      "prod": 2,
+      "lot": "10",
+      "id": "idndw6ac07zfi",
+      "lotId": "idbdbekvd7zfi",
+      "actif": true
+    },
+    {
+      "ref": "FIN02",
+      "designation": "Nettoyage fin de chantier",
+      "unite": "m²",
+      "pu": 3.2,
+      "src": "m2_emprise",
+      "coef": 1,
+      "prod": 400,
+      "lot": "10",
+      "id": "id9skxva57zfi",
+      "lotId": "idbdbekvd7zfi",
+      "actif": true
+    },
+    {
+      "ref": "FIN03",
+      "designation": "Reprises, retouches & finitions",
+      "unite": "m²",
+      "pu": 6.5,
+      "src": "m2_mur",
+      "coef": 1,
+      "prod": 120,
+      "lot": "10",
+      "id": "idu13kgrl7zfi",
+      "lotId": "idbdbekvd7zfi",
+      "actif": true
+    },
+    {
+      "ref": "FIN04",
+      "designation": "Clôture & réception des réseaux (VRD)",
+      "unite": "u",
+      "pu": 650,
+      "src": null,
+      "coef": 1,
+      "prod": 1.5,
+      "lot": "10",
+      "id": "id1leq1gn7zfi",
+      "lotId": "idbdbekvd7zfi",
+      "actif": true
+    }
+  ],
+  "analyse": {
+    "largeur": 900,
+    "hauteur": 1242,
+    "pxM": 60,
+    "emprise": {
+      "x": 84,
+      "y": 84,
+      "w": 732,
+      "h": 1068
+    },
+    "murs": [
+      {
+        "x1": 84,
+        "y1": 89,
+        "x2": 815,
+        "y2": 89,
+        "horiz": true,
+        "epaisseur": 12
+      },
+      {
+        "x1": 84,
+        "y1": 389,
+        "x2": 815,
+        "y2": 389,
+        "horiz": true,
+        "epaisseur": 12
+      },
+      {
+        "x1": 84,
+        "y1": 569,
+        "x2": 815,
+        "y2": 569,
+        "horiz": true,
+        "epaisseur": 12
+      },
+      {
+        "x1": 84,
+        "y1": 665,
+        "x2": 815,
+        "y2": 665,
+        "horiz": true,
+        "epaisseur": 12
+      },
+      {
+        "x1": 84,
+        "y1": 965,
+        "x2": 815,
+        "y2": 965,
+        "horiz": true,
+        "epaisseur": 12
+      },
+      {
+        "x1": 84,
+        "y1": 1145,
+        "x2": 815,
+        "y2": 1145,
+        "horiz": true,
+        "epaisseur": 12
+      },
+      {
+        "x1": 89,
+        "y1": 84,
+        "x2": 89,
+        "y2": 1151,
+        "horiz": false,
+        "epaisseur": 12
+      },
+      {
+        "x1": 281,
+        "y1": 84,
+        "x2": 281,
+        "y2": 1151,
+        "horiz": false,
+        "epaisseur": 12
+      },
+      {
+        "x1": 329,
+        "y1": 84,
+        "x2": 329,
+        "y2": 1151,
+        "horiz": false,
+        "epaisseur": 12
+      },
+      {
+        "x1": 665,
+        "y1": 384,
+        "x2": 665,
+        "y2": 1151,
+        "horiz": false,
+        "epaisseur": 12
+      },
+      {
+        "x1": 809,
+        "y1": 84,
+        "x2": 809,
+        "y2": 1151,
+        "horiz": false,
+        "epaisseur": 12
+      }
+    ],
+    "ouvertures": [
+      {
+        "mur": {
+          "x1": 84,
+          "y1": 89,
+          "x2": 815,
+          "y2": 89,
+          "horiz": true,
+          "epaisseur": 12
+        },
+        "debut": 546,
+        "fin": 630,
+        "largeur": 1.4
+      },
+      {
+        "mur": {
+          "x1": 84,
+          "y1": 569,
+          "x2": 815,
+          "y2": 569,
+          "horiz": true,
+          "epaisseur": 12
+        },
+        "debut": 96,
+        "fin": 162,
+        "largeur": 1.1
+      },
+      {
+        "mur": {
+          "x1": 84,
+          "y1": 569,
+          "x2": 815,
+          "y2": 569,
+          "horiz": true,
+          "epaisseur": 12
+        },
+        "debut": 366,
+        "fin": 450,
+        "largeur": 1.4
+      },
+      {
+        "mur": {
+          "x1": 84,
+          "y1": 665,
+          "x2": 815,
+          "y2": 665,
+          "horiz": true,
+          "epaisseur": 12
+        },
+        "debut": 78,
+        "fin": 138,
+        "largeur": 1
+      },
+      {
+        "mur": {
+          "x1": 84,
+          "y1": 1145,
+          "x2": 815,
+          "y2": 1145,
+          "horiz": true,
+          "epaisseur": 12
+        },
+        "debut": 306,
+        "fin": 378,
+        "largeur": 1.2
+      },
+      {
+        "mur": {
+          "x1": 84,
+          "y1": 1145,
+          "x2": 815,
+          "y2": 1145,
+          "horiz": true,
+          "epaisseur": 12
+        },
+        "debut": 510,
+        "fin": 570,
+        "largeur": 1
+      },
+      {
+        "mur": {
+          "x1": 89,
+          "y1": 84,
+          "x2": 89,
+          "y2": 1151,
+          "horiz": false,
+          "epaisseur": 12
+        },
+        "debut": 126,
+        "fin": 198,
+        "largeur": 1.2
+      },
+      {
+        "mur": {
+          "x1": 89,
+          "y1": 84,
+          "x2": 89,
+          "y2": 1151,
+          "horiz": false,
+          "epaisseur": 12
+        },
+        "debut": 492,
+        "fin": 576,
+        "largeur": 1.4
+      },
+      {
+        "mur": {
+          "x1": 281,
+          "y1": 84,
+          "x2": 281,
+          "y2": 1151,
+          "horiz": false,
+          "epaisseur": 12
+        },
+        "debut": 492,
+        "fin": 576,
+        "largeur": 1.4
+      },
+      {
+        "mur": {
+          "x1": 329,
+          "y1": 84,
+          "x2": 329,
+          "y2": 1151,
+          "horiz": false,
+          "epaisseur": 12
+        },
+        "debut": 96,
+        "fin": 156,
+        "largeur": 1
+      },
+      {
+        "mur": {
+          "x1": 329,
+          "y1": 84,
+          "x2": 329,
+          "y2": 1151,
+          "horiz": false,
+          "epaisseur": 12
+        },
+        "debut": 492,
+        "fin": 576,
+        "largeur": 1.4
+      },
+      {
+        "mur": {
+          "x1": 665,
+          "y1": 384,
+          "x2": 665,
+          "y2": 1151,
+          "horiz": false,
+          "epaisseur": 12
+        },
+        "debut": 192,
+        "fin": 276,
+        "largeur": 1.4
+      },
+      {
+        "mur": {
+          "x1": 665,
+          "y1": 384,
+          "x2": 665,
+          "y2": 1151,
+          "horiz": false,
+          "epaisseur": 12
+        },
+        "debut": 426,
+        "fin": 486,
+        "largeur": 1
+      },
+      {
+        "mur": {
+          "x1": 809,
+          "y1": 84,
+          "x2": 809,
+          "y2": 1151,
+          "horiz": false,
+          "epaisseur": 12
+        },
+        "debut": 492,
+        "fin": 576,
+        "largeur": 1.4
+      }
+    ],
+    "piecesBrutes": [
+      {
+        "x": 89,
+        "y": 89,
+        "w": 240,
+        "h": 300,
+        "surface": 20,
+        "perimetre": 18,
+        "densite": 0,
+        "rects": [
+          {
+            "x": 89,
+            "y": 89,
+            "w": 192,
+            "h": 300
+          },
+          {
+            "x": 281,
+            "y": 89,
+            "w": 48,
+            "h": 300
+          }
+        ]
+      },
+      {
+        "x": 329,
+        "y": 89,
+        "w": 480,
+        "h": 300,
+        "surface": 40,
+        "perimetre": 26,
+        "densite": 0,
+        "rects": [
+          {
+            "x": 329,
+            "y": 89,
+            "w": 336,
+            "h": 300
+          },
+          {
+            "x": 665,
+            "y": 89,
+            "w": 144,
+            "h": 300
+          }
+        ]
+      },
+      {
+        "x": 89,
+        "y": 389,
+        "w": 720,
+        "h": 180,
+        "surface": 36,
+        "perimetre": 30,
+        "densite": 0.026634382566585957,
+        "rects": [
+          {
+            "x": 89,
+            "y": 389,
+            "w": 192,
+            "h": 180
+          },
+          {
+            "x": 281,
+            "y": 389,
+            "w": 48,
+            "h": 180
+          },
+          {
+            "x": 329,
+            "y": 389,
+            "w": 336,
+            "h": 180
+          },
+          {
+            "x": 665,
+            "y": 389,
+            "w": 144,
+            "h": 180
+          }
+        ]
+      },
+      {
+        "x": 89,
+        "y": 569,
+        "w": 720,
+        "h": 96,
+        "surface": 19.2,
+        "perimetre": 27.2,
+        "densite": 0,
+        "rects": [
+          {
+            "x": 89,
+            "y": 569,
+            "w": 192,
+            "h": 96
+          },
+          {
+            "x": 281,
+            "y": 569,
+            "w": 48,
+            "h": 96
+          },
+          {
+            "x": 329,
+            "y": 569,
+            "w": 336,
+            "h": 96
+          },
+          {
+            "x": 665,
+            "y": 569,
+            "w": 144,
+            "h": 96
+          }
+        ]
+      },
+      {
+        "x": 89,
+        "y": 665,
+        "w": 192,
+        "h": 300,
+        "surface": 16,
+        "perimetre": 16.4,
+        "densite": 0,
+        "rects": [
+          {
+            "x": 89,
+            "y": 665,
+            "w": 192,
+            "h": 300
+          }
+        ]
+      },
+      {
+        "x": 281,
+        "y": 665,
+        "w": 384,
+        "h": 300,
+        "surface": 32,
+        "perimetre": 22.8,
+        "densite": 0,
+        "rects": [
+          {
+            "x": 281,
+            "y": 665,
+            "w": 48,
+            "h": 300
+          },
+          {
+            "x": 329,
+            "y": 665,
+            "w": 336,
+            "h": 300
+          }
+        ]
+      },
+      {
+        "x": 665,
+        "y": 665,
+        "w": 144,
+        "h": 300,
+        "surface": 12,
+        "perimetre": 14.8,
+        "densite": 0,
+        "rects": [
+          {
+            "x": 665,
+            "y": 665,
+            "w": 144,
+            "h": 300
+          }
+        ]
+      },
+      {
+        "x": 89,
+        "y": 965,
+        "w": 720,
+        "h": 180,
+        "surface": 36,
+        "perimetre": 30,
+        "densite": 0.05084745762711865,
+        "rects": [
+          {
+            "x": 89,
+            "y": 965,
+            "w": 192,
+            "h": 180
+          },
+          {
+            "x": 281,
+            "y": 965,
+            "w": 48,
+            "h": 180
+          },
+          {
+            "x": 329,
+            "y": 965,
+            "w": 336,
+            "h": 180
+          },
+          {
+            "x": 665,
+            "y": 965,
+            "w": 144,
+            "h": 180
+          }
+        ]
+      }
+    ],
+    "nbMurs": 11,
+    "mlMurs": 157.01666666666668,
+    "surfaceEmprise": 217.16,
+    "surfacePieces": 211.2,
+    "confiance": "bonne",
+    "epaisseurMurPx": 12
+  },
+  "images": [
+    {
+      "nom": "Plan de démonstration",
+      "largeur": 900,
+      "hauteur": 1242,
+      "dataUrl": null
+    }
+  ],
+  "descriptif": "maison 120 m², 3 chambres, parking 20 m², terrasse 30 m², murs béton banché, dalle 15 cm, toiture tuile, isolation, électricité, plomberie, VMC, VRD",
+  "cctp": "Salon, Séjour, Cuisine, 3 chambres, Salle de bain, WC",
+  "hypothese": {
+    "hauteurSousPlafond": 2.5,
+    "epaisseurMur": 0.2,
+    "epaisseurDalle": 0.12,
+    "largeurTranchee": 0.5,
+    "profondeurTranchee": 0.8,
+    "profondeurFondation": 0.6,
+    "largeurFondation": 0.4,
+    "profondeurTerrassement": 0.3,
+    "prisesChambre": 6,
+    "prisesSejour": 8,
+    "prisesCuisine": 6,
+    "prisesBureau": 4,
+    "prisesCirculation": 2,
+    "priseParM2": 0.35,
+    "eclairageParM2": 0.12,
+    "hauteurPorte": 2.04,
+    "largeurPorte": 0.9,
+    "hauteurFenetre": 1.2,
+    "largeurFenetre": 1.2
+  },
+  "questions": [
+    {
+      "titre": "Parking non localisé sur le plan",
+      "detail": "Le descriptif annonce 20 m² de parking, sans zone extérieure détectée.",
+      "propose": "Vérifier le plan ou saisir la surface de chaussée",
+      "niveau": "question"
+    },
+    {
+      "titre": "Terrasse non détectée",
+      "detail": "Le descriptif annonce une terrasse, absente du tracé.",
+      "propose": "Vérifier le plan ou préciser la surface",
+      "niveau": "question"
+    }
+  ],
+  "etapes": {},
+  "planning": {
+    "debut": "2026-12-14",
+    "pxJour": 26,
+    "taches": [
+      {
+        "id": "id9l0tplq7zp6",
+        "nom": "Installation de chantier",
+        "lot": {
+          "id": "id7xnk63g7zfi",
+          "code": "00",
+          "nom": "Général & installation de chantier",
+          "parent": null,
+          "couleur": "#0891b2"
+        },
+        "phase": "id7xnk63g7zfi",
+        "debut": 0,
+        "duree": 2
+      },
+      {
+        "id": "ideuzj9m87zp6",
+        "nom": "Terrassement général",
+        "lot": {
+          "id": "idbcu52yv7zfi",
+          "code": "01",
+          "nom": "Terrassements",
+          "parent": null,
+          "couleur": "#b45309"
+        },
+        "phase": "idbcu52yv7zfi",
+        "debut": 2,
+        "duree": 3
+      },
+      {
+        "id": "id35c8i657zp6",
+        "nom": "Fondations",
+        "lot": {
+          "id": "id4ne66ut7zfi",
+          "code": "02",
+          "nom": "Fondations & infrastructures",
+          "parent": null,
+          "couleur": "#7c3aed"
+        },
+        "phase": "id4ne66ut7zfi",
+        "debut": 5,
+        "duree": 4
+      },
+      {
+        "id": "idzdlrpei7zp6",
+        "nom": "Murs & maçonnerie",
+        "lot": {
+          "id": "idv3u4tm37zfi",
+          "code": "03.1",
+          "nom": "Murs & maçonnerie",
+          "parent": "idgmvn6q07zfi",
+          "couleur": "#3b82f6"
+        },
+        "phase": "idv3u4tm37zfi",
+        "debut": 9,
+        "duree": 4
+      },
+      {
+        "id": "id30wfep87zp6",
+        "nom": "Dalles & planchers",
+        "lot": {
+          "id": "idf6gx5kg7zfi",
+          "code": "03.2",
+          "nom": "Dalles & planchers",
+          "parent": "idgmvn6q07zfi",
+          "couleur": "#0d9488"
+        },
+        "phase": "idf6gx5kg7zfi",
+        "debut": 13,
+        "duree": 3
+      },
+      {
+        "id": "id0q7ox727zp6",
+        "nom": "Charpente & couverture",
+        "lot": {
+          "id": "idokns7a37zfi",
+          "code": "04",
+          "nom": "Charpente & couverture",
+          "parent": null,
+          "couleur": "#ea580c"
+        },
+        "phase": "idokns7a37zfi",
+        "debut": 16,
+        "duree": 5
+      },
+      {
+        "id": "idrz2juc17zp6",
+        "nom": "Menuiseries & fermetures",
+        "lot": {
+          "id": "id2qodkc87zfi",
+          "code": "05",
+          "nom": "Menuiseries & fermetures",
+          "parent": null,
+          "couleur": "#db2777"
+        },
+        "phase": "id2qodkc87zfi",
+        "debut": 21,
+        "duree": 3
+      },
+      {
+        "id": "idi62d78r7zp7",
+        "nom": "Plomberie & sanitaire",
+        "lot": {
+          "id": "id6g9yylp7zfi",
+          "code": "06",
+          "nom": "Plomberie, électricité & CVC",
+          "parent": null,
+          "couleur": "#ca8a04"
+        },
+        "phase": "id6g9yylp7zfi",
+        "debut": 24,
+        "duree": 4
+      },
+      {
+        "id": "idof81m5e7zp7",
+        "nom": "Électricité",
+        "lot": {
+          "id": "id6g9yylp7zfi",
+          "code": "06",
+          "nom": "Plomberie, électricité & CVC",
+          "parent": null,
+          "couleur": "#ca8a04"
+        },
+        "phase": "id6g9yylp7zfi",
+        "debut": 28,
+        "duree": 4
+      },
+      {
+        "id": "idg64fx5l7zp7",
+        "nom": "CVC / VMC",
+        "lot": {
+          "id": "id6g9yylp7zfi",
+          "code": "06",
+          "nom": "Plomberie, électricité & CVC",
+          "parent": null,
+          "couleur": "#ca8a04"
+        },
+        "phase": "id6g9yylp7zfi",
+        "debut": 32,
+        "duree": 2
+      },
+      {
+        "id": "idxr4p6kp7zp7",
+        "nom": "Peinture & revêtements",
+        "lot": {
+          "id": "id824d45p7zfi",
+          "code": "07",
+          "nom": "Enduits, peinture & revêtements",
+          "parent": null,
+          "couleur": "#65a30d"
+        },
+        "phase": "id824d45p7zfi",
+        "debut": 34,
+        "duree": 4
+      },
+      {
+        "id": "idrhp66xy7zp7",
+        "nom": "Réseaux & branchements VRD",
+        "lot": {
+          "id": "iddngrtxy7zfi",
+          "code": "08",
+          "nom": "VRD & réseaux",
+          "parent": null,
+          "couleur": "#d97706"
+        },
+        "phase": "iddngrtxy7zfi",
+        "debut": 38,
+        "duree": 3
+      },
+      {
+        "id": "id2h5jmmc7zp7",
+        "nom": "Chaussées & espaces verts",
+        "lot": {
+          "id": "idyvywo3b7zfi",
+          "code": "09",
+          "nom": "Chaussées & espaces verts",
+          "parent": null,
+          "couleur": "#525252"
+        },
+        "phase": "idyvywo3b7zfi",
+        "debut": 41,
+        "duree": 2
+      },
+      {
+        "id": "idxw8p0tn7zp7",
+        "nom": "Finitions & réceptions",
+        "lot": {
+          "id": "idbdbekvd7zfi",
+          "code": "10",
+          "nom": "Finitions & réceptions",
+          "parent": null,
+          "couleur": "#0f766e"
+        },
+        "phase": "idbdbekvd7zfi",
+        "debut": 43,
+        "duree": 2
+      }
+    ]
+  },
+  "coefficientMainOeuvre": 1.0464285714285713,
+  "skills": {
+    "appliquees": {
+      "metre-plans": "2026-12-14",
+      "chiffrage-dqe": "2026-12-14",
+      "terrassements": "2026-12-14",
+      "fondations-dtu13": "2026-12-14",
+      "beton-arme-dtu21": "2026-12-14",
+      "maconnerie-dtu20": "2026-12-14",
+      "dallages-planchers": "2026-12-14",
+      "charpente-couverture": "2026-12-14",
+      "etancheite-dtu43": "2026-12-14",
+      "isolation-re2020": "2026-12-14",
+      "menuiseries-dtu36": "2026-12-14",
+      "facades-ravalement": "2026-12-14",
+      "plomberie-sanitaire": "2026-12-14",
+      "cvc-ventilation": "2026-12-14",
+      "electricite-nfc15100": "2026-12-14",
+      "revetements-sols": "2026-12-14",
+      "peinture-finitions": "2026-12-14",
+      "courants-faibles-domotique": "2026-12-14",
+      "planning-ordonnancement": "2026-12-14"
+    },
+    "coches": {}
+  }
+}

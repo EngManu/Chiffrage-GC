@@ -1,444 +1,266 @@
-# Agent économiste TCE — de la lecture d'un DCE au chiffrage, sans prix inventé
+# BatiChif
 
-Un agent qui transforme un dossier de consultation (plans, CCTP, DPGF vierge) en
-**DPGF chiffrée**, avec note d'hypothèses, analyse documentaire, métré relevé et validé,
-comparaison des offres reçues et échéancier prévisionnel. Livré avec une **plateforme en un
-seul fichier HTML** qui range tout le travail dans l'ordre d'une réponse à un DCE.
+**Métré, chiffrage, audit et planning BTP — une plateforme autonome, un registre de compétences métier, un moteur de calcul vérifiable.**
 
-> **Principe directeur :** l'agent ne fixe jamais le prix de vente final et n'invente jamais
-> un prix ni une quantité. Ce qu'il ne sait pas chiffrer sort en « à valider », jamais en
-> estimation plausible. Le métré relevé est mis **au regard** de la DPGF : il ne la réécrit
-> jamais.
+BatiChif existe en trois pièces qui se complètent et se testent séparément :
 
-**Ce que le dépôt contient**
-
-| | |
-| :-- | :-- |
-| `src/agent_chiffrage/` | library + service HTTP local + générateurs de pages |
-| `tools/` | exports (page unique, visualisation, paquet de livraison) |
-| `data/` | quatre dossiers d'exemple exécutables hors ligne |
-| `tests/` | 184 tests, dont le contrat d'autonomie de la page unique |
-| `docs/` | spécification technique (§1 à §21) et captures d'écran |
-| `out/plateforme/` | `plateforme_dce.html` — le fichier unique, régénéré |
-
-**Trois idées qui tiennent tout le reste**
-
-1. **Aucun prix sans source.** Une ligne de DPGF sans prix sourcé n'est pas estimée : elle
-   sort « à valider » avec le point à lever.
-2. **Aucune quantité sans relevé.** Le métré vient des plans annotés ou du quantitatif fourni ;
-   ce qui manque est écrit, pas deviné.
-3. **Le geste de validation appartient à l'utilisateur.** Le métré est livré à 0 % visé :
-   corriger exige un motif (C36), changer une valeur périme le visa (C37), un écart au-delà
-   de 15 % avec la DPGF se discute (C39).
-
-**Les huit étapes de la plateforme**
-
-`1 Réception` · `2 Pièces` · `3 Analyse` · `4 Métré` · `5 Chiffrage` · `6 Variantes` ·
-`7 Offres et planning` · `8 Documents`
-
-![Réception du DCE](docs/captures/v0.10/01_reception.png)
-
-<p align="center">
-  <img src="docs/captures/v0.10/15_atelier_plan.png" width="49%" alt="Métré : plan annoté">
-  <img src="docs/captures/v0.10/12_atelier_motif_obligatoire.png" width="49%" alt="Métré : motif obligatoire">
-</p>
-
-**Démarrer en trois commandes**
-
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-PYTHONPATH=src python3 -m agent_chiffrage.cli --dossier exemple_reel_creche
-```
-
-Puis, pour la plateforme :
-
-```bash
-PYTHONPATH=src python3 tools/exporter_plateforme.py --out out/plateforme
-# double-clic sur out/plateforme/plateforme_dce.html  (aucune ressource externe)
-
-PYTHONPATH=src python3 -m agent_chiffrage.server --port 8000
-# http://127.0.0.1:8000/plateforme   → atelier : déposer un DCE, le chiffrer, viser le métré
-```
-
-Détail du démarrage : [`DEMARRAGE.md`](DEMARRAGE.md). Spécification :
-[`docs/SPECIFICATION_agent_economiste_TCE.md`](docs/SPECIFICATION_agent_economiste_TCE.md).
-
-**État du projet**
-
-- version `0.10.0`, `pytest` : 184 tests + 17 sous-tests, tous verts, sans réseau ;
-- quatre dossiers rejouables hors ligne : crèche d'Arcis-sur-Aube (27 826,65 €),
-  groupe scolaire (745 267,67 €), 30 logements (3 352 217,07 €), dossier incomplet ;
-- aucune dépendance à un service en ligne : le LLM est optionnel, la lecture heuristique
-  suffit à rejouer tous les exemples.
-
-**Limites assumées** : pas de conformité réglementaire, pas de frais de chantier inventés,
-lecture du CCTP heuristique hors ligne, pas de métré automatique depuis un PDF vectoriel
-(le relevé se dessine ou se fournit), pas d'authentification sur le service local.
-
-**Licence** : à préciser par l'auteur du dépôt (MIT ou Apache-2.0 conviennent à ce type
-d'outil ; le fichier `LICENSE` n'est pas encore présent).
+| Pièce | Ce que c'est | Où |
+| --- | --- | --- |
+| **La plateforme** | Un fichier HTML unique, hors ligne, qui lit un plan, permet de **dessiner et métrer à la souris** (onglet *Plan & métré*), puis produit un métré, un DQE, un planning, un audit et des documents (PDF/Excel). Aucun serveur, aucune installation, aucune donnée qui sort de la machine. | [`dist/BatiChif.html`](dist/BatiChif.html) |
+| **Les compétences** | 27 fiches métier au format ouvert **Agent Skills** : méthode, formules, points de contrôle, ratios, erreurs fréquentes. Utilisables par un humain, par la plateforme (onglet *Compétences*) et par n'importe quel agent. | [`skills/`](skills/) |
+| **Le moteur** | L'arithmétique, en Python, sans dépendance : quantités, cascade de prix, planning et chemin critique, audit. Les mêmes règles que la plateforme, utilisables en ligne de commande et en CI. | [`scripts/moteur/`](scripts/moteur/) |
 
 ---
-
-## Journal des versions
-
-## Nouveautés v0.5 — l'interface explique le chiffrage
-
-Cette version ne change **aucun chiffre** : elle rend le travail lisible par quelqu'un qui
-n'est ni économiste ni conducteur de travaux.
-
-- **Trois pages** : accueil (`/`), guide (`/guide`), catalogue des contrôles (`/controles`).
-  Navigation identique partout, fil d'Ariane et **bouton retour sur chaque page et chaque
-  section** — y compris pages d'attente, d'erreur et rapports HTML exportés.
-- **Un bandeau d'état du dossier** en tête de chaque résultat : « prêt », « à vérifier »
-  ou « à corriger », avec une phrase qui dit quoi faire ensuite.
-- **Chaque indicateur est doublé d'une phrase en clair** (« si le nombre de lignes à
-  valider est élevé, le total est mécaniquement bas : c'est un signal, pas une économie »).
-- **Glossaire de 17 termes** (DCE, CCTP, DPGF, métré, DS, FG, PU, HT/TTC, TCE, fourchette
-  de phase, « à valider », variante, ratio €/m², nomenclature 0–17, contrôle C…).
-- **Catalogue des 26 contrôles** C01–C28 : intitulé, ce que le contrôle détecte, gravité.
-  Chaque point du rapport porte l'un de ces codes, donc chaque alerte est explicable.
-- **Limites assumées** en clair : ce que l'agent lit aujourd'hui, ce qu'il ne fait pas
-  encore (analyse des offres, conformité réglementaire, prix de vente).
-- **Aucune ressource externe** : CSS et JavaScript sont en ligne dans la page, le service
-  fonctionne hors réseau. Vérifié par test (`tests/test_ui.py`).
-- Correctif trouvé pendant la revue : la plage du récapitulatif de la feuille
-  `Controles` devenait inversée en dessous de 7 alertes (`A5:A3`), ce qui faisait échouer
-  le recalcul de vérification. La plage est désormais calculée sur les alertes réelles, et
-  un dossier sans alerte écrit `0` au lieu d'une formule dégénérée.
-
-
-## Nouveautés v0.6 — comparer des offres, projeter la dépense
-
-La comparaison à l'état de l'art open source (OpenConstructionERP, IfcOpenShell/Ifc5D,
-qto_buccaneer, pdf2takeoff) est consignée dans
-[`docs/BENCHMARK_outils_similaires.md`](docs/BENCHMARK_outils_similaires.md) : ce qui a été
-repris, ce qui a été refusé, et pourquoi.
-
-- **Analyse comparative des offres** (`offres.py`) : chaque offre d'entreprise est lue
-  (CSV/Excel, entêtes tolérants) puis comparée **ligne à ligne** à la DPGF de l'agent.
-  Verdicts : `comparable`, `à examiner`, `haute`, `anormalement basse`, `non comparable`.
-  Une ligne absente n'est jamais un prix nul ; une offre incomplète n'est jamais classée
-  première. Trois contrôles de plus : **C29** (offre incomplète), **C30** (offre
-  anormalement basse), **C31** (offre non comparable).
-- **Échéancier prévisionnel** (`echeancier.py`) : répartition mensuelle du montant, mois de
-  pointe, seuil des 80 %. Un `planning.csv` fourni est utilisé tel quel ; sinon l'hypothèse
-  est écrite noir sur blanc. Cumuls et pourcentages restent des formules dans le classeur.
-- **Base de prix Excel** : `bibliotheque_prix.xlsx` accepté en plus du CSV.
-- Classeur : deux feuilles de plus (`Offres`, `Echeancier`), recalcul de vérification
-  inchangé (0 écart), 115 tests.
-- Interface : sections « Offres reçues » et « Échéancier » sur chaque résultat, deux
-  sections de guide, quatre entrées de glossaire, trois contrôles au catalogue (29).
-
-
-## Nouveautés v0.7 — dessiner sur les plans pour relever les caractéristiques
-
-- **Relevé sur plans PDF** (`plans.py`, `plans_ui.py`, page `/plans`) : le plan est rendu
-  page par page, l'échelle est lue dans le PDF ou calibrée sur une cote, puis l'économiste
-  **dessine** les pièces (rectangle ou polygone), les linéaires, les ouvertures et les
-  équipements. Les contours fermés lus dans le PDF sont **proposés** — jamais repris sans
-  validation.
-- **Note de caractéristiques** (`note_plans.md`) : surface, périmètre, murs nets (ouvertures
-  déduites), plafond, plinthes, volumes, puis les **besoins process** par local — sol,
-  peinture ou faïence, plafond, plinthes, éclairage, prises, sanitaires, ventilation — avec
-  la règle appliquée et la **liste de ce qui reste à lever**.
-- **Exports** : `caracteristiques_locaux.csv` (un local par ligne) et
-  `plans_releves_annotes.csv` au **format des relevés de plans**, réutilisable par le métré.
-- **Quatre contrôles de plus** : C32 (page sans échelle), C33 (local sans hauteur), C34
-  (local sans revêtement), C35 (local sans équipement) — **33 contrôles** au total.
-- **Page de résultat** : section « Plans annotés » avec le tableau des locaux, ce qui reste
-  à lever et les quantités par lot ; lien direct pour reprendre le relevé.
-- **Sans réseau, sans bibliothèque externe côté navigateur** : plan chargé par `<img>`,
-  enregistrement par formulaire classique, aucune fenêtre `alert`/`prompt`.
-- Dépendance nouvelle : **PyMuPDF** (lecture et rendu des PDF), facultative — sans elle,
-  l'agent continue de fonctionner et la page de relevé le dit.
-- Démonstration : un plan fictif (`data/exemple_reel_creche/plans/plan_rdc_demo.pdf`),
-  9 pièces, 118 px/m, annoté — **161,99 m²** relevés, 62 besoins déduits, 3 à lever.
-
-## Nouveautés v0.8 — le métré est modifiable, soumis à validation, et mis au regard
-
-- **Chaque grandeur est modifiable** : surface au sol, surface de murs, surface de plafond,
-  linéaire de plinthes. On corrige la valeur retenue, la valeur **calculée reste affichée**
-  à côté avec l'écart — la trace du relevé sur plan n'est jamais écrasée.
-- **Le motif est obligatoire** : une correction sans explication sort en **C36**. C'est le
-  motif qui rend la note défendable en réunion de mise au point.
-- **Visa grandeur par grandeur** : nom et date. Une valeur modifiée après le visa repasse
-  **« à revalider »** (C37) — aucun visa périmé n'est présenté comme valable. Quatre états :
-  à valider, corrigée à valider, validée, à revalider. Sur le plan de démonstration :
-  **36 grandeurs** à viser (4 par pièce, 9 pièces).
-- **Le métré ne touche jamais la DPGF** : il est **mis au regard** des quantités du dossier,
-  lot par lot et par unité. Quatre lectures — concordant, écart à examiner (> 15 %), lot
-  hors périmètre de la DPGF, aucun relevé sur ce lot — et un contrôle **C39** pour les écarts
-  notables. Un écart se discute ; il ne se corrige pas tout seul.
-- **Page `/plans/validation`** : le récapitulatif complet, grandeur par grandeur (calculé,
-  retenu, écart, motif, statut, qui a validé et quand), puis le tableau du regard sur la
-  DPGF. Trois exports : `metres_valides.csv`, `journal_metres.json`,
-  `comparaison_metres_dpgf.csv`.
-- **Note de caractéristiques enrichie** : colonne *État* par local, tableau
-  calculé / retenu / écart / motif par grandeur, et §5 « Au regard de la DPGF ».
-- **Quatre contrôles de plus** (C36 à C39) — **37 contrôles** au total.
-- Chiffrages **inchangés** : 27 826,65 € · 745 267,67 € · 3 352 217,07 €. **166 tests**.
-
-## Nouveautés v0.9 — la plateforme : un fichier HTML pour répondre à un DCE
-
-`out/plateforme/plateforme_dce.html` : **un seul fichier** (426 Ko), sans serveur ni réseau,
-qui range tout le travail dans l'ordre d'une réponse à un DCE.
-
-```bash
-PYTHONPATH=src python3 tools/exporter_plateforme.py --out out/plateforme
-# -> out/plateforme/plateforme_dce.html   (trois dossiers, huit étapes)
-PYTHONPATH=src python3 tools/exporter_plateforme.py --dossier demo_sans_lots
-# -> out/plateforme/plateforme_dce_demo_sans_lots.html
-```
-
-- **Huit étapes** : Réception · Pièces · Analyse · Métré · Chiffrage · Variantes · Offres et
-  planning · Documents. Rail avec compteurs, sous-onglets par étape, raccourcis `1` à `8`,
-  sélecteur de dossier, adresse partageable (`#/metre/validation`).
-- **Métré visible et modifiable** : plan annoté (image + polygones colorés par état de visa),
-  locaux, puis validation grandeur par grandeur : valeur retenue éditable, motif obligatoire
-  en cas d'écart (C36), visa périmé si la valeur change (C37), export
-  `mes_corrections_metre_<dossier>.csv`.
-- **Rien n'est pré-visé** : la page part de 0 / 36 et c'est le geste de l'utilisateur qui crée
-  le visa.
-- **Aucune ressource externe** : pas de `http://`, pas de CDN, pas de police distante — un
-  test le vérifie.
-
-## Nouveautés v0.10 — la plateforme pilote l'agent local
-
-La page unique ne se contente plus d'afficher des dossiers : elle **travaille** sur les vôtres.
-
-```bash
-PYTHONPATH=src python3 -m agent_chiffrage.server --port 8000
-# puis : http://127.0.0.1:8000/plateforme
-```
-
-- **Déposer un DCE** depuis l'étape 1 : CCTP, DPGF, prix, quantitatif, plans, variantes. Le
-  service range, lit, chiffre et écrit les livrables ; la progression s'affiche dans la page.
-- Un dossier **déjà au format de l'agent** est repris **à l'identique** (même chiffrage que
-  dans `data/`) ; un DCE brut est préparé et le dit.
-- Les **plans et leurs annotations sont conservés** au dépôt : un dossier déposé a donc son
-  métré, ses 36 grandeurs, et rien n'est inventé.
-- Le **visa du métré est écrit sur le poste** (`annotations/*.json`, livrables de métré
-  réécrits), toujours grandeur par grandeur, motif obligatoire (C36), visa périmé si la
-  valeur change (C37).
-- Les **livrables sont cliquables** : le nom ouvre le fichier réel du dossier.
-- La page s'ouvre aussi par double-clic : elle cherche l'agent sur `127.0.0.1:8000`, s'y
-  connecte si elle le trouve, et reste en lecture seule sinon — sans erreur ni ressource
-  externe.
-
-Nouvelles routes du service : `/plateforme`, `/api/dossiers`, `/api/plateforme?dossier=…`,
-`/livrable?dossier=…&nom=…`, `POST /api/plans/grandeur`.
 
 ## Démarrage rapide
 
 ```bash
-# dossier d'exemple 30 logements (générique, 14 lots)
-PYTHONPATH=src python3 -m agent_chiffrage --racine . --dossier exemple_dce --out out/exemple_dce --llm offline
+# 1. La plateforme : ouvrir le fichier, c'est tout
+open dist/BatiChif.html          # macOS
+xdg-open dist/BatiChif.html      # Linux
+# Windows : double-clic
 
-# dossier réel : crèche d'Arcis-sur-Aube, lot 02 façades (dossier pédagogique Éduscol)
-bash tools/run_exemple_creche.sh
+# 2. La reconstruire depuis les sources (après modification)
+python3 build.py --check
 
-# avec un LLM pour la lecture du CCTP (aucune autre partie du pipeline ne change)
-export AGENT_API_KEY=...          # compatible OpenAI / Mistral / vLLM / Ollama
-export AGENT_MODEL=gpt-4.1-mini
-PYTHONPATH=src python3 -m agent_chiffrage --racine . --out out --llm llm
+# 3. Le moteur, en ligne de commande
+python3 scripts/batchif.py audit examples/projet-demo.json
+python3 scripts/batchif.py prix --ds 1000 --fg 8 --benefice 5 --tva 20
+python3 scripts/batchif.py planning
+python3 scripts/batchif.py dqe examples/projet-demo.json --csv dqe.csv
+
+# 4. Les tests
+python3 -m pytest tests -q
 ```
 
-Dépendances : Python ≥ 3.10, `openpyxl` (classeur), `requests` (uniquement si LLM).
+Aucune dépendance Python. Le navigateur n'a besoin de rien : le PDF (pdf.js),
+les styles et les données sont embarqués dans le fichier.
 
-Les libellés d'ouvrages des jeux de données et des sorties sont volontairement en ASCII
-(sans accents) : c'est une contrainte fréquente des imports CSV vers les outils de DPGF
-et les ERP. La normalisation du moteur (accents, casse, ponctuation) est insensible à
-cette question : un CCTP accentué est lu de la même façon.
+---
 
-## Le classeur : Métré, Ressources, DPGF reliés par formules
+## Arborescence
 
-Le livrable principal n'est pas une DPGF figée, c'est un **modèle de calcul** à sept
-feuilles. Toute cellule issue d'une opération contient une formule : rien n'est recopié à
-la main.
+```
+BatiChif/
+├── dist/BatiChif.html            ← la plateforme assemblée (à diffuser)
+├── src/
+│   ├── head.html, body.html      ← squelette de la page
+│   ├── style.css                 ← feuille de style unique
+│   ├── js/                       ← modules : data, core, plan, plan-metre,
+│   │                               plan-metre-ui, liaison, agents, pipeline,
+│   │                               planning, docs, excel, equipe, base, historique,
+│   │                               skills, audit, onglets, ui, main
+│   ├── js/vendor/                ← pdf.js + worker (base64), embarqués
+│   └── data/competences/         ← SOURCE UNIQUE des 27 compétences (JSON)
+├── skills/<id>/SKILL.md          ← généré depuis src/data/competences (Agent Skills)
+├── scripts/
+│   ├── generer_skills.py         ← JSON → skills/, et le catalogue
+│   ├── validate_skills.py        ← conformité au format Agent Skills
+│   ├── batchif.py                ← CLI : audit, dqe, prix, metre, planning, skills
+│   └── moteur/                   ← quantites.py, prix.py, planning.py, audit.py
+├── tests/test_moteur.py          ← 24 tests du moteur (aucune dépendance)
+├── tests/test_plan_metre_ui.py   ← parcours navigateur : dessin, quantités, P.U, note
+├── tests/test_plan_metre_pdf.py  ← chargement d'un vrai PDF, calibrage, 2 niveaux
+├── tests/test_liaison.py         ← plan actif, chiffrage par défaut, indivisibles
+├── examples/projet-demo.json     ← dossier complet exporté depuis la plateforme
+├── examples/plan-demo.pdf        ← plan de démonstration 2 niveaux (avec sa source .html)
+├── references/                   ← index des normes, limites et sources
+├── docs/                         ← architecture, guide, sources, mise sur GitHub
+├── build.py                      ← assemble tout en un seul fichier HTML
+└── .github/workflows/ci.yml      ← build + tests + validation des skills
+```
 
-| Feuille | Rôle | Formules clés |
-| :-- | :-- | :-- |
-| `Notice` | paramètres nommés : FG, marge, TVA, surface de plancher, incertitude de phase, seuil de confiance | tout le classeur en dépend |
-| `DPGF` | quantités et prix appelés par formule | `SUMIFS` → `Metre`, `INDEX/MATCH` → `Ressources`, P.U. vente `=DS×(1+FG/100)×(1+MARGE/100)`, montant, statut, sous-totaux, total |
-| `Synthese` | ventilation par lot et indicateurs | `SUMIF`, parts, ratio €/m², total minoré/majoré, TVA, TTC |
-| `Metre` | **une ligne par élément de plan** : descriptif, dimensions, déduction, coefficient de perte, **commentaire du cas particulier**, formule de calcul | `=ROUND(Nb×L×H − déduction; 2)`, `=ROUND(brut×(1+perte); 2)` |
-| `Ressources` | bibliothèque de prix + **colonne de saisie** pour valider un P.U. | `DS calculé = D+E+F`, `DS retenu = SI(saisi; saisi; calculé)` |
-| `Controles` | contrôles C01 → C17 avec gravité | — |
-| `Hypotheses` | ce que l'agent a supposé, et ce qu'il n'a pas fait | — |
+**Une seule source de vérité.** Les compétences sont écrites une fois dans
+`src/data/competences/*.json` ; `build.py` les injecte dans la plateforme,
+`generer_skills.py` en fait des `SKILL.md`. On ne maintient jamais deux copies.
 
-Trois usages concrets :
+---
 
-1. **contester une quantité** → feuille `Metre`, colonne de la dimension ; la DPGF et le
-   total se recalculent ;
-2. **valider un prix unitaire** → feuille `Ressources`, colonne H ; idem ;
-3. **changer une hypothèse d'entreprise** (FG, marge, TVA, incertitude) → feuille `Notice`.
+## Les 27 compétences
 
-Deux fichiers sont écrits : `DPGF_chiffree.xlsx` (formules, recalcul forcé à l'ouverture)
-et `DPGF_chiffree_valeurs.xlsx` (mêmes feuilles, valeurs figées pour l'archivage).
+| Famille | Compétences |
+| --- | --- |
+| **Études & métré** | `metre-plans`, `chiffrage-dqe`, `dpgf-marche`, `ao-dce-analyse`, `variantes-arbitrage` |
+| **Gros œuvre** | `terrassements`, `fondations-dtu13`, `beton-arme-dtu21`, `maconnerie-dtu20`, `dallages-planchers` |
+| **Enveloppe** | `charpente-couverture`, `etancheite-dtu43`, `isolation-re2020`, `menuiseries-dtu36`, `facades-ravalement` |
+| **Second œuvre** | `revetements-sols`, `peinture-finitions` |
+| **Lots techniques** | `plomberie-sanitaire`, `cvc-ventilation`, `electricite-nfc15100`, `courants-faibles-domotique` |
+| **Réglementaire & sécurité** | `accessibilite-pmr`, `securite-sps` |
+| **Exécution & gestion** | `planning-ordonnancement`, `suivi-financier-chantier`, `dechets-economie-circulaire`, `sous-traitance-achats` |
 
-## Ce que produit une exécution
+Chaque fiche contient : quand l'utiliser (et quand ne pas l'utiliser), les
+entrées nécessaires, la méthode en étapes, les **formules de métré**, les
+**points de contrôle** gradués (bloquant / majeur / mineur) avec leur référence
+(DTU, NF C 15-100, RE 2020, Code du travail…), les ratios de contrôle, les
+erreurs fréquentes, les questions à poser et les livrables.
 
-| Livrable | Contenu |
-| :-- | :-- |
-| `DPGF_chiffree.xlsx` | classeur de travail : Métré, Ressources, DPGF, Synthèse, Notice, Contrôles, Hypothèses |
-| `DPGF_chiffree_valeurs.xlsx` | même classeur en valeurs figées |
-| `DPGF_chiffree.csv` | DPGF chiffrée, exploitable en import |
-| `note_hypotheses.md` | périmètre, base de prix, hypotheses de métré, incertitude de phase, ce que l'agent n'a pas fait |
-| `points_a_valider.csv` | liste des points à trancher, par gravité, avec décision attendue |
-| `rapport_controles.md` | rapport de contrôles C01 → C17 |
-| `tracabilite_metre.csv` | traçabilité inverse : chaque quantité → élément de plan |
-| `note_decision.md` | note de décision : ce que l'agent décide, ce qu'il refuse de décider |
-| `journal_execution.json` | journal auditable : étapes, rapprochements, alertes, garde-fous |
-| `verification_classeur.md` | recalcul indépendant des formules, cellule par cellule, avec écart |
-| `comparaison_avec_le_corrige.md` | (dossier réel) écart aux quantités du corrigé Éduscol |
-| `rapport_analyse.md` | **rapport d'analyse documentaire** : incohérences CCTP / plans / DPGF, pièces non exploitables, DPGF fournie → produite |
-| `rapport_variantes.md` | **présentation des variantes** : chaque écart rattaché à une ligne, lignes ajoutées signalées |
-| `rapport_agent.html` | rapport de synthèse autonome (aucune ressource externe) |
+Catalogue complet : [`skills/README.md`](skills/README.md).
 
-Le classeur porte en plus les feuilles **Analyse** (constats par pièce, diff DPGF) et
-**Variantes** (une section par variante), et la colonne 14 de la feuille DPGF
-« Origine de la ligne » : les **lignes insérées** par l'agent y sont **surlignées en vert**
-(`D8F0DC`), les quantités recalculées en jaune, les lignes hors CCTP en rouge.
+### Aperçu
 
-## Service HTTP local
+| Onglet Compétences | Onglet Audit |
+| --- | --- |
+| ![Compétences](docs/captures/competences.png) | ![Audit](docs/captures/audit.png) |
+
+| Démo : plan, métré et chiffrage par défaut | Récapitulatif du chiffrage par défaut |
+| --- | --- |
+| ![Démo](docs/captures/liaison-planmetre.png) | ![Récapitulatif](docs/captures/liaison-recap.png) |
+
+| Onglet Plan & métré : dessin sur le plan | Fenêtre « Paramètres du plan & DCE » |
+| --- | --- |
+| ![Plan & métré](docs/captures/plan-metre.png) | ![Paramètres](docs/captures/plan-metre-parametres.png) |
+
+| Plan PDF réel, 2 pages, calibrage sur la cote |
+| --- |
+| ![Plan PDF](docs/captures/plan-metre-pdf.png) |
+
+---
+
+## Comment on utilise les compétences
+
+### Dans la plateforme
+
+Onglet **Compétences** → *Appliquer les suggestions* : les fiches pertinentes
+(repérées par le descriptif et par les lots réellement chiffrés) sont attachées
+au projet. Chaque point de contrôle devient une case à cocher, et les points
+non traités remontent dans l'onglet **Audit**.
+
+### Avec un agent (Claude Code, Copilot, Cursor, Codex, Gemini…)
+
+Le format Agent Skills est un standard ouvert : un dossier par compétence, un
+`SKILL.md` avec un frontmatter `name` + `description`.
 
 ```bash
-PYTHONPATH=src python3 -m agent_chiffrage.server --port 8000
-# puis ouvrir http://localhost:8000
+# Claude Code / Copilot / Cursor / Codex : dossier projet .agents/skills
+mkdir -p .agents/skills && cp -R skills/* .agents/skills/
+
+# ou le dossier attendu par votre outil :
+#   .claude/skills/     Claude Code        .github/skills/     Copilot
+#   .agents/skills/     Codex, Cursor, Gemini CLI
 ```
 
-L'interface, en une page, fait trois choses et rien d'autre :
+Puis demandez simplement, par exemple : *« Chiffre les fondations d'une maison
+de 10 × 8 m, sol portant 2 bars, hors gel 0,60 m »* — l'agent charge la fiche
+`fondations-dtu13` et suit sa méthode.
 
-1. **déposer un DCE** (glisser-déposer) — CCTP `.pdf/.md/.txt`, DPGF `.xlsx/.xls/.csv`,
-   quantitatif de plans `.csv`, bibliothèque de prix `.csv`, `projet.json`, `variantes.csv` ;
-2. **suivre l'exécution** étape par étape (lecture des pièces, décomposition, métré,
-   chiffrage, contrôles, analyse, livrables) ;
-3. **lire le résultat** : synthèse, rapport d'analyse documentaire (chaque point localisé
-   sur une pièce, avec gravité et action attendue), diff DPGF fournie → produite avec les
-   lignes insérées surlignées, DPGF chiffrée, variantes présentées, livrables à télécharger.
+---
 
-Trois dossiers de démonstration sont lançables en un clic depuis la page d'accueil
-(crèche complète, dossier volontairement incomplet, dossier générique 30 logements).
+## Le plan fait foi, le chiffrage par défaut existe toujours
 
-Le service ne se connecte à rien : `http.server` de la bibliothèque standard, aucune
-dépendance, aucun envoi de vos pièces à l'extérieur. Les travaux sont écrits dans
-`out/jobs/<id>/` (dépôt reçu + livrables) et l'historique est propre au processus.
+Un seul plan travaille pour tous les onglets : celui chargé dans **Plan & métré**
+(ou déposé dans **Dépôt**). Il devient le *plan actif* du projet, et un bandeau
+le rappelle en haut de chaque onglet avec les montants à jour :
 
-## Page autonome : tester et visualiser sans serveur
+```
+Plan actif : plan-demo.pdf · 7 locaux · 70,00 m² · 100 px/m
+Chiffrage par défaut : 159 268,10 € HT · 17 ouvrages · 5 indivisibles ajoutés
+```
+
+Le bouton **⚡ Chiffrage par défaut** (présent sur chaque onglet et dans l'onglet
+Plan & métré) enchaîne toujours les mêmes étapes :
+
+1. **le plan devient les pièces du projet** — surfaces, périmètres, usage de
+   chaque local (les noms et types du plan ne sont pas écrasés par les heuristiques) ;
+2. **les agents métier chiffrent leur lot** — c'est l'équipe spécialisée :
+   terrassement, gros œuvre, couverture, lots techniques, finitions… ;
+3. **les indivisibles manquants sont ajoutés** — ce qu'une pièce exige même
+   quand le plan ne le dessine pas : prises, interrupteurs, plinthes, portes,
+   évacuations, faïence, VMC, chauffage. Un poste déjà chiffré par un agent
+   n'est jamais doublé ;
+4. **planning, totaux et récapitulatif** — puis Métré, Chiffrage, Planning,
+   Documents et Audit lisent tous ce même chiffrage.
+
+Deux garde-fous volontaires :
+
+- **pas d'échelle, pas de chiffrage** : sans calibrage les surfaces valent zéro,
+  le bouton refuse plutôt que d'inventer ;
+- **plan chargé mais aucune pièce dessinée** : le chiffrage est refusé avec un
+  message explicite, pour ne pas chiffrer un autre plan que celui affiché.
+
+Une **démo complète** est disponible partout (bouton `🧪 Démo`) : elle génère un
+plan de maison 10 × 7 m (7 locaux meublés en équipements), le métré, puis le
+chiffrage par défaut — de quoi voir toute la chaîne sans charger de fichier.
+
+## Ce que fait la plateforme
+
+| Onglet | Ce qu'on y fait |
+| --- | --- |
+| **Dépôt** | Déposer un plan (image ou PDF), décrire le projet, lancer le chiffrage, voir l'historique et le portefeuille. |
+| **Plan & métré** | Charger un plan PDF (multi-pages) ou une image, **dessiner les pièces à la souris**, calibrer l'échelle sur une cote, éditer chaque local (usage, hauteur, ouvertures, utilités), valider les P.U. Un bouton **⚡ Chiffrage par défaut** envoie le plan aux agents, indivisibles compris. *(ajout)* |
+| **Métré** | Quantités par pièce et par lot, plan de repérage, édition des lignes. |
+| **Chiffrage** | DQE par lot, décomposition, totaux HT / TVA / TTC, marge et frais. |
+| **Arbitrage** | Points de vigilance, variantes, écarts. |
+| **Planning** | Gantt, durées, jalons, charge. |
+| **Documents** | Dossier complet, DQE/DPGF, CCTP, synthèse — PDF et Excel. |
+| **Équipe** | Revue de projet par échelons (contrôle croisé). |
+| **Profil** | Identité, taux horaires, coefficients, TVA, mentions du devis. |
+| **Base** | Prix unitaires, gabarits d'ouvrages, sources. |
+| **Compétences** | 27 fiches métier : méthode, formules, checklists, ratios. *(ajout)* |
+| **Audit** | Score de préparation, constats gradués, rapport Markdown/CSV. *(ajout)* |
+
+## L'onglet Plan & métré, en trois minutes
+
+1. **Charger** un plan (`PDF` multi-pages ou image). Chaque niveau peut pointer
+   sur sa propre page ; les annotations restent attachées à la page d'origine.
+2. **Calibrer l'échelle** : outil *Échelle*, deux clics sur une cote connue,
+   saisie de la longueur réelle (« 10,00 ») — ou directement les pixels par mètre.
+   Sans échelle, aucune surface n'est calculée : c'est volontaire.
+3. **Dessiner** avec l'outil *Pièce* : un clic par angle, fermeture par le
+   premier point, double-clic ou `Entrée`. *Linéaire* pour les cloisons et
+   réseaux, *Point* pour les poteaux, regards et réservations.
+4. **Régler chaque local** : usage (séjour, chambre, salle de bain, garage…) qui
+   préremplit sol, murs, plinthes et utilités ; hauteur sous plafond ; nombre de
+   portes, fenêtres et baies (déduites des murs au-delà d'un seuil réglable).
+5. **Vérifier** les quantités en bas de l'écran, **valider les P.U** (chaque
+   ligne est marquée *validé* ou *à valider*) puis **envoyer au chiffrage** :
+   les ouvrages arrivent dans l'onglet *Chiffrage* et dans les *Documents*.
+
+Raccourcis : `P` pièce · `L` linéaire · `O` point · `C` échelle · `S` sélection ·
+`Suppr.` effacer · `Ctrl+Z` / `Ctrl+Y` annuler / rétablir · `Ctrl+molette` zoom.
+
+Sorties : note de caractéristiques **PDF** (aperçu intégré), **Markdown**,
+**DQE CSV**, **export/import JSON** du métré.
+
+## Ce que BatiChif ne fait pas
+
+- Il ne **signe** aucun calcul : une note de calcul structurelle, une étude
+  géotechnique ou un dimensionnement réglementaire restent à produire par un
+  bureau d'études.
+- Il ne **certifie** aucun prix. Les prix et ratios livrés sont **indicatifs et
+  non contractuels** : ils doivent être remplacés par la base de l'entreprise
+  (onglet *Base*, import CSV `ref;designation;unite;pu`).
+- Il ne remplace pas la **relecture humaine** : l'audit vérifie la cohérence,
+  pas la justesse.
+- Il n'interroge **aucun service externe** : tout se passe dans le navigateur,
+  le projet est stocké dans le `localStorage`.
+
+---
+
+## Qualité
 
 ```bash
-PYTHONPATH=src python3 tools/exporter_visualisation.py
-# -> out/visualisation/rapport_interactif.html   (un seul fichier, ~90 Ko)
+python3 build.py --check              # assemblage + contrôles de structure
+python3 scripts/validate_skills.py    # conformité Agent Skills (name/description/liens)
+python3 -m pytest tests -q            # 24 tests du moteur
+python3 tests/test_plan_metre_ui.py   # parcours navigateur du métré (Playwright)
+python3 tests/test_plan_metre_pdf.py  # PDF de plan, calibrage, 2 niveaux
+python3 tests/test_liaison.py         # plan actif, chiffrage par défaut, onglets liés
+python3 scripts/generer_skills.py --verifier   # les SKILL.md sont-ils à jour ?
 ```
 
-Un **instantané** de trois exécutions réelles (crèche, dossier incomplet, dossier
-générique) dans une page HTML unique : styles et script en ligne, données embarquées en
-JSON, **aucune ressource externe**. Elle s'ouvre par double-clic, fonctionne hors réseau,
-s'imprime en PDF, et se lit aussi bien dans un aperçu que dans un navigateur.
+La CI (`.github/workflows/ci.yml`) exécute ces quatre commandes à chaque push.
 
-On y trouve six vues : synthèse (KPI, points à trancher, répartition des gravités,
-variantes), analyse documentaire (filtres par gravité et par pièce, recherche pleine texte),
-DPGF fournie → produite (isolant les seules lignes insérées), DPGF chiffrée (statuts,
-source de chaque prix), variantes (écarts ligne à ligne) et pièces & livrables.
+## Licence et sources
 
-Chaque travail lancé depuis le service produit aussi sa propre page autonome
-(`rapport_interactif.html`), téléchargeable depuis la page de résultat.
+Code sous licence **MIT** (voir [`LICENSE`](LICENSE)).
+pdf.js est sous Apache 2.0 (Mozilla Foundation), embarqué tel quel.
+Les références normatives citées (DTU, NF C 15-100, RE 2020, Code du travail)
+sont citées pour mémoire et ne sont pas reproduites : voir
+[`references/normes-dtu.md`](references/normes-dtu.md) et
+[`docs/SOURCES.md`](docs/SOURCES.md).
 
-## Structure
-
-```
-agent-chiffrage-tce/
-├── docs/SPECIFICATION_agent_economiste_TCE.md   fiche de spécification
-├── docs/schema_pipeline.svg                     schéma du pipeline
-├── src/agent_chiffrage/
-│   ├── core.py          modèles (Ouvrage, Projet, Alerte) et formats français
-│   ├── ingest.py        étape 0 — lecture DCE, bibliothèque, relevés de plans
-│   ├── decompose.py     étape 1 — CCTP → ouvrages élémentaires + rapprochement prix
-│   ├── metre.py         étape 2 — moteur de métré (métreurs enregistrés)
-│   ├── pricing.py       étape 3 — déboursé sec → prix de vente proposé
-│   ├── controls.py      étape 4 — contrôles de cohérence C01 à C17
-│   ├── deliverables.py  étape 5 — écriture de tous les livrables
-│   ├── workbook.py      classeur 7 feuilles reliées par formules
-│   ├── verify.py        recalcul indépendant du classeur et comparaison au moteur
-│   ├── report.py        rapport HTML autonome
-│   ├── llm.py           adaptateur LLM optionnel (compatible /chat/completions)
-│   └── cli.py           ligne de commande
-├── data/
-│   ├── bibliotheque/bibliotheque_prix.csv       prix sourceés (déboursé sec)
-│   ├── referentiels/ratios_lots.csv             bandes de part par lot
-│   ├── referentiels/ratios_globaux.csv          fourchettes €/m², pertes
-│   ├── exemple_dce/                             dossier d'exemple (30 logements + process CU/ECS)
-│   ├── demo_sans_lots/                          CCTP unique sans découpage en lots (nomenclature 0 à 17)
-│   └── exemple_reel_creche/                     dossier réel : crèche d'Arcis-sur-Aube, lot 02
-│       ├── sources/                             CCTP, plans de DCE, DPGF corrigée, rapport de métré
-│       ├── plans_releves.csv                    relevés reconstitués depuis le rapport de métré
-│       ├── DPGF_vierge.csv, bibliotheque_prix.csv
-├── tools/generer_releves_plans.py               génère le quantitatif de plans de l'exemple
-├── tools/comparer_corrige.py                    compare le chiffrage au corrigé Éduscol
-├── tools/run_exemple_creche.sh                  exécution complète du dossier réel
-└── tests/test_agent.py                          tests de non-régression
-```
-
-## Étendre l'agent
-
-* **Ajouter un ouvrage** : une ligne dans `bibliotheque_prix.csv` (code, désignation,
-  alias, unité, fournitures, main d'œuvre, matériel, **code métreur**, taux de perte, source).
-* **Ajouter une règle de métré** : une fonction dans `metre.py`, enregistrée dans
-  `METREURS` et `METREUR_CATEGORIES`, puis référencée par `code_metreur`.
-* **Ajouter un contrôle** : une fonction dans `controls.py` avec un code stable `Cxx`,
-  branchée dans `executer_controles`.
-* **Brancher un LLM** : `AGENT_API_KEY` + `AGENT_MODEL` ; le prompt est isolé dans
-  `llm.py`. Le reste du pipeline reste déterministe.
-
-## Dossiers sans découpage en lots (nomenclature 0 à 17)
-
-Un DCE peut arriver en **CCTP unique**, sans titre de lot et avec une DPGF sans colonne
-« lot ». L'agent applique alors la nomenclature de référence **0 à 17** (0 préparation,
-1 gros œuvre, … 17 VRD & espaces verts), et seulement dans ce cas :
-
-- si le dossier apporte son propre découpage (titres `# LOT`, colonne lot DPGF, ou
-  `hypotheses.lots` dans `projet.json`), **rien n'est modifié** ;
-- sinon chaque article est rattaché par mots-clés, la **désignation primant** sur la
-  description ; un article non classable reste au lot **99 « à rattacher »** et l'analyse
-  le signale ;
-- les bandes de parts par lot du référentiel (14 lots) ne sont pas comparées : le contrôle
-  **C20** le dit au lieu de produire de fausses alertes ;
-- la décision est tracée dans la feuille **Analyse** du classeur (bloc « Cadre de lots »,
-  montants par `SUMIF`), dans le rapport HTML et dans la page de visualisation.
-
-Démonstration : `data/demo_sans_lots/` (22 articles, 14 lots attribués, 745 267,67 € HT).
-
-```bash
-PYTHONPATH=src python3 -m agent_chiffrage --racine . --dossier demo_sans_lots --out out/demo_sans_lots --llm offline
-```
-
-## Le dossier d'exemple réel
-
-`data/exemple_reel_creche/` : crèche d'Arcis-sur-Aube (A1184), **lot 02 « gros œuvre –
-façades »**, dossier pédagogique « Quantitatif façades » publié par la STI d'Éduscol
-(ressource n° 15847 ; MOA CC Arcis-Mailly-Ramerupt, MOE TDA architectes, BET GECIBAT).
-Usage pédagogique, source citée dans tous les livrables.
-
-Ce que le dossier contient réellement : CCTP du lot 02, plans de DCE, DPGF vierge, DPGF
-corrigée, rapport de métré QuoterPlan (surfaces brutes, déductions, tableaux de baies).
-
-Ce qui est reconstitué et signalé comme tel : `plans_releves.csv` (surfaces et linéaires
-repris du rapport de métré, un élément par façade et par teinte), `bibliotheque_prix.csv`
-(ordres de grandeur 2026 fournitures + main d'œuvre, **à valider par l'entreprise**).
-
-Ce que la comparaison démontre : les 8 quantités du corrigé sont reproduites **au centime**
-(`comparaison_avec_le_corrige.md`), et les 2 lignes du lot que le dossier ne quantifie pas
-(02.2.2.11, 02.2.2.12) sortent en « à valider » avec un contrôle bloquant — elles ne sont
-pas comblées.
-
-## Tests
-
-```bash
-PYTHONPATH=src python3 -m pytest tests -q      # ou : PYTHONPATH=src python3 tests/test_agent.py
-```
-
-21 tests couvrent : aucun prix sans source, aucune quantité inventée, somme des lignes =
-total, signalements attendus, quantités conformes au corrigé Éduscol, structure et formules
-du classeur, recalcul indépendant sans écart, complétude des livrables.
+> **Avertissement** — Les informations, formules et ratios de ce dépôt sont des
+> outils d'aide à l'estimation. Ils ne constituent ni un conseil juridique, ni un
+> avis technique, ni un engagement de prix. Toute utilisation sur un marché réel
+> exige la vérification par un professionnel qualifié et l'application des
+> pièces contractuelles du projet.

@@ -1,0 +1,356 @@
+[
+  {
+    "id": "plomberie-sanitaire",
+    "nom": "Plomberie et sanitaire (DTU 60.1 / 60.11)",
+    "famille": "Lots techniques",
+    "icone": "🚿",
+    "lots": ["06"],
+    "resume": "Chiffre réseaux d'eau froide, eau chaude, évacuations et appareils sanitaires : longueurs, diamètres, appareils et heures de pose.",
+    "quand": [
+      "Création ou réfection complète de plomberie",
+      "Extension de réseau, salle de bain, cuisine",
+      "Vérification d'un devis plomberie"
+    ],
+    "methode": [
+      "Compter les appareils sanitaires par type (WC, lavabo, douche, baignoire, évier, lave-linge) et leurs alimentations",
+      "Tracer les réseaux : longueurs EF/EC par diamètre (12/16, 16/20, 20/26) et évacuations (32, 40, 50, 100 mm)",
+      "Chiffrer les gaines techniques, fourreaux, nourrices, collecteurs, vannes d'arrêt et compteurs",
+      "Prévoir les pentes d'évacuation (1 à 2 cm/m), les colonnes de ventilation primaire et secondaire",
+      "Intégrer les essais de mise en service, la désinfection et les attestations",
+      "Vérifier la compatibilité avec la distribution : pression, débit, production d'eau chaude"
+    ],
+    "formules": [
+      {"nom": "Longueur de réseau", "expression": "Σ tracés horizontaux + verticaux × 1,15", "note": "15 % de chutes et coudes"},
+      {"nom": "Pente d'évacuation", "expression": "1 à 2 cm/m", "note": "insuffisante : bouchons ; excessive : séparation des phases"},
+      {"nom": "Besoin en eau chaude", "expression": "≈ 50 à 60 l/jour/personne", "note": "dimensionne le ballon ou le chauffe-eau"},
+      {"nom": "Diamètre d'alimentation", "expression": "selon appareil et longueur", "note": "DN12 pour un lavabo, DN16 pour une douche"}
+    ],
+    "controles": [
+      {"point": "Ventilation primaire des évacuations prévue", "gravite": "bloquant", "ref": "DTU 60.1"},
+      {"point": "Pentes d'évacuation conformes", "gravite": "majeur", "ref": "DTU 60.11"},
+      {"point": "Essais d'étanchéité et de mise en service inclus", "gravite": "majeur", "ref": "DTU 60.1"},
+      {"point": "Protection contre le retour d'eau (clapet, disconnecteur)", "gravite": "majeur", "ref": "NF EN 1717"},
+      {"point": "Compatibilité eau chaude / matériaux (bouclage, corrosion)", "gravite": "mineur", "ref": "DTU 60.1"}
+    ],
+    "erreurs": [
+      "Oublier la ventilation primaire et les colonnes",
+      "Négliger les longueurs de raccordement aux appareils",
+      "Chiffrer sans essais ni attestation de conformité",
+      "Ignorer la production d'eau chaude dans le lot plomberie"
+    ],
+    "questions": [
+      "Quel mode de production d'eau chaude ?",
+      "Combien d'appareils par pièce ?",
+      "Distribution en gaine technique ou encastrée ?",
+      "Des essais et attestations sont-ils exigés ?"
+    ],
+    "livrables": ["Plan de réseaux EF/EC/EU", "Nomenclature appareils", "Quantitatif tubes et raccords"],
+    "ratios": [
+      {"poste": "Salle de bain complète", "valeur": "3 500 – 7 000", "unite": "€/U"},
+      {"poste": "Point d'eau supplémentaire", "valeur": "250 – 550", "unite": "€/U"},
+      {"poste": "Réseau plomberie par logement", "valeur": "2 500 – 5 000", "unite": "€/logement"}
+    ]
+  },
+  {
+    "id": "cvc-ventilation",
+    "nom": "Chauffage, ventilation et climatisation (DTU 65.x / 68.3)",
+    "famille": "Lots techniques",
+    "icone": "♨️",
+    "lots": ["06"],
+    "resume": "Chiffre les systèmes de chauffage et de ventilation : puissances, émetteurs, réseaux, VMC et régulation, avec les vérifications RE 2020.",
+    "quand": [
+      "Installation de chauffage neuf ou remplacement",
+      "VMC simple ou double flux",
+      "Vérification d'un dimensionnement thermique"
+    ],
+    "methode": [
+      "Calculer les besoins : déperditions par paroi et renouvellement d'air, puissance en kW",
+      "Choisir l'émetteur : plancher chauffant, radiateurs, ventilo-convecteurs, PAC air/eau ou air/air",
+      "Chiffrer les réseaux : tuyauteries, isolants, collecteurs, têtes de circuit, vanne mélangeuse",
+      "Dimensionner la ventilation : débits hygiéniques par pièce (cuisine 75–135 m³/h, SdB 15–90, WC 15–30)",
+      "Prévoir la régulation (thermostat d'ambiance, sonde extérieure, programmation) et les consommables",
+      "Intégrer la mise en service, les essais de débit et les attestations (RE 2020, Qualibat/PG)"
+    ],
+    "formules": [
+      {"nom": "Puissance de chauffage", "expression": "P = Σ (U × S × ΔT) + pertes de renouvellement", "note": "ΔT = T intérieure − T extérieure de base"},
+      {"nom": "Débit de ventilation", "expression": "débit hygiénique par pièce × nombre de pièces", "note": "arrêté du 24 mars 1982 modifié"},
+      {"nom": "Puissance plancher chauffant", "expression": "≈ 50 à 80 W/m² de surface chauffée", "note": "dépend de la température de départ"},
+      {"nom": "Consommation annuelle", "expression": "P × heures d'équivalent plein régime / rendement", "note": "utile pour l'argumentaire client"}
+    ],
+    "controles": [
+      {"point": "Bilan thermique et puissance documentés", "gravite": "bloquant", "ref": "RE 2020 / DTU 65"},
+      {"point": "Débits de ventilation conformes par pièce", "gravite": "bloquant", "ref": "arrêté du 24 mars 1982"},
+      {"point": "Régulation et programmation prévues", "gravite": "majeur", "ref": "RE 2020"},
+      {"point": "Isolation des réseaux de distribution", "gravite": "majeur", "ref": "DTU 65.11"},
+      {"point": "Mise en service et essais de débit inclus", "gravite": "majeur", "ref": "DTU / contrat"}
+    ],
+    "erreurs": [
+      "Installer une puissance sans bilan thermique",
+      "Oublier la régulation dans le chiffrage",
+      "Négliger les entrées d'air et les transferts en VMC simple flux",
+      "Chiffrer une PAC sans réseau émetteur adapté"
+    ],
+    "questions": [
+      "Quelle énergie et quel système (PAC, gaz, plancher chauffant) ?",
+      "Quelle VMC et quelle étanchéité du bâti ?",
+      "Un bilan thermique est-il fourni ?",
+      "Quelle régulation attendue (par pièce, programmation) ?"
+    ],
+    "livrables": ["Bilan de puissance", "Schéma hydraulique", "Nomenclature VMC"],
+    "ratios": [
+      {"poste": "PAC air/eau posée", "valeur": "8 000 – 16 000", "unite": "€/U"},
+      {"poste": "Plancher chauffant hydraulique", "valeur": "55 – 95", "unite": "€/m²"},
+      {"poste": "VMC double flux", "valeur": "4 000 – 8 000", "unite": "€/U"}
+    ]
+  },
+  {
+    "id": "electricite-nfc15100",
+    "nom": "Électricité et courants faibles (NF C 15-100)",
+    "famille": "Lots techniques",
+    "icone": "⚡",
+    "lots": ["06"],
+    "resume": "Chiffre les installations électriques : circuits, points lumineux, prises, tableau, protections et réseaux de communication.",
+    "quand": [
+      "Installation électrique neuve",
+      "Rénovation avec mise en sécurité",
+      "Vérification de conformité Consuel"
+    ],
+    "methode": [
+      "Définir le niveau d'équipement (NF C 15-100 : 1, 2 ou 3) et le nombre minimal de circuits par logement",
+      "Compter par type : points d'éclairage, prises 16 A, prises 32 A spécialisées, inter ou va-et-vient, télérupteurs",
+      "Dimensionner le tableau : nombre de modules, différentiels 30 mA, parafoudre selon zone, repérage",
+      "Prévoir les liaisons équipotentielles, la prise de terre et la GTL",
+      "Chiffrer les courants faibles : réseau informatique, TV, téléphone, interphone, alarme, domotique",
+      "Intégrer les essais, la mesure de terre et l'attestation Consuel"
+    ],
+    "formules": [
+      {"nom": "Nombre de circuits", "expression": "≥ 5 circuits minimum (logement) + 1 par tranche de 6 prises", "note": "NF C 15-100 tableau 771D"},
+      {"nom": "Section de câble", "expression": "selon intensité et chute de tension", "note": "éclairage 1,5 mm², prises 2,5 mm², cuisine 6 mm²"},
+      {"nom": "Chute de tension", "expression": "≤ 3 % en éclairage, 5 % en force", "note": "une longueur mal servie se voit à l'usage"},
+      {"nom": "Nombre de points", "expression": "surface × ratio par type", "note": "3 à 5 points lumineux et 6 à 10 prises pour 80 m² (niveau 1)"}
+    ],
+    "controles": [
+      {"point": "Niveau d'équipement et nombre de circuits conformes", "gravite": "bloquant", "ref": "NF C 15-100"},
+      {"point": "Différentiel 30 mA sur tous les circuits", "gravite": "bloquant", "ref": "NF C 15-100 §5.3"},
+      {"point": "Prise de terre et liaisons équipotentielles prévues", "gravite": "bloquant", "ref": "NF C 15-100"},
+      {"point": "Attestation Consuel et essais inclus", "gravite": "majeur", "ref": "décret 2010-1118"},
+      {"point": "Réservations et goulottes prévues avec les autres lots", "gravite": "mineur", "ref": "coordination"}
+    ],
+    "erreurs": [
+      "Oublier les circuits spécialisés (four, plaque, lave-linge)",
+      "Négliger le nombre de modules du tableau",
+      "Chiffrer sans essais ni Consuel",
+      "Sous-estimer les saignées et rebouchages"
+    ],
+    "questions": [
+      "Quel niveau d'équipement (1, 2, 3) ?",
+      "Rénovation complète ou partielle ?",
+      "Quels courants faibles et quelle domotique ?",
+      "Consuel obligatoire ?"
+    ],
+    "livrables": ["Schéma unifilaire", "Nomenclature points", "Attestation Consuel"],
+    "ratios": [
+      {"poste": "Installation électrique logement complet", "valeur": "90 – 160", "unite": "€/m²"},
+      {"poste": "Point lumineux posé", "valeur": "60 – 110", "unite": "€/point"},
+      {"poste": "Tableau électrique équipé", "valeur": "900 – 2 000", "unite": "€/U"}
+    ]
+  },
+  {
+    "id": "revetements-sols",
+    "nom": "Revêtements de sols et murals (DTU 52.1 / 52.2)",
+    "famille": "Second œuvre",
+    "icone": "◫",
+    "lots": ["07", "10"],
+    "resume": "Chiffre carrelages, parquets, sols souples et faïences : surfaces, calepinage, préparation, plinthes et pertes de coupe.",
+    "quand": [
+      "Pose de carrelage ou de sol souple",
+      "Faïence de salle de bain ou cuisine",
+      "Vérification d'un métré de revêtement"
+    ],
+    "methode": [
+      "Calculer la surface par pièce en ajoutant les pertes de coupe (5 % en droit, 10 à 15 % en diagonale ou grande longueur)",
+      "Vérifier la planéité et la nature du support : ragréage, primaire, désolidarisation, chauffage au sol",
+      "Chiffrer colles, joints, profils, plinthes, seuils et nez de marche",
+      "Distinguer pose droite, diagonale, à joints décalés ou bain de ciment pour l'ancien",
+      "Prévoir les coupes, les réservations et la protection après pose"
+    ],
+    "formules": [
+      {"nom": "Surface avec pertes", "expression": "S × (1 + p)", "note": "p = 5 à 15 % selon calepinage"},
+      {"nom": "Nombre de carreaux", "expression": "S / (L × l du carreau) × (1 + p)", "note": "grand format : plus de pertes"},
+      {"nom": "Linéaire de plinthes", "expression": "périmètre − ouvertures", "note": "majorer 5 %"},
+      {"nom": "Consommation de colle", "expression": "3 à 5 kg/m²", "note": "double encollage pour grand format"}
+    ],
+    "controles": [
+      {"point": "Pertes de coupe intégrées au quantitatif", "gravite": "majeur", "ref": "bonne pratique chiffrage"},
+      {"point": "Préparation du support (ragréage) prévue", "gravite": "majeur", "ref": "DTU 52.1"},
+      {"point": "Classement UPEC compatible avec l'usage", "gravite": "bloquant", "ref": "DTU 52.1 / e-cahier CSTB"},
+      {"point": "Plinthes et profils de finition comptés", "gravite": "mineur", "ref": "descriptif"},
+      {"point": "Compatibilité avec chauffage au sol", "gravite": "majeur", "ref": "DTU 52.1"}
+    ],
+    "erreurs": [
+      "Chiffrer la surface exacte sans pertes",
+      "Oublier le ragréage et la primaire",
+      "Négliger les plinthes et les seuils",
+      "Poser un carrelage non adapté au local humide"
+    ],
+    "questions": [
+      "Quel type de revêtement et quel format ?",
+      "Quel support et quel état de planéité ?",
+      "Chauffage au sol ?",
+      "Pose droite, diagonale ou à joints décalés ?"
+    ],
+    "livrables": ["Quantitatif par pièce", "Plan de calepinage", "Liste des profils et plinthes"],
+    "ratios": [
+      {"poste": "Carrelage grès cérame posé", "valeur": "45 – 110", "unite": "€/m²"},
+      {"poste": "Sol souple PVC", "valeur": "30 – 60", "unite": "€/m²"},
+      {"poste": "Faïence murale", "valeur": "50 – 100", "unite": "€/m²"}
+    ]
+  },
+  {
+    "id": "peinture-finitions",
+    "nom": "Peinture et finitions (DTU 59.1)",
+    "famille": "Second œuvre",
+    "icone": "🎨",
+    "lots": ["07", "10"],
+    "resume": "Chiffre peintures, enduits de lissage, papiers peints et laques : surfaces développées, préparation et nombre de couches.",
+    "quand": [
+      "Peinture neuve ou rénovation",
+      "Finition après travaux (lot 10)",
+      "Vérification d'une prestation de finition"
+    ],
+    "methode": [
+      "Calculer les surfaces développées : murs (périmètre × hauteur), plafonds, menuiseries (développé × 2,5), déduire les baies",
+      "Identifier l'état du support : neuf, rebouchage, enduit de lissage, lessivage, décollage",
+      "Définir le système : primaire + 2 couches, ou 3 couches sur support neuf absorbant",
+      "Chiffrer les protections, masquages, échafaudages roulants et le nettoyage final",
+      "Distinguer les finitions : mate, satinée, laquée, et les teintes (impact sur le nombre de couches)"
+    ],
+    "formules": [
+      {"nom": "Surface de murs", "expression": "périmètre × hauteur − baies", "note": "déduire les baies > 0,5 m²"},
+      {"nom": "Surface de plafond", "expression": "surface au sol", "note": "sauf sous-pente"},
+      {"nom": "Développé menuiserie", "expression": "(L + H) × 2 × 0,10 m + faces", "note": "facteur usuel 2,5 × la surface de la baie"},
+      {"nom": "Consommation", "expression": "8 à 12 m²/l par couche", "note": "dépend du rendement du produit"}
+    ],
+    "controles": [
+      {"point": "Préparation du support et rebouchages inclus", "gravite": "majeur", "ref": "DTU 59.1"},
+      {"point": "Nombre de couches et système décrits au devis", "gravite": "majeur", "ref": "DTU 59.1"},
+      {"point": "Protections et masquages prévus", "gravite": "mineur", "ref": "bonne pratique"},
+      {"point": "Compatibilité du produit avec le support", "gravite": "bloquant", "ref": "DTU 59.1"}
+    ],
+    "erreurs": [
+      "Ne chiffrer qu'une couche",
+      "Oublier les plafonds ou les boiseries",
+      "Négliger la préparation sur support ancien",
+      "Promettre une teinte foncée sans majorer les couches"
+    ],
+    "questions": [
+      "Neuf ou rénovation ?",
+      "Quel niveau de finition attendu ?",
+      "Quelles teintes et quel brillant ?",
+      "Le mobilier est-il présent (protection renforcée) ?"
+    ],
+    "livrables": ["Quantitatif par pièce", "Fiche de système de peinture", "Liste des teintes"],
+    "ratios": [
+      {"poste": "Peinture murs 2 couches", "valeur": "18 – 35", "unite": "€/m²"},
+      {"poste": "Peinture plafond", "valeur": "22 – 40", "unite": "€/m²"},
+      {"poste": "Enduit de lissage", "valeur": "12 – 25", "unite": "€/m²"}
+    ]
+  },
+  {
+    "id": "accessibilite-pmr",
+    "nom": "Accessibilité et usage (PMR)",
+    "famille": "Réglementaire & sécurité",
+    "icone": "♿",
+    "lots": ["05", "06", "10"],
+    "resume": "Vérifie et chiffre les adaptations d'accessibilité : largeurs de passage, pentes, sanitaires adaptés, signalétique et cheminements.",
+    "quand": [
+      "Établissement recevant du public",
+      "Logement adapté ou rénovation pour mobilité réduite",
+      "Contrôle d'un plan avant dépôt de permis"
+    ],
+    "methode": [
+      "Identifier le cadre applicable : ERP neuf/existant, logement adapté, habitation individuelle",
+      "Contrôler les cheminements : largeur ≥ 1,20 m, pente ≤ 5 %, palier de repos, contraste visuel",
+      "Vérifier les portes : largeur de passage ≥ 0,83 m, manœuvre, poignée à 0,90 m",
+      "Contrôler les sanitaires adaptés : surface, barres d'appui, hauteur de cuvette, lavabo accessible",
+      "Chiffrer les adaptations : élargissements, rampes, sanitaires, signalétique, automatismes",
+      "Documenter l'attestation d'accessibilité et les dérogations éventuelles"
+    ],
+    "formules": [
+      {"nom": "Longueur de rampe", "expression": "dénivelé / pente", "note": "5 % maxi : 1 m de dénivelé = 20 m de rampe"},
+      {"nom": "Aire de rotation", "expression": "diamètre 1,50 m", "note": "sanitaire et paliers"},
+      {"nom": "Largeur de passage utile", "expression": "≥ 0,83 m porte, ≥ 1,20 m couloir", "note": "Arrêté du 20 avril 2017"}
+    ],
+    "controles": [
+      {"point": "Largeurs de passage et pentes conformes", "gravite": "bloquant", "ref": "arrêté du 20 avril 2017"},
+      {"point": "Sanitaire adapté en nombre suffisant", "gravite": "bloquant", "ref": "arrêté du 20 avril 2017"},
+      {"point": "Contrastes visuels et signalétique prévus", "gravite": "majeur", "ref": "arrêté du 20 avril 2017"},
+      {"point": "Attestation d'accessibilité prévue", "gravite": "majeur", "ref": "code de la construction L111-7-4"}
+    ],
+    "erreurs": [
+      "Prévoir une rampe trop courte donc trop pentue",
+      "Oublier les aires de rotation devant les portes",
+      "Compter les barres d'appui sans vérifier les fixations"
+    ],
+    "questions": [
+      "ERP, logement adapté ou habitation ?",
+      "Quel type de handicap cible ?",
+      "Quelles dérogations sont envisagées ?",
+      "Qui établit l'attestation ?"
+    ],
+    "livrables": ["Fiche de contrôle accessibilité", "Plan des adaptations", "Quantitatif des travaux d'adaptation"],
+    "ratios": [
+      {"poste": "Rampe extérieure", "valeur": "600 – 1 300", "unite": "€/ml"},
+      {"poste": "Salle de bain adaptée", "valeur": "5 000 – 12 000", "unite": "€/U"},
+      {"poste": "Élargissement de porte", "valeur": "500 – 1 200", "unite": "€/U"}
+    ]
+  },
+  {
+    "id": "courants-faibles-domotique",
+    "nom": "Courants faibles et domotique",
+    "famille": "Lots techniques",
+    "icone": "📡",
+    "lots": ["06"],
+    "resume": "Chiffre les réseaux de communication, la domotique et les systèmes de sûreté : câblage, coffrets, équipements et paramétrage.",
+    "quand": [
+      "Maison connectée ou bâtiment tertiaire",
+      "Réseau informatique et TV à distribuer",
+      "Système d'alarme ou de contrôle d'accès"
+    ],
+    "methode": [
+      "Lister les services : RJ45, TV, téléphonie, interphone, alarme, contrôle d'accès, GTB",
+      "Compter les points et les longueurs de câble (limite 90 m par lien cuivre)",
+      "Prévoir le coffret de communication, le switch, le répartiteur TV et l'onduleur",
+      "Distinguer le câblage à tirer du paramétrage, qui est du temps d'ingénieur",
+      "Prévoir les essais de certification des liens et la documentation"
+    ],
+    "formules": [
+      {"nom": "Longueur de câble", "expression": "nb points × longueur moyenne × 1,15", "note": "15 % de chutes et réserves"},
+      {"nom": "Limite de lien cuivre", "expression": "90 m permanent + 10 m souple", "note": "au-delà : fibre ou switch intermédiaire"},
+      {"nom": "Besoin de ports", "expression": "nb points + 20 %", "note": "réserve pour évolution"}
+    ],
+    "controles": [
+      {"point": "Nombre de points et réserves cohérents avec l'usage", "gravite": "majeur", "ref": "NF C 15-100 §7"},
+      {"point": "Longueurs de lien ≤ 90 m ou reprise prévue", "gravite": "bloquant", "ref": "NF EN 50173"},
+      {"point": "Coffret de communication et protections prévus", "gravite": "majeur", "ref": "NF C 15-100"},
+      {"point": "Essais et certification des liens inclus", "gravite": "mineur", "ref": "NF EN 50173"}
+    ],
+    "erreurs": [
+      "Oublier le paramétrage dans le chiffrage",
+      "Tirer du câble au-delà des longueurs admissibles",
+      "Négliger la séparation des courants forts et faibles"
+    ],
+    "questions": [
+      "Quels services sont attendus ?",
+      "Quel niveau de domotique ?",
+      "Existe-t-il un besoin de supervision à distance ?",
+      "Faut-il certifier les liens ?"
+    ],
+    "livrables": ["Schéma des courants faibles", "Nomenclature des équipements", "Rapport d'essais"],
+    "ratios": [
+      {"poste": "Point RJ45 posé", "valeur": "90 – 180", "unite": "€/point"},
+      {"poste": "Coffret de communication équipé", "valeur": "400 – 1 200", "unite": "€/U"},
+      {"poste": "Alarme anti-intrusion", "valeur": "1 500 – 4 000", "unite": "€/U"}
+    ]
+  }
+]

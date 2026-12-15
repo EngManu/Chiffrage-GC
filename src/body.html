@@ -1,0 +1,56 @@
+
+
+<body>
+<div id="app">
+
+  <aside id="volet">
+    <div id="marque">
+      <div class="marque-logo">🏗️</div>
+      <div><div class="marque-nom">BatiChif</div><div class="marque-sous">chiffrage autonome</div></div>
+    </div>
+
+    <nav id="onglets">
+      <button class="tab-btn actif" data-tab="depot">📐 Dépôt</button>
+      <button class="tab-btn" data-tab="metre">📏 Métré</button>
+      <button class="tab-btn" data-tab="devis">💶 Chiffrage</button>
+      <button class="tab-btn" data-tab="arbitrage">⚖️ Arbitrage</button>
+      <button class="tab-btn" data-tab="planning">📅 Planning</button>
+      <button class="tab-btn" data-tab="docs">📄 Documents</button>
+      <button class="tab-btn" data-tab="equipe">👥 Équipe</button>
+      <button class="tab-btn" data-tab="profil">⚙️ Profil</button>
+      <button class="tab-btn" data-tab="base">📚 Base</button>
+    </nav>
+
+    <div id="volet-pied">
+      <div class="volet-total">
+        <span>Total HT</span>
+        <b id="total-ht">— €</b>
+        <small id="total-ttc">— € TTC</small>
+      </div>
+    </div>
+  </aside>
+
+  <main id="contenu">
+    <header id="barre">
+      <input id="nom-projet" value="Nouveau projet" aria-label="Nom du projet">
+      <div class="barre-actions">
+        <button class="btn btn-petit" id="hdr-json">💾 Projet</button>
+        <button class="btn btn-petit" id="hdr-pdf">📄 PDF</button>
+        <button class="btn btn-petit" id="hdr-xls">📊 Excel</button>
+      </div>
+    </header>
+
+    <div id="tabs">
+      <section class="tab actif" id="tab-depot"></section>
+      <section class="tab" id="tab-metre"></section>
+      <section class="tab" id="tab-devis"></section>
+      <section class="tab" id="tab-arbitrage"></section>
+      <section class="tab" id="tab-planning"></section>
+      <section class="tab" id="tab-docs"></section>
+      <section class="tab" id="tab-equipe"></section>
+      <section class="tab" id="tab-profil"></section>
+      <section class="tab" id="tab-base"></section>
+    </div>
+  </main>
+</div>
+

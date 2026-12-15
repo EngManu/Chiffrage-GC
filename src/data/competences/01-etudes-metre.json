@@ -1,0 +1,260 @@
+[
+  {
+    "id": "metre-plans",
+    "nom": "Métré sur plans (images, PDF, DWG)",
+    "famille": "Études & métré",
+    "icone": "📏",
+    "lots": ["01", "02", "03", "04", "05", "06", "07", "08", "09"],
+    "resume": "Extrait les quantités d'un plan : surfaces, linéaires, hauteurs, nombres d'ouvertures, avec la formule et la source de chaque quantité.",
+    "quand": [
+      "Un plan (image, PDF, export DWG/IFC) est disponible et les quantités doivent être produites ou vérifiées",
+      "Un devis existant doit être contrôlé sur ses quantités avant signature",
+      "Il faut justifier chaque quantité devant un maître d'ouvrage ou un économiste"
+    ],
+    "methode": [
+      "Établir l'échelle : cote connue du plan / distance mesurée à l'écran, en m par pixel ; noter l'échelle (1/50, 1/100) et la date du plan",
+      "Vérifier la cohérence d'échelle sur deux cotes indépendantes (horizontal et vertical) : un écart > 2 % invalide la lecture",
+      "Délimiter l'emprise, repérer les murs porteurs, les voiles, les trumeaux, les gaines",
+      "Compter les ouvertures par type (portes intérieures, portes extérieures, fenêtres, baies) et relever leurs dimensions tableau",
+      "Découper en pièces et nommer chaque pièce (séjour, chambre 1…) ; les surfaces servent de base aux lots 07 et 10",
+      "Calculer les grandeurs dérivées (surface de mur nette, surface de dalle, volume de béton, linéaire de fondation) avec leur formule",
+      "Consigner pour chaque quantité : valeur, unité, formule, pièce d'origine, référence du plan ; toute quantité sans formule est refusée",
+      "Recouper avec un ratio de contrôle (surface habitable, ratio mur/sol) et signaler les écarts > 10 %"
+    ],
+    "formules": [
+      {"nom": "Surface de mur brute", "expression": "L × H", "note": "L = linéaire de mur, H = hauteur sous plafond + épaisseur de dalle"},
+      {"nom": "Surface de mur nette", "expression": "L × H − Σ(ouvertures)", "note": "déduire baies et portes, pas les passages < 1,00 m²"},
+      {"nom": "Volume de béton d'un voile", "expression": "L × H × e", "note": "e = épaisseur du voile, ≥ 0,15 m en porteur"},
+      {"nom": "Surface de coffrage de mur", "expression": "2 × L × H", "note": "un seul côté si le mur est coulé contre terre ou un voile mitoyen"},
+      {"nom": "Linéaire de fondation", "expression": "Σ longueurs d'axes porteurs", "note": "majorer de 5 % pour les abouts et recoupes"},
+      {"nom": "Volume de terrassement en rigole", "expression": "L × l × h", "note": "l = largeur de semelle + 0,30 m de surlargeur de travail"},
+      {"nom": "Ratio de contrôle", "expression": "Σ surfaces de murs / surface au sol", "note": "maison individuelle : 2,2 à 3,0"}
+    ],
+    "controles": [
+      {"point": "Chaque quantité porte une formule et une référence de plan", "gravite": "bloquant", "ref": "NF P 03-001 / bonnes pratiques métré"},
+      {"point": "Échelle vérifiée sur deux cotes indépendantes (écart ≤ 2 %)", "gravite": "bloquant", "ref": "méthode métré"},
+      {"point": "Surface habitable ≥ surface des pièces relevées", "gravite": "majeur", "ref": "cohérence interne"},
+      {"point": "Nombre d'ouvertures identique au tableau des menuiseries", "gravite": "majeur", "ref": "DTU 36.5"},
+      {"point": "Hauteur sous plafond unique par niveau ou justifiée", "gravite": "mineur", "ref": "cohérence interne"},
+      {"point": "Aucune quantité négative ni nulle sur un ouvrage prévu", "gravite": "majeur", "ref": "contrôle DQE"}
+    ],
+    "erreurs": [
+      "Mesurer sur un plan non à jour (indice de révision non vérifié)",
+      "Oublier de déduire les baies ou, à l'inverse, déduire les passages non munis de menuiserie",
+      "Confondre surface de plancher, surface habitable et emprise au sol",
+      "Prendre la hauteur sous plafond au lieu de la hauteur sous dalle pour les murs"
+    ],
+    "questions": [
+      "Quel est l'indice du plan et sa date ?",
+      "Les hauteurs sont-elles sous plafond ou sous dalle ?",
+      "Les gaines et trémies sont-elles déjà réservées ?",
+      "Faut-il métrer les existants à déposer (rénovation) ?"
+    ],
+    "livrables": ["Tableau de métré par pièce et par lot", "Plan de repérage coté", "Note d'hypothèses de métré"],
+    "ratios": [
+      {"poste": "Surface de murs / surface au sol — maison", "valeur": "2,2 – 3,0", "unite": "m²/m²"},
+      {"poste": "Linéaire de cloison / m² habitable", "valeur": "1,0 – 1,4", "unite": "ml/m²"},
+      {"poste": "Surface de menuiseries / m² habitable", "valeur": "0,12 – 0,18", "unite": "m²/m²"}
+    ]
+  },
+  {
+    "id": "chiffrage-dqe",
+    "nom": "Chiffrage et DQE (décomposition du prix)",
+    "famille": "Études & métré",
+    "icone": "💶",
+    "lots": ["00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10"],
+    "resume": "Construit un devis quantitatif estimatif défendable : déboursé sec, frais généraux, bénéfice, aléas, TVA, avec la traçabilité de chaque prix.",
+    "quand": [
+      "Il faut produire un devis ou un DQE à partir d'un métré",
+      "Un prix doit être justifié ou comparé à un ratio",
+      "Il faut décider d'une marge sans perdre l'affaire"
+    ],
+    "methode": [
+      "Classer les ouvrages par lot normalisé (00 à 10) et par unité (m², ml, m³, U, forfait, h)",
+      "Chiffrer le déboursé sec : fournitures + main-d'œuvre (heures × taux horaire chargé) + matériel + sous-traitance",
+      "Ajouter les frais généraux du chantier (installation, conduite, protections, nettoyage) puis les frais généraux de structure",
+      "Appliquer le bénéfice et provisionner les aléas ; ne jamais noyer un aléa dans un prix unitaire sans le dire",
+      "Appliquer la TVA du taux applicable et vérifier le total HT / TVA / TTC par addition indépendante",
+      "Contrôler le prix au m² ou au ml contre les ratios de référence et expliquer tout écart > 15 %",
+      "Renseigner la révision de prix, la durée de validité de l'offre et les conditions de règlement"
+    ],
+    "formules": [
+      {"nom": "Déboursé sec", "expression": "DS = Σ fournitures + Σ MO + Σ matériel + Σ ST", "note": "MO = heures × taux horaire chargé"},
+      {"nom": "Prix de vente HT", "expression": "PV = DS × (1 + FG) × (1 + bénéfice) × (1 + aléas)", "note": "multiplication en cascade, pas une addition de pourcentages"},
+      {"nom": "Marge sur prix de vente", "expression": "marge = (PV − DS) / PV", "note": "distincte du coefficient d'entreprise PV / DS"},
+      {"nom": "TVA", "expression": "TTC = HT × (1 + taux)", "note": "20 % neuf, 10 % travaux d'amélioration > 2 ans, 5,5 % rénovation énergétique sous conditions"},
+      {"nom": "Prix au m²", "expression": "PV HT / surface traitée", "note": "surface de plancher pour un bâtiment, surface d'ouvrage pour un lot"},
+      {"nom": "Coût horaire d'un poste", "expression": "coût annuel chargé / heures productives", "note": "heures productives ≈ 1 500 à 1 600 h/an"}
+    ],
+    "controles": [
+      {"point": "Total HT = Σ des lignes, recalculé indépendamment", "gravite": "bloquant", "ref": "contrôle arithmétique"},
+      {"point": "Aucun prix unitaire à zéro sur un ouvrage quantifié", "gravite": "bloquant", "ref": "contrôle DQE"},
+      {"point": "Taux de TVA homogène avec la nature des travaux", "gravite": "bloquant", "ref": "CGI art. 279-0 bis"},
+      {"point": "Frais généraux et bénéfice explicites, non fondus dans les PU", "gravite": "majeur", "ref": "pratique économiste"},
+      {"point": "Écart au ratio de référence ≤ 15 % ou justifié", "gravite": "majeur", "ref": "retour d'expérience"},
+      {"point": "Validité de l'offre et révision de prix mentionnées", "gravite": "majeur", "ref": "NF P 03-001"}
+    ],
+    "erreurs": [
+      "Additionner les pourcentages au lieu de les composer en cascade",
+      "Oublier les frais d'installation de chantier dans les petits lots",
+      "Chiffrer au forfait sans décomposition : impossible à négocier puis à suivre",
+      "Confondre marge et coefficient, ce qui double le prix ou écrase la marge"
+    ],
+    "questions": [
+      "Quel est le taux de TVA applicable au chantier (neuf, amélioration, rénovation énergétique) ?",
+      "Quelle durée de validité pour l'offre ?",
+      "La révision de prix est-elle indexée et sur quel index (BT01, TP01) ?",
+      "Quel est le taux de frais généraux de l'entreprise ?"
+    ],
+    "livrables": ["DQE détaillé par lot", "Fiche de prix unitaire (décomposition)", "Récapitulatif HT / TVA / TTC"],
+    "ratios": [
+      {"poste": "Maison individuelle — coût travaux", "valeur": "1 400 – 2 600", "unite": "€/m²"},
+      {"poste": "Frais généraux chantier", "valeur": "6 – 12", "unite": "% du DS"},
+      {"poste": "Aléas selon avancement de l'étude", "valeur": "3 – 10", "unite": "% du DS"}
+    ]
+  },
+  {
+    "id": "dpgf-marche",
+    "nom": "DPGF, BPU et pièces de marché",
+    "famille": "Études & métré",
+    "icone": "📋",
+    "lots": ["00"],
+    "resume": "Met en forme les pièces écrites d'un marché : DPGF, BPU, décomposition du prix global et forfaitaire, cadre de mémoire technique.",
+    "quand": [
+      "Réponse à un appel d'offres public ou privé",
+      "Le maître d'ouvrage impose un cadre de DPGF",
+      "Il faut produire un bordereau de prix unitaires réutilisable"
+    ],
+    "methode": [
+      "Reprendre strictement la structure imposée par le DCE (numérotation, unités, libellés) — ne jamais renommer une ligne",
+      "Renseigner prix unitaires HT et totaux, laisser vides les lignes non chiffrées plutôt que de mettre 0",
+      "Vérifier que chaque ligne du BPU est utilisable : désignation, unité, prix, et conditions d'application",
+      "Pour un marché à forfait, produire la décomposition du prix global : lots, ouvrages, quantités, PU, total",
+      "Contrôler la somme des lots = montant de l'offre, et que les options/variantes sont chiffrées à part",
+      "Joindre les sous-détails de prix demandés et la liste des prix nouveaux"
+    ],
+    "formules": [
+      {"nom": "Total d'une ligne", "expression": "qté × PU HT", "note": "arrondi au centime, pas au millier"},
+      {"nom": "Montant de l'offre", "expression": "Σ totaux de lots + options retenues", "note": "hors variantes non demandées"},
+      {"nom": "Prix moyen pondéré", "expression": "Σ(qté × PU) / Σ qté", "note": "utile pour comparer deux BPU"}
+    ],
+    "controles": [
+      {"point": "Structure et unités conformes au cadre du DCE", "gravite": "bloquant", "ref": "Code de la commande publique R2112-6"},
+      {"point": "Somme des lignes = montant de l'offre", "gravite": "bloquant", "ref": "contrôle arithmétique"},
+      {"point": "Aucune ligne modifiée, ajoutée ou supprimée sans réserve écrite", "gravite": "bloquant", "ref": "règlement de consultation"},
+      {"point": "Variantes et options chiffrées séparément", "gravite": "majeur", "ref": "CCP R2151-1"},
+      {"point": "Prix unitaires cohérents avec le BPU de l'entreprise", "gravite": "mineur", "ref": "cohérence interne"}
+    ],
+    "erreurs": [
+      "Ajouter une ligne « divers » non prévue au cadre",
+      "Laisser un prix à 0 au lieu de ne rien indiquer : l'offre devient ambiguë",
+      "Oublier de chiffrer une option demandée, ce qui rend l'offre irrégulière"
+    ],
+    "questions": [
+      "Quel cadre de DPGF est imposé et sous quel format (XLSX, PDF) ?",
+      "Les variantes sont-elles autorisées, exigées, interdites ?",
+      "Un sous-détail de prix est-il demandé pour certaines lignes ?"
+    ],
+    "livrables": ["DPGF rempli", "BPU de l'entreprise", "Sous-détails de prix", "Liste des prix nouveaux"],
+    "ratios": [
+      {"poste": "Taux de TVA marché public de travaux", "valeur": "20", "unite": "%"},
+      {"poste": "Retenue de garantie", "valeur": "5", "unite": "% du marché"}
+    ]
+  },
+  {
+    "id": "ao-dce-analyse",
+    "nom": "Analyse d'appel d'offres (DCE)",
+    "famille": "Études & métré",
+    "icone": "📑",
+    "lots": ["00"],
+    "resume": "Lit un dossier de consultation : repère les exigences, les risques, les pièces à produire, et prépare une décision go / no-go argumentée.",
+    "quand": [
+      "Un DCE est reçu et il faut décider de répondre",
+      "Il faut constituer la liste des pièces et le rétroplanning de réponse",
+      "Il faut identifier les clauses qui coûtent cher (pénalités, garanties, délais)"
+    ],
+    "methode": [
+      "Inventorier les pièces du DCE et vérifier qu'elles sont complètes (RC, CCAP, CCTP, DPGF, plans, addenda)",
+      "Relever les critères de jugement et leur pondération : ils dictent l'effort de mémoire technique",
+      "Extraire les exigences contraignantes : délai, pénalités, garanties, retenue, révision, assurances, qualifications",
+      "Identifier les aléas techniques et les zones d'ombre du CCTP, puis décider : question écrite, hypothèse chiffrée, ou réserve",
+      "Construire le rétroplanning de réponse avec les dates de questions, de remise et de validité",
+      "Chiffrer puis décider go / no-go sur trois axes : capacité, marge, risque"
+    ],
+    "formules": [
+      {"nom": "Note pondérée d'une offre", "expression": "Σ (note critère × poids)", "note": "vérifier la formule exacte du RC"},
+      {"nom": "Coût d'une pénalité", "expression": "montant marché × taux × jours de retard", "note": "plafonner au montant annoncé au CCAP"},
+      {"nom": "Marge prévisionnelle après pénalités", "expression": "marge − pénalités attendues", "note": "décision go / no-go"}
+    ],
+    "controles": [
+      {"point": "Toutes les pièces de la liste de bordereau sont fournies", "gravite": "bloquant", "ref": "règlement de consultation"},
+      {"point": "Addenda pris en compte et datés", "gravite": "bloquant", "ref": "RC"},
+      {"point": "Qualifications et assurances exigées détenues", "gravite": "bloquant", "ref": "CCAP"},
+      {"point": "Pénalités, plafond et retenue de garantie quantifiés", "gravite": "majeur", "ref": "CCAP"},
+      {"point": "Rétroplanning compatible avec la date limite de remise", "gravite": "majeur", "ref": "organisation interne"}
+    ],
+    "erreurs": [
+      "Répondre sans avoir lu le CCAP (pénalités et révision y sont)",
+      "Négliger la pondération des critères et sous-investir le mémoire technique",
+      "Découvrir une exigence de qualification après la remise"
+    ],
+    "questions": [
+      "Quelle est la date limite et l'heure exacte de remise ?",
+      "Quels critères et pondérations ?",
+      "Y a-t-il des variantes, options ou tranches conditionnelles ?",
+      "Quelles qualifications et assurances sont exigées ?"
+    ],
+    "livrables": ["Fiche de synthèse du DCE", "Matrice de conformité", "Rétroplanning de réponse", "Note go / no-go"],
+    "ratios": [
+      {"poste": "Effort de réponse à un AO public", "valeur": "3 – 15", "unite": "jours-homme"},
+      {"poste": "Délai type de remise", "valeur": "20 – 40", "unite": "jours"}
+    ]
+  },
+  {
+    "id": "variantes-arbitrage",
+    "nom": "Arbitrage technique et variantes",
+    "famille": "Études & métré",
+    "icone": "⚖️",
+    "lots": ["00", "03", "04", "06", "07"],
+    "resume": "Compare des solutions techniques ou des variantes sur le coût global, le délai, la performance et le risque, puis documente le choix.",
+    "quand": [
+      "Deux solutions techniques sont possibles (ex. voile béton vs ossature bois)",
+      "Une variante peut faire gagner de la marge sans dégrader le résultat",
+      "Le maître d'ouvrage demande une comparaison argumentée"
+    ],
+    "methode": [
+      "Formuler les options de façon comparable : même périmètre, mêmes performances, même niveau de finition",
+      "Chiffrer chaque option en coût de travaux puis en coût global (exploitation, entretien, durée de vie, énergie)",
+      "Évaluer l'impact planning (durée, criticité sur le chemin critique) et le besoin en compétences internes",
+      "Noter le risque : technicité, dépendance fournisseur, conformité, aléa réglementaire",
+      "Présenter une matrice pondérée avec les pondérations annoncées avant les résultats",
+      "Conclure par une recommandation, une réserve et la condition de validité du choix"
+    ],
+    "formules": [
+      {"nom": "Coût global", "expression": "travaux + exploitation × n + entretien × n − valeur résiduelle", "note": "n = horizon d'étude en années"},
+      {"nom": "Score pondéré", "expression": "Σ (note / 5 × poids) / Σ poids × 100", "note": "poids définis avant notation"},
+      {"nom": "Delta marge", "expression": "marge variante − marge base", "note": "en € et en points"}
+    ],
+    "controles": [
+      {"point": "Périmètres comparés strictement identiques", "gravite": "bloquant", "ref": "méthode comparaison"},
+      {"point": "Performances (thermique, acoustique, sécurité) au moins équivalentes", "gravite": "majeur", "ref": "RE 2020 / DTU concernés"},
+      {"point": "Impact planning chiffré en jours", "gravite": "majeur", "ref": "planning"},
+      {"point": "Conformité au CCTP ou procédure de variante respectée", "gravite": "bloquant", "ref": "CCP / CCAP"}
+    ],
+    "erreurs": [
+      "Comparer une option finie à une option brute",
+      "Oublier le coût de l'entretien ou des reprises de finition",
+      "Choisir une variante non autorisée par le marché"
+    ],
+    "questions": [
+      "Quelles pondérations pour coût, délai, risque, performance ?",
+      "La variante est-elle autorisée, et sous quelle forme la présenter ?",
+      "Quel horizon pour le coût global ?"
+    ],
+    "livrables": ["Matrice de comparaison", "Note d'arbitrage", "Chiffrage des variantes"],
+    "ratios": [
+      {"poste": "Surcoût ossature bois vs maçonnerie", "valeur": "5 – 15", "unite": "%"},
+      {"poste": "Gain de délai préfabrication", "valeur": "15 – 30", "unite": "% du gros œuvre"}
+    ]
+  }
+]

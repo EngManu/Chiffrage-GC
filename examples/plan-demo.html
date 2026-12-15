@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Plan de démonstration — BatiChif</title>
+<style>
+  @page { size: A4 landscape; margin: 10mm; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #111; }
+  .page { width: 277mm; height: 190mm; position: relative; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .cartouche {
+    position: absolute; right: 0; bottom: 0; width: 96mm; border: 1px solid #111; font-size: 8pt;
+  }
+  .cartouche div { border-bottom: 1px solid #111; padding: 2mm 3mm; }
+  .cartouche div:last-child { border-bottom: 0; }
+  .cartouche b { font-size: 9pt; }
+  h2 { font-size: 11pt; margin: 0 0 2mm; }
+  .cote { font-size: 7pt; fill: #333; }
+  .piece { font-size: 8pt; fill: #0e7490; font-weight: bold; }
+  .piece small { font-size: 7pt; fill: #334155; font-weight: normal; }
+  .mur { fill: #cbd5e1; stroke: #0f172a; stroke-width: 1.6; }
+  .cloison { stroke: #0f172a; stroke-width: 2.4; }
+  .menuiserie { stroke: #fff; stroke-width: 3; }
+  .porte { stroke: #fff; stroke-width: 3; }
+  .titre-plan { font-size: 9pt; fill: #334155; }
+</style>
+</head>
+<body>
+
+<!-- ============ Page 1 : rez-de-chaussée ============ -->
+<div class="page">
+  <h2>Maison R+1 — niveau 0 (rez-de-chaussée)</h2>
+  <svg width="700" height="470" viewBox="0 0 700 470">
+    <text class="titre-plan" x="0" y="12">Plan de niveau — échelle 1/100 — cotes en mètres</text>
+
+    <!-- enveloppe : 10,00 x 8,00 m -->
+    <rect class="mur" x="60" y="50" width="420" height="340"/>
+    <rect x="68" y="58" width="404" height="324" fill="#fff" stroke="none"/>
+
+    <!-- cloisons intérieures -->
+    <line class="cloison" x1="268" y1="58" x2="268" y2="382"/>
+    <line class="cloison" x1="268" y1="200" x2="472" y2="200"/>
+    <line class="cloison" x1="68" y1="250" x2="268" y2="250"/>
+
+    <!-- menuiseries extérieures (fenêtres) -->
+    <line class="menuiserie" x1="120" y1="58" x2="200" y2="58"/>
+    <line class="menuiserie" x1="330" y1="58" x2="430" y2="58"/>
+    <line class="menuiserie" x1="68" y1="120" x2="68" y2="200"/>
+    <line class="menuiserie" x1="472" y1="240" x2="472" y2="330"/>
+    <line class="menuiserie" x1="330" y1="382" x2="440" y2="382"/>
+    <!-- baie coulissante séjour -->
+    <line class="porte" x1="100" y1="382" x2="230" y2="382"/>
+
+    <!-- portes intérieures -->
+    <line class="porte" x1="268" y1="110" x2="268" y2="180"/>
+    <line class="porte" x1="330" y1="200" x2="400" y2="200"/>
+    <line class="porte" x1="268" y1="290" x2="268" y2="360"/>
+    <line class="porte" x1="150" y1="250" x2="220" y2="250"/>
+
+    <!-- pièces -->
+    <text class="piece" x="120" y="230">Séjour<small> — 23,80 m²</small></text>
+    <text class="piece" x="300" y="130">Cuisine<small> — 11,10 m²</small></text>
+    <text class="piece" x="300" y="330">Chambre 1<small> — 10,80 m²</small></text>
+    <text class="piece" x="120" y="320">Entrée<small> — 6,20 m²</small></text>
+    <text class="piece" x="120" y="300" style="font-size:7pt"></text>
+
+    <!-- cotes -->
+    <line x1="60" y1="410" x2="480" y2="410" stroke="#333" stroke-width=".7"/>
+    <line x1="60" y1="404" x2="60" y2="416" stroke="#333" stroke-width=".7"/>
+    <line x1="480" y1="404" x2="480" y2="416" stroke="#333" stroke-width=".7"/>
+    <text class="cote" x="255" y="406" text-anchor="middle">10,00</text>
+    <line x1="500" y1="50" x2="500" y2="390" stroke="#333" stroke-width=".7"/>
+    <line x1="494" y1="50" x2="506" y2="50" stroke="#333" stroke-width=".7"/>
+    <line x1="494" y1="390" x2="506" y2="390" stroke="#333" stroke-width=".7"/>
+    <text class="cote" x="512" y="225" transform="rotate(90 512 225)" text-anchor="middle">8,00</text>
+
+    <!-- échelle graphique 1 m -->
+    <g transform="translate(60,440)">
+      <rect x="0" y="0" width="42" height="5" fill="#111"/>
+      <rect x="42" y="0" width="42" height="5" fill="#fff" stroke="#111" stroke-width=".7"/>
+      <text class="cote" x="0" y="16">0</text>
+      <text class="cote" x="38" y="16">1 m</text>
+    </g>
+  </svg>
+
+  <div class="cartouche">
+    <div><b>BatiChif — plan de démonstration</b></div>
+    <div>Affaire : Maison R+1 · réf. DEMO-2026</div>
+    <div>Niveau 0 — rez-de-chaussée · indice A</div>
+    <div>Échelle 1/100 · cotes en mètres · page 1/2</div>
+  </div>
+</div>
+
+<!-- ============ Page 2 : étage ============ -->
+<div class="page">
+  <h2>Maison R+1 — niveau 1 (étage)</h2>
+  <svg width="700" height="470" viewBox="0 0 700 470">
+    <text class="titre-plan" x="0" y="12">Plan de niveau — échelle 1/100 — cotes en mètres</text>
+
+    <rect class="mur" x="60" y="50" width="420" height="340"/>
+    <rect x="68" y="58" width="404" height="324" fill="#fff" stroke="none"/>
+
+    <line class="cloison" x1="268" y1="58" x2="268" y2="382"/>
+    <line class="cloison" x1="68" y1="220" x2="268" y2="220"/>
+    <line class="cloison" x1="268" y1="150" x2="472" y2="150"/>
+    <line class="cloison" x1="380" y1="150" x2="380" y2="382"/>
+
+    <line class="menuiserie" x1="130" y1="58" x2="210" y2="58"/>
+    <line class="menuiserie" x1="310" y1="58" x2="420" y2="58"/>
+    <line class="menuiserie" x1="68" y1="110" x2="68" y2="180"/>
+    <line class="menuiserie" x1="470" y1="220" x2="470" y2="300"/>
+
+    <line class="porte" x1="268" y1="100" x2="268" y2="170"/>
+    <line class="porte" x1="268" y1="260" x2="268" y2="330"/>
+    <line class="porte" x1="320" y1="150" x2="370" y2="150"/>
+    <line class="porte" x1="380" y1="250" x2="380" y2="320"/>
+    <line class="porte" x1="150" y1="220" x2="220" y2="220"/>
+
+    <text class="piece" x="120" y="150">Chambre 2<small> — 12,40 m²</small></text>
+    <text class="piece" x="120" y="330">Salle de bain<small> — 7,90 m²</small></text>
+    <text class="piece" x="300" y="110">Chambre 3<small> — 8,60 m²</small></text>
+    <text class="piece" x="400" y="270">Palier<small> — 9,20 m²</small></text>
+
+    <line x1="60" y1="410" x2="480" y2="410" stroke="#333" stroke-width=".7"/>
+    <line x1="60" y1="404" x2="60" y2="416" stroke="#333" stroke-width=".7"/>
+    <line x1="480" y1="404" x2="480" y2="416" stroke="#333" stroke-width=".7"/>
+    <text class="cote" x="255" y="406" text-anchor="middle">10,00</text>
+
+    <g transform="translate(60,440)">
+      <rect x="0" y="0" width="42" height="5" fill="#111"/>
+      <rect x="42" y="0" width="42" height="5" fill="#fff" stroke="#111" stroke-width=".7"/>
+      <text class="cote" x="0" y="16">0</text>
+      <text class="cote" x="38" y="16">1 m</text>
+    </g>
+  </svg>
+
+  <div class="cartouche">
+    <div><b>BatiChif — plan de démonstration</b></div>
+    <div>Affaire : Maison R+1 · réf. DEMO-2026</div>
+    <div>Niveau 1 — étage · indice A</div>
+    <div>Échelle 1/100 · cotes en mètres · page 2/2</div>
+  </div>
+</div>
+
+</body>
+</html>

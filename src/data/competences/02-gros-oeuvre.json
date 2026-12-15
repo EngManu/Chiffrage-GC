@@ -1,0 +1,268 @@
+[
+  {
+    "id": "terrassements",
+    "nom": "Terrassements et mouvements de terres",
+    "famille": "Gros œuvre",
+    "icone": "🚜",
+    "lots": ["01"],
+    "resume": "Calcule les déblais, remblais, évacuations et la classification des terres, en intégrant foisonnement et réemploi sur site.",
+    "quand": [
+      "Ouverture de fouilles, plateforme, sous-sol ou nivellement",
+      "Il faut chiffrer l'évacuation des terres et les apports",
+      "Un réemploi sur site est possible et doit être arbitré"
+    ],
+    "methode": [
+      "Établir le profil en long et les coupes types ; identifier les cotes de terrain naturel et du projet",
+      "Classer les terres (végétale, sableuse, argileuse, rocheuse, polluée) : le prix au m³ varie du simple au quadruple",
+      "Calculer déblais en place, puis appliquer le foisonnement pour le transport et le stockage",
+      "Distinguer terre végétale à stocker pour les espaces verts, terres réutilisables en remblai, terres évacuées",
+      "Prendre en compte la surlargeur de travail, les pentes de talus, le compactage (foisonnement résiduel après compactage ≈ 10 à 15 %)",
+      "Chiffrer le transport : distance, tonnage, nombre de rotations, coût de mise en décharge ou de la filière de valorisation"
+    ],
+    "formules": [
+      {"nom": "Volume en fouille", "expression": "L × l × h", "note": "h = profondeur de fouille, inclure le béton de propreté"},
+      {"nom": "Talus en excavation", "expression": "1/1 en terrain courant, 3/2 en terrain instable", "note": "chaque mètre de hauteur élargit la fouille de h × fruit"},
+      {"nom": "Volume foisonné", "expression": "V × (1 + f)", "note": "f ≈ 0,25 terre ordinaire, 0,35 argile, 0,50 roche"},
+      {"nom": "Remblai compacté", "expression": "V déblai × 0,85 à 0,90", "note": "le compactage réduit le volume ; apport si insuffisant"},
+      {"nom": "Tonnage à évacuer", "expression": "V foisonné × densité", "note": "densité 1,6 à 2,0 t/m³ selon le sol"}
+    ],
+    "controles": [
+      {"point": "Classification des terres documentée (étude géotechnique G2)", "gravite": "bloquant", "ref": "NF P 94-500"},
+      {"point": "Foisonnement et compactage appliqués séparément", "gravite": "majeur", "ref": "méthode terrassement"},
+      {"point": "Filière d'évacuation et distance identifiées", "gravite": "majeur", "ref": "devis"},
+      {"point": "Terre végétale stockée sur site si espaces verts prévus", "gravite": "mineur", "ref": "bonne pratique"},
+      {"point": "Sécurité des fouilles : blindage si h > 1,30 m", "gravite": "bloquant", "ref": "Code du travail R4534-51"}
+    ],
+    "erreurs": [
+      "Oublier la surlargeur de travail autour des semelles",
+      "Chiffrer le remblai au volume de déblai sans appliquer le compactage",
+      "Ignorer une terre polluée : surcoût de filière majeur",
+      "Négliger les accès et la portance pour les engins"
+    ],
+    "questions": [
+      "Une étude géotechnique est-elle disponible ?",
+      "Où vont les terres et à quelle distance ?",
+      "Le réemploi sur site est-il autorisé ?",
+      "Existe-t-il des réseaux enterrés (DT/DICT) ?"
+    ],
+    "livrables": ["Tableau déblais / remblais / évacuation", "Plan de terrassement", "Note de filière terres"],
+    "ratios": [
+      {"poste": "Déblai en masse", "valeur": "8 – 35", "unite": "€/m³"},
+      {"poste": "Évacuation en décharge", "valeur": "20 – 60", "unite": "€/m³"},
+      {"poste": "Terre végétale", "valeur": "25 – 45", "unite": "€/m³"}
+    ]
+  },
+  {
+    "id": "fondations-dtu13",
+    "nom": "Fondations superficielles (DTU 13.1 et 13.3)",
+    "famille": "Gros œuvre",
+    "icone": "🧱",
+    "lots": ["02"],
+    "resume": "Dimensionne et chiffre semelles filantes, radier, longrines et dallages : géométrie, béton, coffrage, armatures, béton de propreté.",
+    "quand": [
+      "Création de fondations neuves",
+      "Extension ou surélévation avec reprise en sous-œuvre",
+      "Vérification d'un dimensionnement proposé"
+    ],
+    "methode": [
+      "Partir du rapport géotechnique : portance, tassements, profondeur d'assise hors gel (0,50 à 0,80 m selon région)",
+      "Choisir le type : semelle filante sous mur, semelle isolée sous poteau, radier si sol faible ou sous-sol enterré",
+      "Dimensionner la largeur de semelle : B ≥ charge linéique / portance, avec un minimum de 0,40 m",
+      "Prévoir le béton de propreté (5 cm, dosé 150 kg/m³) et la surlargeur de fouille de 0,30 m",
+      "Calculer armatures : ratio minimal, enrobage 3 cm, recouvrements ; ne jamais chiffrer au forfait sans plan de ferraillage",
+      "Prévoir longrines, amorces, passages de réseaux et joints de rupture"
+    ],
+    "formules": [
+      {"nom": "Largeur de semelle", "expression": "B = N / (σ × 1 m)", "note": "N charge linéaire kN/ml, σ portance kN/m², minimum 0,40 m"},
+      {"nom": "Volume de béton de semelle", "expression": "L × B × h", "note": "h hauteur de semelle, 0,25 à 0,40 m courant"},
+      {"nom": "Coffrage de semelle", "expression": "2 × L × h", "note": "souvent inutile si le sol tient : chiffrer en coffrage bois ou en talutage"},
+      {"nom": "Section d'acier", "expression": "As ≈ 0,0013 × b × h (minimum)", "note": "à remplacer par le calcul BA réel"},
+      {"nom": "Béton de propreté", "expression": "(B + 0,10) × (L + 0,10) × 0,05", "note": "débord de 5 cm de chaque côté"}
+    ],
+    "controles": [
+      {"point": "Profondeur d'assise ≥ hors gel et ≥ terrain remanié", "gravite": "bloquant", "ref": "DTU 13.1 §3"},
+      {"point": "Largeur de semelle ≥ 0,40 m et compatible avec la portance", "gravite": "bloquant", "ref": "DTU 13.1"},
+      {"point": "Béton de propreté prévu sous toutes les fondations", "gravite": "majeur", "ref": "DTU 13.1"},
+      {"point": "Enrobage des aciers ≥ 3 cm en fondation", "gravite": "bloquant", "ref": "DTU 21 / NF EN 1992"},
+      {"point": "Joints de rupture prévus entre bâtiments accolés", "gravite": "majeur", "ref": "DTU 13.1"},
+      {"point": "Béton C25/30 minimum en fondation", "gravite": "majeur", "ref": "NF EN 206/CN"}
+    ],
+    "erreurs": [
+      "Asseoir une semelle sur remblai non compacté",
+      "Oublier les surlargeurs de fouille dans le métré",
+      "Chiffrer le ferraillage au forfait sans plan",
+      "Négliger les passages de réseaux sous longrines"
+    ],
+    "questions": [
+      "Quelle portance et quelle profondeur hors gel ?",
+      "Y a-t-il un sous-sol ou un vide sanitaire ?",
+      "Existe-t-il un plan de ferraillage ou faut-il le produire ?",
+      "Quelles attentes pour les réseaux (fourreaux) ?"
+    ],
+    "livrables": ["Plan de fondations", "Note de calcul simplifiée", "Quantitatif béton / acier / coffrage"],
+    "ratios": [
+      {"poste": "Semelle filante BA", "valeur": "110 – 220", "unite": "€/ml"},
+      {"poste": "Radier BA 20 cm", "valeur": "90 – 160", "unite": "€/m²"},
+      {"poste": "Acier HA en fondation", "valeur": "60 – 110", "unite": "kg/m³ de béton"}
+    ]
+  },
+  {
+    "id": "beton-arme-dtu21",
+    "nom": "Structures en béton armé (DTU 21, Eurocode 2)",
+    "famille": "Gros œuvre",
+    "icone": "🏗️",
+    "lots": ["03"],
+    "resume": "Chiffre voiles, poteaux, poutres et planchers béton : coffrage, béton, acier, étaiement, avec les contrôles de conformité essentiels.",
+    "quand": [
+      "Voiles banchés, poteaux, poutres, planchers coulés en place",
+      "Préfabrication partielle envisagée",
+      "Contrôle d'un quantitatif de structure"
+    ],
+    "methode": [
+      "Lister les éléments porteurs avec dimensions, hauteurs et niveaux",
+      "Calculer coffrage, béton et acier séparément (trois postes de prix très différents)",
+      "Estimer le ratio d'acier par élément (voile 60–100 kg/m³, poteau 100–160, poutre 120–200, plancher 80–130)",
+      "Chiffrer l'étaiement et les reprises de charge pour les planchers coulés en place",
+      "Intégrer les sujétions : réservations, trémies, incorporations, joints de dilatation, cure du béton",
+      "Vérifier classe d'exposition (XC1 logement, XC4 extérieur, XS1 bord de mer) et enrobage associé"
+    ],
+    "formules": [
+      {"nom": "Volume de béton d'un voile", "expression": "L × H × e", "note": "déduire les ouvertures > 0,50 m²"},
+      {"nom": "Coffrage de voile", "expression": "2 × L × H", "note": "1 côté si banché contre paroi existante"},
+      {"nom": "Volume de plancher", "expression": "S × e", "note": "e = 0,15 à 0,25 m, majorer 5 % pour la flèche"},
+      {"nom": "Quantité d'acier", "expression": "V béton × ratio kg/m³", "note": "affiner avec le plan de ferraillage"},
+      {"nom": "Poids d'une barre HA", "expression": "(d²/162) kg/m", "note": "d en mm : HA12 = 0,888 kg/m"},
+      {"nom": "Étaiement", "expression": "m² de plancher × nombre de niveaux étayés", "note": "postes et filets de sécurité"}
+    ],
+    "controles": [
+      {"point": "Classe de béton et classe d'exposition définies", "gravite": "bloquant", "ref": "NF EN 206/CN, Eurocode 2"},
+      {"point": "Enrobage conforme à la classe d'exposition", "gravite": "bloquant", "ref": "Eurocode 2 §4.4"},
+      {"point": "Coffrage et étaiement quantifiés séparément du béton", "gravite": "majeur", "ref": "décomposition de prix"},
+      {"point": "Ouvertures et réservations déduites ou reconstituées", "gravite": "majeur", "ref": "cohérence métré"},
+      {"point": "Joints de dilatation et de retrait prévus", "gravite": "majeur", "ref": "DTU 21"},
+      {"point": "Cure du béton prévue au CCTP", "gravite": "mineur", "ref": "DTU 21"}
+    ],
+    "erreurs": [
+      "Chiffrer le béton sans le coffrage, qui coûte souvent plus cher",
+      "Oublier l'étaiement des planchers coulés en place",
+      "Utiliser un ratio d'acier unique pour tous les éléments",
+      "Ne pas déduire les trémies, puis les compter deux fois"
+    ],
+    "questions": [
+      "Quel plan de ferraillage et quel bureau d'études ?",
+      "Quelles classes d'exposition par élément ?",
+      "Béton prêt à l'emploi ou chantier ?",
+      "Quelles cadences de décoffrage attendues ?"
+    ],
+    "livrables": ["Quantitatif structure", "Plan de coffrage", "Note d'hypothèses béton / acier"],
+    "ratios": [
+      {"poste": "Voile BA 20 cm", "valeur": "160 – 260", "unite": "€/m²"},
+      {"poste": "Plancher BA 20 cm", "valeur": "120 – 200", "unite": "€/m²"},
+      {"poste": "Béton C25/30 pompé", "valeur": "130 – 190", "unite": "€/m³"}
+    ]
+  },
+  {
+    "id": "maconnerie-dtu20",
+    "nom": "Maçonnerie de petits éléments (DTU 20.1)",
+    "famille": "Gros œuvre",
+    "icone": "🧱",
+    "lots": ["03.1"],
+    "resume": "Chiffre murs en blocs béton, briques ou pierre : blocs, mortier, linteaux, chaînages, enduits d'accrochage et heures de pose.",
+    "quand": [
+      "Murs porteurs ou de remplissage en petits éléments",
+      "Cloisons maçonnées",
+      "Rénovation avec reprises ponctuelles"
+    ],
+    "methode": [
+      "Distinguer murs porteurs (blocs pleins, B40) et non porteurs (blocs creux, B20)",
+      "Compter les blocs au m² selon le format : 20×20×50 ≈ 12,5 U/m² ; 20×25×50 ≈ 10 U/m²",
+      "Prévoir mortier (≈ 0,02 m³/m² en blocs creux), chaînages horizontaux et verticaux, linteaux au-dessus des baies",
+      "Chiffrer les heures de pose selon l'épaisseur et le type de bloc (cadences 0,8 à 1,6 h/m²)",
+      "Intégrer échafaudage, approvisionnement en étage, protections et évacuation des gravois",
+      "Vérifier le chainage périphérique et les renforts de baies"
+    ],
+    "formules": [
+      {"nom": "Nombre de blocs", "expression": "S mur / (L bloc × H bloc) × 1,05", "note": "5 % de casse et de coupes"},
+      {"nom": "Volume de mortier", "expression": "S mur × 0,015 à 0,025 m³/m²", "note": "selon le type de bloc"},
+      {"nom": "Linéaire de chaînage", "expression": "Σ périmètres + Σ verticales de baie", "note": "chaînage tous les 1,50 m maxi de hauteur libre"},
+      {"nom": "Linteau", "expression": "largeur de baie + 2 × 0,20 m", "note": "appui minimal 20 cm"},
+      {"nom": "Heures de pose", "expression": "S mur × cadence", "note": "cadence 0,8 h/m² (B40) à 1,6 h/m² (brique)"}
+    ],
+    "controles": [
+      {"point": "Blocs conformes à l'usage porteur ou non porteur", "gravite": "bloquant", "ref": "DTU 20.1"},
+      {"point": "Linteaux et chaînages prévus pour chaque baie", "gravite": "bloquant", "ref": "DTU 20.1 §8"},
+      {"point": "Échafaudage chiffré pour toute maçonnerie en hauteur", "gravite": "majeur", "ref": "Code du travail R4323"},
+      {"point": "Joint de dilatation tous les 25 m environ", "gravite": "majeur", "ref": "DTU 20.1"},
+      {"point": "Casse et coupes intégrées (≥ 5 %)", "gravite": "mineur", "ref": "bonne pratique chiffrage"}
+    ],
+    "erreurs": [
+      "Compter les blocs au m² sans majoration de casse",
+      "Oublier les linteaux et les chaînages dans le quantitatif",
+      "Négliger le coût d'approvisionnement en étage",
+      "Chiffrer un enduit d'accrochage séparé alors qu'il est inclus dans l'enduit"
+    ],
+    "questions": [
+      "Quel type et quel format de bloc ?",
+      "Quelle est la résistance attendue (B20, B40) ?",
+      "Maçonnerie portante ou de remplissage ?",
+      "Quelle finition : enduit, parement, bardage ?"
+    ],
+    "livrables": ["Quantitatif maçonnerie", "Plan de calepinage des baies", "Liste des linteaux"],
+    "ratios": [
+      {"poste": "Mur en blocs béton 20 cm", "valeur": "90 – 160", "unite": "€/m²"},
+      {"poste": "Cloison 10 cm", "valeur": "55 – 95", "unite": "€/m²"},
+      {"poste": "Linteau préfabriqué", "valeur": "45 – 90", "unite": "€/ml"}
+    ]
+  },
+  {
+    "id": "dallages-planchers",
+    "nom": "Dallages, chapes et planchers",
+    "famille": "Gros œuvre",
+    "icone": "▩",
+    "lots": ["03.2", "07"],
+    "resume": "Chiffre dallages sur terre-plein, planchers préfabriqués et chapes : épaisseurs, treillis, isolant, ravoirage, planéité.",
+    "quand": [
+      "Dalle sur terre-plein ou plancher hourdis",
+      "Chape fluide, chape sèche ou chape ciment",
+      "Reprise de planéité avant revêtement"
+    ],
+    "methode": [
+      "Distinguer dallage porté, dallage sur terre-plein et plancher préfabriqué : les prix et les postes diffèrent",
+      "Chiffrer film polyane, hérisson, isolant, treillis, béton, cure, joint de retrait",
+      "Vérifier la classe de planéité exigée par le revêtement (P3 pour carrelage, P4 pour souple)",
+      "Prévoir les joints de retrait et de dilatation, et les seuils",
+      "Intégrer les réservations, les passages de gaines et les relevés en périphérie"
+    ],
+    "formules": [
+      {"nom": "Volume de dalle", "expression": "S × e", "note": "e = 0,10 à 0,20 m selon usage"},
+      {"nom": "Treillis", "expression": "S × 1,10", "note": "10 % de recouvrements"},
+      {"nom": "Chape fluide", "expression": "S × e (ép. 4 à 7 cm)", "note": "consommation ≈ 20 kg/m²/cm"},
+      {"nom": "Isolant sous dallage", "expression": "S × 1,05", "note": "R requis RE 2020 selon zone et usage"},
+      {"nom": "Joints de retrait", "expression": "surface / 40 m² environ", "note": "tous les 5 à 6 m"}
+    ],
+    "controles": [
+      {"point": "Épaisseur et classe de béton adaptées à l'usage", "gravite": "majeur", "ref": "DTU 13.3 / DTU 26.2"},
+      {"point": "Film polyane et hérisson prévus sur terre-plein", "gravite": "majeur", "ref": "DTU 13.3"},
+      {"point": "Planéité compatible avec le revêtement", "gravite": "bloquant", "ref": "DTU 52.1 / 26.2"},
+      {"point": "Joints de retrait dimensionnés", "gravite": "majeur", "ref": "DTU 13.3"},
+      {"point": "Résistance thermique de l'isolant vérifiée", "gravite": "majeur", "ref": "RE 2020"}
+    ],
+    "erreurs": [
+      "Oublier le polyane et le hérisson",
+      "Chiffrer la chape sans la préparation de support",
+      "Ignorer la planéité exigée par le carreau grande format"
+    ],
+    "questions": [
+      "Dalle portée ou sur terre-plein ?",
+      "Quelle planéité et quel revêtement final ?",
+      "Quel niveau d'isolation et quel R ?",
+      "Chauffage au sol intégré ?"
+    ],
+    "livrables": ["Coupe de dallage", "Quantitatif chape / dalle", "Note de planéité"],
+    "ratios": [
+      {"poste": "Dallage béton 12 cm sur terre-plein", "valeur": "55 – 95", "unite": "€/m²"},
+      {"poste": "Chape ciment 5 cm", "valeur": "28 – 45", "unite": "€/m²"},
+      {"poste": "Chape fluide 5 cm", "valeur": "32 – 55", "unite": "€/m²"}
+    ]
+  }
+]
