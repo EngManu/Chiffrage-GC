@@ -1,36 +1,41 @@
-name: CI
+name: tests
 
 on:
   push:
     branches: [main]
   pull_request:
+    branches: [main]
 
 jobs:
-  verifier:
+  pytest:
+    name: pytest — python ${{ matrix.python }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-
-      - name: Assemblage du fichier autonome
-        run: python3 build.py --check
-
-      - name: Le fichier assemblé correspond-il aux sources ?
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Dépendances
         run: |
-          git diff --exit-code -- dist/BatiChif.html \
-            || (echo "dist/BatiChif.html n'est pas à jour : lancer python3 build.py" && exit 1)
-
-      - name: Conformité des skills au format Agent Skills
-        run: python3 scripts/validate_skills.py
-
-      - name: Les SKILL.md sont-ils générés depuis la source ?
-        run: python3 scripts/generer_skills.py --verifier
-
-      - name: Tests du moteur
-        run: python3 -m pytest tests -q
-
-      - name: Audit du dossier de démonstration
-        run: python3 scripts/batchif.py audit examples/projet-demo.json
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Tests (sans réseau, sans LLM)
+        run: PYTHONPATH=src python -m pytest tests -q
+      - name: La page unique reste autonome
+        run: |
+          PYTHONPATH=src python tools/exporter_plateforme.py --out out/plateforme
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          h = Path("out/plateforme/plateforme_dce.html").read_text(encoding="utf-8")
+          assert "https://" not in h, "ressource distante dans la page"
+          assert "<script src" not in h and "@import" not in h
+          assert [u for u in re.findall(r"http://[^\s\"'<>)]+", h)
+                  if not u.startswith("http://127.0.0.1:8000")] == []
+          print(f"page autonome : {len(h.encode())} octets")
+          PY

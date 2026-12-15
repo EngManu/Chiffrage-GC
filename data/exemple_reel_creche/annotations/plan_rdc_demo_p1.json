@@ -1,0 +1,454 @@
+{
+ "plan": "plan_rdc_demo.pdf",
+ "page": 0,
+ "echelle": 118.11,
+ "echelle_source": "1/50 lue sur le plan",
+ "largeur_px": 2482,
+ "hauteur_px": 1755,
+ "notes": "Plan de démonstration : hauteurs et équipements saisis à titre d'exemple pour montrer la note produite.",
+ "locaux": [
+  {
+   "id": "L1",
+   "nom": "Salle De Jeux",
+   "type": "salle_jeux",
+   "points": [
+    [
+     166.7,
+     819.7
+    ],
+    [
+     1111.5,
+     819.7
+    ],
+    [
+     1111.5,
+     1646.5
+    ],
+    [
+     166.7,
+     1646.5
+    ]
+   ],
+   "hauteur": 2.8,
+   "sol": "souple",
+   "murs": "peinture",
+   "plafond": "suspendu",
+   "plinthes": true,
+   "ouvertures": [
+    {
+     "type": "porte",
+     "largeur": 1.2,
+     "hauteur": 2.04,
+     "nom": ""
+    },
+    {
+     "type": "fenetre",
+     "largeur": 1.6,
+     "hauteur": 1.25,
+     "nom": ""
+    },
+    {
+     "type": "fenetre",
+     "largeur": 1.6,
+     "hauteur": 1.25,
+     "nom": ""
+    }
+   ],
+   "equipements": {
+    "prise": 8,
+    "luminaire": 6,
+    "vmc": 3,
+    "point_eau": 2,
+    "chauffage": 3
+   },
+   "commentaire": "",
+   "corrections": {},
+   "validation": {}
+  },
+  {
+   "id": "L2",
+   "nom": "Circulation",
+   "type": "circulation",
+   "points": [
+    [
+     166.7,
+     583.5
+    ],
+    [
+     1584.0,
+     583.5
+    ],
+    [
+     1584.0,
+     819.7
+    ],
+    [
+     166.7,
+     819.7
+    ]
+   ],
+   "hauteur": 2.8,
+   "sol": "souple",
+   "murs": "peinture",
+   "plafond": "dalle",
+   "plinthes": true,
+   "ouvertures": [
+    {
+     "type": "porte",
+     "largeur": 1.0,
+     "hauteur": 2.04,
+     "nom": ""
+    }
+   ],
+   "equipements": {
+    "luminaire": 4,
+    "prise": 2
+   },
+   "commentaire": "",
+   "corrections": {},
+   "validation": {}
+  },
+  {
+   "id": "L3",
+   "nom": "Dortoir",
+   "type": "dortoir",
+   "points": [
+    [
+     1111.5,
+     819.7
+    ],
+    [
+     1584.0,
+     819.7
+    ],
+    [
+     1584.0,
+     1292.2
+    ],
+    [
+     1111.5,
+     1292.2
+    ]
+   ],
+   "hauteur": 2.8,
+   "sol": "souple",
+   "murs": "peinture",
+   "plafond": "suspendu",
+   "plinthes": true,
+   "ouvertures": [
+    {
+     "type": "porte",
+     "largeur": 0.9,
+     "hauteur": 2.04,
+     "nom": ""
+    },
+    {
+     "type": "fenetre",
+     "largeur": 1.2,
+     "hauteur": 1.25,
+     "nom": ""
+    }
+   ],
+   "equipements": {
+    "prise": 3,
+    "luminaire": 3,
+    "vmc": 2,
+    "chauffage": 2
+   },
+   "commentaire": "",
+   "corrections": {},
+   "validation": {}
+  },
+  {
+   "id": "L4",
+   "nom": "Rangement",
+   "type": "stockage",
+   "points": [
+    [
+     1584.0,
+     1174.0
+    ],
+    [
+     2056.4,
+     1174.0
+    ],
+    [
+     2056.4,
+     1646.5
+    ],
+    [
+     1584.0,
+     1646.5
+    ]
+   ],
+   "hauteur": 2.5,
+   "sol": "beton",
+   "murs": "peinture",
+   "plafond": "aucun",
+   "plinthes": true,
+   "ouvertures": [
+    {
+     "type": "porte",
+     "largeur": 0.9,
+     "hauteur": 2.04,
+     "nom": ""
+    }
+   ],
+   "equipements": {
+    "luminaire": 2
+   },
+   "commentaire": "",
+   "corrections": {},
+   "validation": {}
+  },
+  {
+   "id": "L5",
+   "nom": "Hall",
+   "type": "accueil",
+   "points": [
+    [
+     166.7,
+     229.2
+    ],
+    [
+     639.1,
+     229.2
+    ],
+    [
+     639.1,
+     583.5
+    ],
+    [
+     166.7,
+     583.5
+    ]
+   ],
+   "hauteur": 2.8,
+   "sol": "carrelage",
+   "murs": "peinture",
+   "plafond": "dalle",
+   "plinthes": true,
+   "ouvertures": [
+    {
+     "type": "porte",
+     "largeur": 1.6,
+     "hauteur": 2.04,
+     "nom": ""
+    },
+    {
+     "type": "fenetre",
+     "largeur": 1.4,
+     "hauteur": 1.25,
+     "nom": ""
+    }
+   ],
+   "equipements": {
+    "prise": 2,
+    "luminaire": 2,
+    "vmc": 1
+   },
+   "commentaire": "",
+   "corrections": {},
+   "validation": {}
+  },
+  {
+   "id": "L6",
+   "nom": "Sanitaires",
+   "type": "sanitaire",
+   "points": [
+    [
+     1111.5,
+     1292.2
+    ],
+    [
+     1584.0,
+     1292.2
+    ],
+    [
+     1584.0,
+     1646.5
+    ],
+    [
+     1111.5,
+     1646.5
+    ]
+   ],
+   "hauteur": 2.5,
+   "sol": "carrelage",
+   "murs": "faience",
+   "plafond": "dalle",
+   "plinthes": false,
+   "ouvertures": [
+    {
+     "type": "porte",
+     "largeur": 0.9,
+     "hauteur": 2.04,
+     "nom": ""
+    },
+    {
+     "type": "fenetre",
+     "largeur": 1.0,
+     "hauteur": 1.25,
+     "nom": ""
+    }
+   ],
+   "equipements": {
+    "prise": 2,
+    "luminaire": 3,
+    "vmc": 2,
+    "sanitaire": 4,
+    "point_eau": 4
+   },
+   "commentaire": "",
+   "corrections": {},
+   "validation": {}
+  },
+  {
+   "id": "L7",
+   "nom": "Cuisine",
+   "type": "cuisine",
+   "points": [
+    [
+     1584.0,
+     819.7
+    ],
+    [
+     2056.4,
+     819.7
+    ],
+    [
+     2056.4,
+     1174.0
+    ],
+    [
+     1584.0,
+     1174.0
+    ]
+   ],
+   "hauteur": 2.5,
+   "sol": "carrelage",
+   "murs": "faience",
+   "plafond": "dalle",
+   "plinthes": false,
+   "ouvertures": [
+    {
+     "type": "porte",
+     "largeur": 1.0,
+     "hauteur": 2.04,
+     "nom": ""
+    },
+    {
+     "type": "fenetre",
+     "largeur": 1.2,
+     "hauteur": 1.25,
+     "nom": ""
+    }
+   ],
+   "equipements": {
+    "prise": 10,
+    "luminaire": 3,
+    "vmc": 2,
+    "sanitaire": 1,
+    "point_eau": 2
+   },
+   "commentaire": "",
+   "corrections": {},
+   "validation": {}
+  },
+  {
+   "id": "L8",
+   "nom": "Bureau",
+   "type": "bureau",
+   "points": [
+    [
+     639.1,
+     229.2
+    ],
+    [
+     993.4,
+     229.2
+    ],
+    [
+     993.4,
+     583.5
+    ],
+    [
+     639.1,
+     583.5
+    ]
+   ],
+   "hauteur": 2.5,
+   "sol": "souple",
+   "murs": "peinture",
+   "plafond": "dalle",
+   "plinthes": true,
+   "ouvertures": [
+    {
+     "type": "porte",
+     "largeur": 0.9,
+     "hauteur": 2.04,
+     "nom": ""
+    },
+    {
+     "type": "fenetre",
+     "largeur": 1.2,
+     "hauteur": 1.25,
+     "nom": ""
+    }
+   ],
+   "equipements": {
+    "prise": 6,
+    "luminaire": 2,
+    "vmc": 1
+   },
+   "commentaire": "",
+   "corrections": {},
+   "validation": {}
+  },
+  {
+   "id": "L9",
+   "nom": "Local Tech.",
+   "type": "local_technique",
+   "points": [
+    [
+     993.4,
+     229.2
+    ],
+    [
+     1288.7,
+     229.2
+    ],
+    [
+     1288.7,
+     465.4
+    ],
+    [
+     993.4,
+     465.4
+    ]
+   ],
+   "hauteur": 2.5,
+   "sol": "beton",
+   "murs": "aucun",
+   "plafond": "aucun",
+   "plinthes": false,
+   "ouvertures": [
+    {
+     "type": "porte",
+     "largeur": 0.9,
+     "hauteur": 2.04,
+     "nom": ""
+    }
+   ],
+   "equipements": {
+    "prise": 2,
+    "luminaire": 1,
+    "vmc": 1
+   },
+   "commentaire": "",
+   "corrections": {},
+   "validation": {}
+  }
+ ],
+ "lineaires": []
+}

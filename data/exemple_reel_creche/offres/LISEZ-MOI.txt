@@ -1,0 +1,18 @@
+Offres de démonstration — données FICTIVES
+==========================================
+
+Ces trois fichiers ne sont pas des offres d'entreprises réelles. Ils ont été générés à
+partir du chiffrage de l'agent sur ce dossier, avec des écarts volontaires, dans le seul
+but de démontrer l'analyse comparative :
+
+  offre_batipose.csv  périmètre complet, prix cohérents (environ -3 %)
+  offre_facadex.csv   deux lignes de la DPGF non chiffrées (2.3.6.2 et 2.3.7)
+  offre_horizon.csv   un prix unitaire volontairement hors seuil (échafaudage)
+
+Format attendu pour une vraie offre (un fichier par entreprise, CSV ';' ou Excel) :
+
+  lot;ref_cctp;designation;unite;quantite;prix_unitaire
+
+Les colonnes sont tolérantes : ref/ref_cctp/reference, prix_unitaire/pu/prix,
+designation/libelle/description, quantite/qte. Le nom du fichier donne le nom de
+l'entreprise (offre_<nom>.csv), sauf si la colonne `entreprise` est présente.
