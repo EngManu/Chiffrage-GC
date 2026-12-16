@@ -1,0 +1,37 @@
+name: diag
+
+# Workflow temporaire : isole chaque fichier de test dans un job pour lire,
+# dans la liste des jobs, lequel échoue sur l'environnement du runner.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  fichier:
+    name: tests:${{ matrix.fichier }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        fichier: [test_agent, test_classeur, test_echeancier, test_liaison, test_metres_validation, test_moteur, test_nomenclature, test_offres, test_plan_metre_pdf, test_plan_metre_ui, test_plans, test_plateforme, test_plateforme_atelier, test_server, test_ui, test_visualisation]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+      - name: test
+        run: |
+          set +e
+          PYTHONPATH=src python -m pytest "tests/${{ matrix.fichier }}.py" -q --tb=line > /tmp/o.txt 2>&1
+          code=$?
+          tail -25 /tmp/o.txt
+          if [ $code -ne 0 ]; then
+            while IFS= read -r l; do echo "::error file=tests/${{ matrix.fichier }}.py::$l"; done < <(grep -E "^(FAILED|ERROR)|^E  |Error:" /tmp/o.txt | head -8)
+          fi
+          exit $code
