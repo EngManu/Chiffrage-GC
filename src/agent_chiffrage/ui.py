@@ -577,7 +577,8 @@ def fil_ariane(elements: list[tuple[str, str | None]]) -> str:
             morceaux.append(f'<a href="{e(lien)}">{e(libelle)}</a>')
         else:
             morceaux.append(f"<b>{e(libelle)}</b>")
-    return f'<div class="fil">{"<span class=\'sep\'>›</span>".join(morceaux)}</div>'
+    separateur = "<span class='sep'>›</span>"
+    return '<div class="fil">' + separateur.join(morceaux) + "</div>"
 
 
 def entete(actif: str = "", liens: list[tuple[str, str]] | None = None) -> str:

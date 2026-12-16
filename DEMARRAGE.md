@@ -13,7 +13,7 @@ Ce qui est dans le Drive est le **résultat** (classeurs, notes, contrôles). Ce
 
 | Élément | Version | Remarque |
 | :-- | :-- | :-- |
-| Python | ≥ 3.10 | `python3 --version` |
+| Python | ≥ 3.12 | `python3 --version` |
 | openpyxl | ≥ 3.1 | écriture du classeur |
 | requests | ≥ 2.31 | uniquement si vous activez le LLM |
 | formulas | ≥ 1.3 | optionnel : recalcul de vérification du classeur |

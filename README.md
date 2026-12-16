@@ -245,7 +245,7 @@ export AGENT_MODEL=gpt-4.1-mini
 PYTHONPATH=src python3 -m agent_chiffrage --racine . --out out --llm llm
 ```
 
-Dépendances : Python ≥ 3.10, `openpyxl` (classeur), `requests` (uniquement si LLM).
+Dépendances : Python ≥ 3.12 (le code utilise les f-strings de Python 3.12), `openpyxl` (classeur), `requests` (uniquement si LLM).
 
 Les libellés d'ouvrages des jeux de données et des sorties sont volontairement en ASCII
 (sans accents) : c'est une contrainte fréquente des imports CSV vers les outils de DPGF

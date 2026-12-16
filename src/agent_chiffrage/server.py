@@ -1058,15 +1058,20 @@ def page_resultat(job: Job) -> str:
         veille = ('<meta http-equiv="refresh" content="2">'
                   if job.etat != "erreur" else "")
         titre = "En cours : " + job.etape if job.etat != "erreur" else "Échec de l'exécution"
+        if job.erreur:
+            bloc_etat = ('<pre class="mono" style="white-space:pre-wrap;color:#b3261e">'
+                         + _e(job.message) + "</pre>")
+        else:
+            bloc_etat = ('<div class="progress"><i style="width:' + str(job.avancement)
+                         + '%"></i></div><p class="muted" style="margin-top:10px">'
+                         "La page se rafraîchit toute seule toutes les 2 secondes : "
+                         "aucun JavaScript n'est nécessaire.</p>")
         corps = f"""<main class="shell-narrow" style="padding-top:22px">
   {fil}
   <div class="card" style="margin-top:16px">
     <h2>{_e(titre)}</h2>
     <p class="sub">{_e(job.erreur) or _e(job.etape)}</p>
-    {'<pre class="mono" style="white-space:pre-wrap;color:#b3261e">' + _e(job.message) + "</pre>"
-     if job.erreur else '<div class="progress"><i style="width:' + str(job.avancement)
-     + '%"></i></div><p class="muted" style="margin-top:10px">La page se rafraîchit toute '
-     'seule toutes les 2 secondes : aucun JavaScript n\'est nécessaire.</p>'}
+    {bloc_etat}
     <div class="actions" style="margin-top:18px">
       <a class="btn ghost" href="/">Retour à l'accueil</a>
       <a class="btn ghost" href="/#demos">Choisir une autre démonstration</a>
