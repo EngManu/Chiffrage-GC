@@ -35,6 +35,10 @@ jobs:
             # dans l'onglet Checks, sans ouvrir le journal du job.
             grep -E "^(FAILED|ERROR)" /tmp/pytest.log | head -10 |
               while IFS= read -r ligne; do echo "::error::$ligne"; done
+            # Si rien ne correspond, on remonte le début du journal : l'annotation
+            # suffit alors à savoir ce qui s'est passé, sans ouvrir le journal du job.
+            echo "::error::code=$code ; journal=$(wc -l < /tmp/pytest.log) lignes"
+            head -25 /tmp/pytest.log | while IFS= read -r ligne; do echo "::error::LOG $ligne"; done
           fi
           exit $code
       - name: La page unique reste autonome
