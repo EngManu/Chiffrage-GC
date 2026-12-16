@@ -1,0 +1,27 @@
+# --- Sorties générées (rejouables : voir README / DEMARRAGE) ------------------
+out/*
+!out/plateforme/
+out/plateforme/*
+!out/plateforme/plateforme_dce.html
+!out/plateforme/00_LISEZ-MOI.md
+
+# --- Captures des versions passées --------------------------------------------
+docs/captures/v0.8/
+docs/captures/v0.9/
+
+# --- Python -------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# --- Divers -------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.zip

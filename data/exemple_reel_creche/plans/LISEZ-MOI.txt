@@ -1,0 +1,17 @@
+Plans de démonstration
+======================
+
+plan_rdc_demo.pdf est un plan FICTIF, dessiné par l'agent économiste TCE (PyMuPDF) pour
+montrer l'outil de relevé : 9 pièces, cotes, portes et fenêtres, échelle 1/50.
+
+Il ne représente aucun bâtiment réel et ne remplace évidemment pas les plans du dossier
+Éduscol de la crèche d'Arcis-sur-Aube, qui ne sont pas redistribués ici.
+
+Ce que l'outil attend d'un vrai dossier :
+  - le PDF du plan (une page = un niveau), déposé dans ce sous-dossier « plans » ;
+  - une échelle lisible dans le PDF (« 1/50 », « éch. 1:100 ») ou une cote à calibrer ;
+  - un plan vectoriel permet de proposer automatiquement les contours fermés ; un plan
+    scanné (image) se dessine à la main.
+
+L'annotation produite est enregistrée à part, dans data/<dossier>/annotations/, au format
+JSON : le PDF n'est jamais modifié.

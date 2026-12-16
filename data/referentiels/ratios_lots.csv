@@ -1,0 +1,15 @@
+lot;libelle;part_min_pct;part_max_pct;famille
+01;Terrassement / VRD;2.0;6.0;travaux_divers
+02;Gros oeuvre;22.0;33.0;structure
+03;Charpente / couverture;3.0;8.0;structure
+04;Facades / ITE;4.0;9.0;enveloppe
+05;Menuiseries exterieures;4.0;9.0;enveloppe
+06;Cloisons / platrerie;4.0;8.0;second_oeuvre
+07;Menuiseries interieures;2.5;5.5;second_oeuvre
+08;Revetements et peintures;5.0;10.0;second_oeuvre
+09;Plomberie;4.0;9.0;technique
+10;CVC / ECS;8.0;15.0;technique
+11;Electricite;6.0;11.0;technique
+12;Ascenseurs;1.5;5.5;equipement
+13;Process chauffage urbain / ECS;0.0;100.0;technique
+14;Charpente metallique / bardage;0.0;100.0;enveloppe

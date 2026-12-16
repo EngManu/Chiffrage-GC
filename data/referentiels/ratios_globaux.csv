@@ -1,0 +1,5 @@
+indicateur;valeur;min;max;unite;source
+prix_m2_plancher_ht;;1000;2600;EUR/m2 plancher;Fourchette large logement collectif IDF - travaux TCE HT, a resserrer par l'entreprise
+part_lots_techniques;;25;40;% du chiffrage;Retour d'experience economistes TCE - lots 09 a 13
+taux_perte_materiaux_secs;;5;5;% ;Bibliotheque interne
+taux_perte_carrelage;;10;10;%;Bibliotheque interne - chutes et coupes

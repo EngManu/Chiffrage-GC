@@ -1842,6 +1842,19 @@ class Handler(BaseHTTPRequestHandler):
                     "/").encode())
             return self._envoyer(200, fichier.read_bytes())
 
+        if chemin.startswith("/telechargement/"):
+            # Sert un fichier de transfert (archive du dépôt) : liste blanche de noms,
+            # jamais de chemin, jamais de sous-dossier.
+            nom = nom_sur(unquote(chemin.rsplit("/", 1)[-1]))
+            base = RACINE / "out" / "telechargements"
+            fichier = base / nom
+            if not fichier.is_file():
+                return self._erreur(404, "fichier de transfert indisponible")
+            type_mime = ("application/zip" if nom.endswith(".zip")
+                         else "application/octet-stream")
+            return self._envoyer(200, fichier.read_bytes(), type_mime,
+                                 {"Content-Disposition": f'attachment; filename="{nom}"'})
+
         if chemin == "/api/dossiers":
             return self._json({
                 "version": ui.__version__,
