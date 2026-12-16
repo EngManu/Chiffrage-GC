@@ -25,7 +25,18 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
       - name: Tests (sans réseau, sans LLM)
-        run: PYTHONPATH=src python -m pytest tests -q
+        run: |
+          set +e
+          PYTHONPATH=src python -m pytest tests -q --tb=short > /tmp/pytest.log 2>&1
+          code=$?
+          tail -40 /tmp/pytest.log
+          if [ $code -ne 0 ]; then
+            # Les lignes d'échec deviennent des annotations : elles restent lisibles
+            # dans l'onglet Checks, sans ouvrir le journal du job.
+            grep -E "^(FAILED|ERROR)" /tmp/pytest.log | head -10 |
+              while IFS= read -r ligne; do echo "::error::$ligne"; done
+          fi
+          exit $code
       - name: La page unique reste autonome
         run: |
           PYTHONPATH=src python tools/exporter_plateforme.py --out out/plateforme
